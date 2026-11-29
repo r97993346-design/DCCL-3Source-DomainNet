@@ -1,3 +1,4 @@
 FileNotFoundError: [Errno 2] No such file or directory: '/media/hooasia/cipt_clip_supcon_cosine_optuna_mincl_20261126/code/DCCL/DCCL/train_output/cipt_clip_supcon_cosine_optuna_mincl_20261126/PACS/search_status.json'
 Trial 0 complete with objectives [0.892903320537951, 0.846385482087597].
 Trial 1 complete with objectives [0.8921789210646329, 0.8465689377504115].
+Trial 2 complete with objectives [0.8902803142339171, 0.8447980812511687].
