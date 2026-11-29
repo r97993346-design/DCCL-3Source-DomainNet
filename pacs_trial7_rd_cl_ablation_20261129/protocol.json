@@ -1,0 +1,56 @@
+{
+  "baseline_trial": 7,
+  "baseline_commit": "5ca97abf3fc89bce0d24db493007e9cc2281a38b",
+  "fixed_args": {
+    "algorithm": "CIPTDCCL",
+    "source_sampling": "domain_balanced",
+    "steps": 5001,
+    "checkpoint_freq": 300,
+    "trial_seed": 1,
+    "hparams_seed": 0,
+    "holdout_fraction": 0.2,
+    "aug": 0.0,
+    "evalmode": "all",
+    "num_workers": 2,
+    "eval_num_workers": 0,
+    "model_save": 0
+  },
+  "gpu": 1,
+  "order": [
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "overrides": {
+    "A1": {
+      "cipt_use_contrastive": false,
+      "cipt_causal_contrastive_weight": 0.0,
+      "cipt_contrastive_weight": 0.0
+    },
+    "A2": {
+      "cipt_env_loss_weight": 0.0
+    },
+    "A3": {
+      "cipt_env_loss_weight": 0.0,
+      "cipt_use_contrastive": false,
+      "cipt_causal_contrastive_weight": 0.0,
+      "cipt_contrastive_weight": 0.0
+    }
+  },
+  "fold_seeds": [
+    280998037,
+    1975502969,
+    683537036,
+    990940125
+  ],
+  "lr_policy": {
+    "name": "CosineAnnealingLR",
+    "initial_lr": 2e-05,
+    "eta_min": 0,
+    "t_max": 5001,
+    "timing": "Adam then scheduler"
+  },
+  "evaluation_cache": true,
+  "selection": "earliest_max_source_val",
+  "stop_after_all_folds": true
+}
