@@ -2,3 +2,4 @@ FileNotFoundError: [Errno 2] No such file or directory: '/media/hooasia/cipt_cli
 Trial 0 complete with objectives [0.892903320537951, 0.846385482087597].
 Trial 1 complete with objectives [0.8921789210646329, 0.8465689377504115].
 Trial 2 complete with objectives [0.8902803142339171, 0.8447980812511687].
+Trial 3 complete with objectives [0.891061987475849, 0.8443406360175028].
