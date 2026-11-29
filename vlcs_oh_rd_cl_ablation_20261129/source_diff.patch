@@ -1,0 +1,69 @@
+diff --git a/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py b/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py
+index 4e19ad9..a1abc8a 100644
+--- a/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py
++++ b/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py
+@@ -487,7 +487,7 @@ class CIPTDCCL(_BaseCIPTDCCL):
+             name = "original_ind" if self.ind_mode == "original" else self.ind_mode
+             ind_metrics[f"loss_{name}"] = ind_value
+         supcon_metrics = {}
+-        if self.contrastive_type in ("clip_guided_supcon", "clip_guided_cross_domain") and anchor_mode:
++        if self.contrastive_type == "clip_guided_supcon" and anchor_mode:
+             components = {
+                 "e_cls": (e_value, self.e_cls_weight), "s_uniform": (s_value, self.s_uniform_weight),
+                 "condcov": (ind_value, self.ind_weight), "rd": (anchor_metrics.get("env_rd_loss", 0.0), self.env_loss_weight),
+diff --git a/DCCL/DCCL/domainbed/trainer.py b/DCCL/DCCL/domainbed/trainer.py
+index 3082f9e..4240964 100644
+--- a/DCCL/DCCL/domainbed/trainer.py
++++ b/DCCL/DCCL/domainbed/trainer.py
+@@ -343,7 +343,7 @@ def train(test_envs, args, hparams, n_steps, checkpoint_freq, logger, writer, ta
+         # for the next step. In CIPTDCCL, optimizer.step() runs in update().
+         used_lr = (
+             float(algorithm.optimizer.param_groups[0]["lr"])
+-            if is_cipt else None
++            if lr_scheduler is not None else None
+         )
+         step_vals = algorithm.update(**inputs)
+         if lr_scheduler is not None:
+@@ -386,9 +386,9 @@ def train(test_envs, args, hparams, n_steps, checkpoint_freq, logger, writer, ta
+ 
+             for key, val in checkpoint_vals.items():
+                 results[key] = np.mean(val)
+-            if is_cipt:
++            if is_cipt and hparams.get("cipt_contrastive_type") == "clip_guided_supcon" and lr_scheduler is not None:
+                 results.update(actual_lr=used_lr, optimizer_updates=step + 1,
+-                               scheduler_updates=lr_scheduler.last_epoch if lr_scheduler is not None else 0)
++                               scheduler_updates=lr_scheduler.last_epoch)
+ 
+             eval_start_time = time.time()
+             with preserve_training_rng() if is_cipt else nullcontext():
+diff --git a/DCCL/DCCL/train_all.py b/DCCL/DCCL/train_all.py
+index 78817a9..2de8b9f 100644
+--- a/DCCL/DCCL/train_all.py
++++ b/DCCL/DCCL/train_all.py
+@@ -74,7 +74,7 @@ def main():
+     parser = argparse.ArgumentParser(description="Domain generalization")
+     parser.add_argument("name", type=str)
+     parser.add_argument("configs", nargs="*")
+-    parser.add_argument("--data_dir", type=str, default="/root/autodl-tmp/datasets")
++    parser.add_argument("--data_dir", type=str, default="datadir/")
+     parser.add_argument("--dataset", type=str, default="PACS")
+     parser.add_argument("--algorithm", type=str, default="DCCL")
+     parser.add_argument(
+@@ -174,7 +174,7 @@ def main():
+     parser.add_argument("--log", action="store_true", help="Enable detailed logging")
+     parser.add_argument("--cipt_enabled", action=argparse.BooleanOptionalAction, default=True)
+     parser.add_argument("--cipt_clip_backbone", default="ViT-B/16")
+-    parser.add_argument("--cipt_clip_path", default="/root/autodl-tmp/weights/ViT-B-16.pt", help="Local OpenAI CLIP checkpoint (offline-safe)")
++    parser.add_argument("--cipt_clip_path", default="", help="Local OpenAI CLIP checkpoint (offline-safe)")
+     parser.add_argument("--cipt_beta", type=float, default=4.0)
+     parser.add_argument("--cipt_gamma", type=float, default=5.0)
+     parser.add_argument("--ind_mode", choices=IND_MODES,
+@@ -203,7 +203,7 @@ def main():
+     parser.add_argument(
+         "--output_root",
+         type=str,
+-        default="/root/autodl-tmp/outputs",
++        default="train_output",
+         help="Root directory for training outputs"
+     )
+     args, left_argv = parser.parse_known_args()
