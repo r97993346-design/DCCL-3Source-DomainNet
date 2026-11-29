@@ -78,7 +78,7 @@ def launch():
     with (ROOT/'ablation.lock').open('a') as local:
         fcntl.flock(local,fcntl.LOCK_EX|fcntl.LOCK_NB)
         gpu=runner.gpu_uuids()[1]
-        runner.OUTPUT=ROOT
+        runner.OUTPUT=core.ROOT=ROOT
         for number,(case,cfg) in enumerate(cfgs.items(),1):
             folder=ROOT/'PACS/trials'/case
             params=dict(s_weight=cfg['cipt_s_uniform_weight'],condcov_weight=cfg['cipt_condcov_weight'],
