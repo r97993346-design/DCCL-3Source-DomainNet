@@ -8,3 +8,5 @@ Trial 5 complete with objectives [0.9864017104665416, 0.9684913921109268].
 Trial 6 complete with objectives [0.9867373028635156, 0.9684848910637731].
 Trial 7 complete with objectives [0.9864736160320777, 0.9704210295424107].
 Trial 8 complete with objectives [0.9864736160320777, 0.9691747690999825].
+Trial 9 complete with objectives [0.9866773650133327, 0.9680207939214394].
+Trial 10: duplicate skipped. Fallback candidate (1.0, 1.0, 3.0, 0.05).
