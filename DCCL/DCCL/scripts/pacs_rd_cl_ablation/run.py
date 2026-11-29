@@ -1,9 +1,7 @@
 import fcntl
 import json
 import os
-import subprocess
 import sys
-import time
 from pathlib import Path
 
 sys.argv[1:2] = ['PACS']
@@ -55,7 +53,7 @@ def prepare():
     p.write_json(ROOT/'baseline_config.json',base)
     p.write_json(ROOT/'baseline_result.json',baseline)
     p.write_json(ROOT/'protocol.json',dict(baseline_trial=7,baseline_commit=SOURCE_COMMIT,
-        fixed_args=p.FIXED_ARGS, gpu=1, order=list(CASES), overrides=CASES,
+        fixed_args=p.FIXED_ARGS, gpu=1, share_gpu_with_motpe=True, order=list(CASES), overrides=CASES,
         fold_seeds=[p.seed_for('PACS',i) for i in range(4)],lr_policy=p.LR_POLICY,
         evaluation_cache=True,selection='earliest_max_source_val',stop_after_all_folds=True))
     return configs,baseline
@@ -74,30 +72,12 @@ def report(baseline):
     p.write_csv(ROOT/'folds_comparison.csv',fold_rows,
                 ['case','domain','selected_step',*METRICS,*[k+'_delta_pp' for k in METRICS]])
 
-def wait_for_gpu(lock):
-    while True:
-        try:
-            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        except BlockingIOError:
-            old = p.read_json(OLD/'status.json')
-            write_status('waiting_for_motpe_trial_boundary',motpe_trial=old.get('trial'),
-                         motpe_domain=old.get('domain'),motpe_controller=old.get('controller_pid'))
-            time.sleep(15)
-            continue
-        gpu = runner.gpu_uuids()[1]
-        line = subprocess.check_output(['nvidia-smi','-i',gpu,'--query-compute-apps=pid','--format=csv,noheader,nounits'],text=True)
-        pids=[int(x.strip()) for x in line.splitlines() if x.strip().isdigit()]
-        if not pids:
-            return gpu
-        write_status('waiting_for_gpu1_jobs',gpu_processes=pids)
-        time.sleep(15)
-
 def launch():
     cfgs, baseline=prepare()
     report(baseline)
-    with (ROOT/'ablation.lock').open('a') as local, (OLD/'controller.lock').open('a') as motpe:
+    with (ROOT/'ablation.lock').open('a') as local:
         fcntl.flock(local,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        gpu=wait_for_gpu(motpe)
+        gpu=runner.gpu_uuids()[1]
         runner.OUTPUT=ROOT
         for number,(case,cfg) in enumerate(cfgs.items(),1):
             folder=ROOT/'PACS/trials'/case
