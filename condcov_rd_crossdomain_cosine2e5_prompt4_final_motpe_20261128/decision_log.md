@@ -16,3 +16,5 @@ Trial 13 complete with objectives [0.987518056669747, 0.9695851205216284].
 Trial 14: duplicate skipped. Fallback candidate (0.5, 1.0, 3.0, 0.05).
 Trial 15 complete with objectives [0.9865712079008062, 0.9683193569377389].
 Trial 16: duplicate skipped. Fallback candidate (1.0, 2.0, 1.0, 0.05).
+Trial 17 complete with objectives [0.9867835221258593, 0.9688954758552816].
+Trial 18: duplicate skipped. Fallback candidate (2.0, 5.0, 2.0, 0.025).
