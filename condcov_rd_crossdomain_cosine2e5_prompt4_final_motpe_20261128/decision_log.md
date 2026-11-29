@@ -22,3 +22,4 @@ Trial 19 complete with objectives [0.9864736160320777, 0.9705800626212912].
 Trial 20: duplicate skipped. Fallback candidate (2.0, 3.0, 1.0, 0.05).
 Trial 21 complete with objectives [0.9861893962414885, 0.9694993363048969].
 Trial 22: duplicate skipped. Fallback candidate (2.0, 2.0, 3.0, 0.01).
+Trial 23 complete with objectives [0.986155144694498, 0.9702684975106841].
