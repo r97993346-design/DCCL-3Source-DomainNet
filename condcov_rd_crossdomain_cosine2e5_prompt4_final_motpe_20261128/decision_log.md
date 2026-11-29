@@ -4,3 +4,4 @@ Trial 1 complete with objectives [0.8921789210646329, 0.8465689377504115].
 Trial 2 complete with objectives [0.8902803142339171, 0.8447980812511687].
 Trial 3 complete with objectives [0.891061987475849, 0.8443406360175028].
 Trial 4 complete with objectives [0.8924655090954894, 0.8467119989495527].
+Trial 5 complete with objectives [0.8928171232729059, 0.847408509366436].
