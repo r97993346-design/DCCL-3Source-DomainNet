@@ -10,7 +10,7 @@ import core
 p, runner = core.p, core.runner
 NAME='vlcs_oh_rd_cl_ablation_20261129'
 ROOT=Path('/media/hooasia/data/outputs')/NAME
-SOURCE=Path('/media/hooasia/data/.vlcs-oh-ablation-input.daYzkB')
+SOURCE=ROOT/'reference'
 DATASETS=('VLCS','OfficeHome')
 METRICS=('source_val','iid','test_in','test_out')
 BASELINE={'VLCS':(2,2.,5.,3.,.01,.829764,.820929),
@@ -43,7 +43,7 @@ def prepare():
             cipt_prompt_length=4,cipt_clip_teacher_mix=.25,cipt_contrastive_temperature=.07,
             batch_size=32,swad=None,cipt_e_cls_weight=1.,cipt_env_inference='e_only')
         assert all(cfg[k]==v for k,v in expected.items())
-        assert protocol['evaluation_cache'] and protocol['checkpoint_selection']=='earliest_max_source_val'
+        assert protocol['eval_cache'] and protocol['checkpoint_selection']=='earliest_max_source_val'
         assert dict(protocol['fixed_args'],num_workers=4)==dict(p.FIXED_ARGS,num_workers=4)
         configs[ds]=(cfg,protocol,result)
     for case,(ds,overrides) in CASES.items():
