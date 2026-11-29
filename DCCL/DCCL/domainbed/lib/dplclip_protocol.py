@@ -179,5 +179,5 @@ def finalize_fold(args, algorithm, evaluator, records, logger):
     write_json(args.out_dir / "best_summary.json", summary)
     logger.info("Best DPL source IID: step=%d, source_val=%.6f, test_in=%.6f, test_out=%.6f",
                 best["step"], best["source_val"], summaries["test_in"], summaries["test_out"])
-    return {"iid": summaries["test_out"], "iid (inD)": best["source_val"],
-            "iid target in": summaries["test_in"]}, records
+    return {"iid": summaries["test_in"], "iid (inD)": best["source_val"],
+            "iid target out": summaries["test_out"]}, records
