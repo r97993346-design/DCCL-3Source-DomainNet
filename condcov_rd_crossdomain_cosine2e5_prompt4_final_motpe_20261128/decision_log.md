@@ -1,2 +1,3 @@
 Trial 0 complete with objectives [0.8887062714671403, 0.8243501465158122].
 Trial 1 complete with objectives [0.8894947949361791, 0.8262299211912315].
+Trial 2 complete with objectives [0.8891916489315552, 0.8297640115543571].
