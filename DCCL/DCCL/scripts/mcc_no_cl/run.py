@@ -8,15 +8,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'mcc_no_cl'))
 import core
 
 p, runner = core.p, core.runner
-NAME='mcc_no_cl_ablation_20261130'
+NAME='pacs_mcc_weight_search_20261130'
 ROOT=Path('/media/hooasia/data/outputs')/NAME
 SOURCE=ROOT/'reference'
-DATASETS=('PACS','VLCS','OfficeHome')
+DATASETS=('PACS',)
 METRICS=('source_val','iid','test_in','test_out')
-BASELINE={'PACS':(7,2.,2.,3.,.025,.970421,.970388),'VLCS':(2,2.,5.,3.,.01,.829764,.820929),
-          'OfficeHome':(5,1.,5.,2.,.05,.847409,.858628)}
-DISABLE_CL=dict(cipt_use_contrastive=False,cipt_causal_contrastive_weight=0.,cipt_contrastive_weight=0.)
-CASES={ds:(ds,dict(DISABLE_CL,cipt_env_constraint='mcc')) for ds in DATASETS}
+BASELINE={'PACS':('MCC=3',)}
+CASES={'M10':('PACS',{'cipt_env_loss_weight':10.}),
+       'M20':('PACS',{'cipt_env_loss_weight':20.})}
 core.ROOT=runner.OUTPUT=ROOT
 
 def status(state,**fields):
@@ -27,47 +26,52 @@ def folder_for(case,ds):
     return ROOT/ds/'trials'/case
 
 def prepare():
-    configs={}
-    for ds,(trial,s,cov,rd,cl,iid,out) in BASELINE.items():
-        source=SOURCE/ds
-        cfg=p.read_json(source/'config.json')
-        protocol=p.read_json(source/'protocol.json')
-        result=p.read_json(source/'result.json')
-        assert abs(result['iid']-iid)<5e-7 and abs(result['test_out']-out)<5e-7
-        assert [f['seed'] for f in result['folds']]==protocol['seeds']==[p.seed_for(ds,f) for f in range(4)]
-        assert [f['fold'] for f in result['folds']]==list(range(4))
-        expected=dict(cipt_s_uniform_weight=s,cipt_condcov_weight=cov,cipt_env_loss_weight=rd,
-            cipt_causal_contrastive_weight=cl,cipt_contrastive_weight=cl,cipt_use_contrastive=True,
-            cipt_lr_schedule='cosine',lr=2e-5,cipt_lr_min=0.,optimizer='adam',weight_decay=0.,
-            cipt_prompt_length=4,cipt_clip_teacher_mix=.25,cipt_contrastive_temperature=.07,
-            batch_size=32,swad=None,cipt_e_cls_weight=1.,cipt_env_inference='e_only')
-        assert all(cfg[k]==v for k,v in expected.items())
-        assert protocol['eval_cache'] and protocol['checkpoint_selection']=='earliest_max_source_val'
-        assert dict(protocol['fixed_args'],num_workers=4)==dict(p.FIXED_ARGS,num_workers=4)
-        configs[ds]=(cfg,protocol,result)
+    source=SOURCE/'PACS'
+    baseline=p.read_json(source/'config.json')
+    result=p.read_json(source/'result.json')
+    previous_protocol=p.read_json(source/'protocol.json')
+    assert [f['fold'] for f in result['folds']]==list(range(4))
+    seeds=[p.seed_for('PACS',f) for f in range(4)]
+    assert [f['seed'] for f in result['folds']]==previous_protocol['source_refs']['PACS']['fold_seeds']==seeds
+    expected=dict(cipt_env_constraint='mcc',cipt_env_loss_weight=3.,cipt_use_contrastive=False,
+        cipt_causal_contrastive_weight=0.,cipt_contrastive_weight=0.,cipt_e_cls_weight=1.,
+        cipt_s_uniform_weight=2.,cipt_condcov_weight=2.,cipt_env_selection='all',cipt_env_topk=80,
+        cipt_lr_schedule='cosine',lr=2e-5,cipt_lr_min=0.,optimizer='adam',weight_decay=0.,
+        cipt_prompt_length=4,batch_size=32,swad=None,cipt_env_inference='e_only')
+    assert all(baseline[k]==v for k,v in expected.items())
+    first=p.read_rows(Path(result['folds'][0]['log']))[0]['args']
+    fixed={k:first[k] for k in p.FIXED_ARGS}
+    assert fixed==dict(p.FIXED_ARGS,num_workers=4)
+    assert first['cipt_cache_eval_visual'] and previous_protocol['selection']=='earliest_max_source_val'
+    p.PROTOCOL_ARGS.update(fixed)
+    original_hp=core.hp
+    core.hp=lambda ignored:baseline
+    params=dict(s_weight=2.,condcov_weight=2.,rd_weight=0.,contrastive_weight=0.,mcc_weight=3.)
+    try:
+        for fold in result['folds']:
+            checked=core.read_attempt(Path(fold['log']).parents[3],'PACS',fold['fold'],params)
+            assert all(checked[k]==fold[k] for k in (*METRICS,'selected_step'))
+    finally:
+        core.hp=original_hp
     for case,(ds,overrides) in CASES.items():
         folder=folder_for(case,ds)
         folder.mkdir(parents=True,exist_ok=True)
-        base=configs[ds][0]
-        cfg=dict(base,**overrides)
-        assert {k for k in cfg if cfg[k]!=base[k]}==set(overrides)
+        cfg=dict(baseline,**overrides)
+        assert {k for k in cfg if cfg[k]!=baseline[k]}=={'cipt_env_loss_weight'}
         path=folder/'config.json'
-        if path.exists():
-            assert p.read_json(path)==cfg
+        if path.exists():assert p.read_json(path)==cfg
         p.write_json(path,cfg)
-    p.write_json(ROOT/'protocol.json',dict(gpu=1,order=list(CASES),cases=CASES,cache=True,workers=4,
-        eval_workers=0,selection='earliest_max_source_val',historical_mcc='74e7ad6',mcc_weight_key='cipt_env_loss_weight',source_refs={ds:dict(trial=BASELINE[ds][0],
-        result_branch='results/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128-'+ds.lower(),
-        github_commit=(SOURCE/ds/'source_commit.txt').read_text().strip(),
-        fold_seeds=configs[ds][1]['seeds']) for ds in DATASETS}))
-    return configs
+    protocol=dict(previous_protocol,fixed_args=fixed,gpu=1,order=list(CASES),cases=CASES,
+        source_experiment='mcc_no_cl_ablation_20261130',fold_seeds=seeds,fresh_model_per_fold=True)
+    p.write_json(ROOT/'protocol.json',protocol)
+    return {'PACS':(baseline,protocol,result)}
 
 def report(bases):
     rows=[]
     folds=[]
     for ds in DATASETS:
         baseline=bases[ds][2]
-        relevant=[(f'Full Trial {BASELINE[ds][0]}',baseline)]
+        relevant=[(BASELINE[ds][0],baseline)]
         for name,(dataset,_) in CASES.items():
             result=folder_for(name,dataset)/'result.json'
             if ds==dataset and result.exists():
@@ -123,7 +127,7 @@ def run():
             p.write_json(folder/'result.json',p.summarize(folds))
             report(bases)
             status('case_complete',case=case,dataset=ds)
-        status('stopped',completed_cases=list(CASES),completed_folds=12)
+        status('stopped',completed_cases=list(CASES),completed_folds=8)
 
 if __name__=='__main__':
     if len(sys.argv)>2 and sys.argv[2]=='prepare':
