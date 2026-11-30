@@ -8,3 +8,5 @@
 2026-11-30 13:01:12 Completed A07, mean source_val=0.8926349470121533, minimum source_val=0.8751485326035258.
 2026-11-30 17:55:44 Completed A08, mean source_val=0.892369614438893, minimum source_val=0.8747675842305784.
 2026-11-30 22:22:15 Completed A09, mean source_val=0.8918502604941573, minimum source_val=0.8745358589026846.
+
+2026-11-30T22:27:12.174310+08:00 User stopped OfficeHome immediately. A09: {'case': 'A09', 'state': 'complete', 'completed_domains': ['Art', 'Clipart', 'Product', 'Real World'], 'remaining_domains': [], 'result_present': True, 'last_attempt': 'OfficeHome/trials/trial_009/env3/attempt_001', 'last_attempt_updates': 5001}. Interrupted: {'case': 'A10', 'state': 'running', 'completed_domains': [], 'remaining_domains': ['Art', 'Clipart', 'Product', 'Real World'], 'result_present': False, 'last_attempt': 'OfficeHome/trials/trial_010/env0/attempt_001', 'last_attempt_updates': 0}. Full raw logs kept.
