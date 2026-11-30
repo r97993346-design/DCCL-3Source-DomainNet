@@ -1,0 +1,115 @@
+{
+  "gpu": 0,
+  "order": [
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+  ],
+  "cases": {
+    "B01": [
+      "PACS",
+      {
+        "cipt_s_uniform_weight": 2.0,
+        "cipt_condcov_weight": 5.0,
+        "cipt_env_constraint": "relative_distance",
+        "cipt_env_loss_weight": 2.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0
+      }
+    ],
+    "B02": [
+      "PACS",
+      {
+        "cipt_s_uniform_weight": 2.0,
+        "cipt_condcov_weight": 5.0,
+        "cipt_env_constraint": "mcc",
+        "cipt_env_loss_weight": 20.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0
+      }
+    ],
+    "B03": [
+      "VLCS",
+      {
+        "cipt_s_uniform_weight": 2.0,
+        "cipt_condcov_weight": 5.0,
+        "cipt_env_constraint": "relative_distance",
+        "cipt_env_loss_weight": 3.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0
+      }
+    ],
+    "B04": [
+      "VLCS",
+      {
+        "cipt_s_uniform_weight": 2.0,
+        "cipt_condcov_weight": 5.0,
+        "cipt_env_constraint": "mcc",
+        "cipt_env_loss_weight": 20.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0
+      }
+    ]
+  },
+  "active_losses": [
+    "e_cls",
+    "s_uniform",
+    "condcov",
+    "rd_or_mcc"
+  ],
+  "start_after_officehome_trial": 14,
+  "evaluation_cache": true,
+  "selection": "earliest_max_source_val",
+  "num_workers": 4,
+  "eval_num_workers": 0,
+  "minimum_available_ram_bytes": 10000000000,
+  "fixed_args": {
+    "PACS": {
+      "algorithm": "CIPTDCCL",
+      "source_sampling": "domain_balanced",
+      "steps": 5001,
+      "checkpoint_freq": 300,
+      "trial_seed": 1,
+      "hparams_seed": 0,
+      "holdout_fraction": 0.2,
+      "aug": 0.0,
+      "evalmode": "all",
+      "num_workers": 4,
+      "eval_num_workers": 0,
+      "model_save": 0
+    },
+    "VLCS": {
+      "algorithm": "CIPTDCCL",
+      "source_sampling": "domain_balanced",
+      "steps": 5001,
+      "checkpoint_freq": 300,
+      "trial_seed": 1,
+      "hparams_seed": 0,
+      "holdout_fraction": 0.2,
+      "aug": 0.0,
+      "evalmode": "all",
+      "num_workers": 4,
+      "eval_num_workers": 0,
+      "model_save": 0
+    }
+  },
+  "seeds": {
+    "PACS": [
+      280998037,
+      1975502969,
+      683537036,
+      990940125
+    ],
+    "VLCS": [
+      1141299501,
+      592449405,
+      374236774,
+      733132323
+    ]
+  }
+}
