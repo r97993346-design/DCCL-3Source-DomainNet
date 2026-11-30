@@ -135,8 +135,8 @@ def start_attempt(attempt, dataset, fold, number, config, gpu, env, lock_fd):
         "mv elapsed_seconds.tmp elapsed_seconds",
         'printf "%s\\n" "$rc" > exit_code.tmp',
         "mv exit_code.tmp exit_code", 'exit "$rc"']) + "\n")
-    while runner.available_ram_kib() <= 10 * 1024**2:
-        p.write_json(ROOT/"status.json",dict(state="waiting_for_ram",trial=number,fold=fold,gpu=gpu))
+    while (available_kib := runner.available_ram_kib()) * 1024 <= 10_000_000_000:
+        p.write_json(ROOT/"status.json",dict(state="waiting_for_ram",dataset=dataset,trial=number,fold=fold,gpu=gpu,available_ram_bytes=available_kib*1024))
         time.sleep(15)
     # Run relative training entrypoints from CODE while emitting exit markers in attempt.
     shell = wrapper.read_text().replace(shlex.join(args), "(cd " + shlex.quote(str(CODE)) + " && " + shlex.join(args) + ")")
