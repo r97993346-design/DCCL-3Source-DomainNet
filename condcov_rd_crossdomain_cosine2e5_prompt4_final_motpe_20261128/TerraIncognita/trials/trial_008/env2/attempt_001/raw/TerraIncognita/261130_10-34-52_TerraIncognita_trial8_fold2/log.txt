@@ -1,0 +1,198 @@
+[37m[36mINFO[0m[0m 11/30 10:34:52 | Command :: /root/autodl-tmp/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128-code/DCCL/DCCL/train_all.py TerraIncognita_trial8_fold2 /root/autodl-tmp/outputs/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128/TerraIncognita/TerraIncognita/trials/trial_008/config.json --test_envs 2 --dataset TerraIncognita --data_dir /root/autodl-tmp/datasets --cipt_clip_path /root/autodl-tmp/weights/ViT-B-16.pt --batch_size 32 --deterministic --source_only_selection --output_root /root/autodl-tmp/outputs/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128/TerraIncognita/TerraIncognita/trials/trial_008/env2/attempt_001/raw --algorithm CIPTDCCL --source_sampling domain_balanced --steps 5001 --checkpoint_freq 300 --trial_seed 1 --hparams_seed 0 --holdout_fraction 0.2 --aug 0.0 --evalmode all --num_workers 8 --eval_num_workers 0 --model_save 0 --cipt_cache_eval_visual
+Environment:
+	Python: 3.10.8
+	PyTorch: 2.5.1+cu121
+	Torchvision: 0.20.1+cu121
+	CUDA: 12.1
+	CUDNN: 90100
+	NumPy: 2.2.6
+	PIL: 12.0.0
+Args:
+	TN: False
+	algorithm: CIPTDCCL
+	aug: 0.0
+	checkpoint_freq: 300
+	cipt_beta: 4.0
+	cipt_cache_eval_visual: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /root/autodl-tmp/weights/ViT-B-16.pt
+	cipt_condcov_weight: None
+	cipt_contrastive_warmup_epochs: None
+	cipt_contrastive_weight: 1.0
+	cipt_coopood_weight: None
+	cipt_debug_shapes: False
+	cipt_enabled: True
+	cipt_gamma: 5.0
+	cipt_k: 4
+	cipt_prompt_init: a photo of a
+	cipt_prompt_length: 16
+	cipt_selector_candidates: 8
+	cipt_selector_mode: random
+	cipt_tda_heads: 1
+	configs: ['/root/autodl-tmp/outputs/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128/TerraIncognita/TerraIncognita/trials/trial_008/config.json']
+	data_dir: /root/autodl-tmp/datasets
+	dataset: TerraIncognita
+	debug: False
+	deterministic: True
+	domainnet_auto_source_count: 3
+	epochs: None
+	erm_baseline: weak
+	eval_num_workers: 0
+	evalmode: all
+	fixed_fold_seed: False
+	holdout_fraction: 0.2
+	hparams_seed: 0
+	ind_grad_steps: None
+	ind_mode: None
+	l: 1
+	l_d: None
+	l_layer: None
+	label_ratio: 1.0
+	lamda: 5
+	log: False
+	mix: 0
+	model: resnet50
+	model_save: 0
+	n_layer: 1
+	name: TerraIncognita_trial8_fold2
+	num_workers: 8
+	out_dir: /root/autodl-tmp/outputs/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128/TerraIncognita/TerraIncognita/trials/trial_008/env2/attempt_001/raw/TerraIncognita/261130_10-34-52_TerraIncognita_trial8_fold2
+	out_root: /root/autodl-tmp/outputs/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128/TerraIncognita/TerraIncognita/trials/trial_008/env2/attempt_001/raw/TerraIncognita
+	output_root: /root/autodl-tmp/outputs/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128/TerraIncognita/TerraIncognita/trials/trial_008/env2/attempt_001/raw
+	pos_mask: False
+	prebuild_loader: False
+	re_w: False
+	sample_d: False
+	seed: 0
+	show: False
+	source_envs: None
+	source_only_selection: True
+	source_sampling: domain_balanced
+	start_epoch: 1000
+	steps: 5001
+	sup: True
+	t: 0.1
+	t_pre: 0.2
+	target_env: None
+	tb_freq: 10
+	test_envs: [2]
+	trial_seed: 1
+	two_ce: False
+	unique_name: 261130_10-34-52_TerraIncognita_trial8_fold2
+	weak_erm: False
+	work_dir: .
+HParams:
+	data_augmentation: True
+	val_augment: False
+	resnet18: False
+	resnet_dropout: 0.0
+	class_balanced: False
+	optimizer: adam
+	cipt_enabled: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /root/autodl-tmp/weights/ViT-B-16.pt
+	cipt_beta: 4.0
+	cipt_gamma: 0.0
+	cipt_k: 4
+	cipt_prompt_length: 4
+	cipt_prompt_init: a photo of a
+	cipt_template_mode: b5b
+	cipt_neutral_subject: subject
+	cipt_tda_heads: 1
+	cipt_selector_mode: random
+	cipt_selector_candidates: 8
+	cipt_contrastive_weight: 0.025
+	cipt_contrastive_temperature: 0.07
+	cipt_contrastive_type: clip_guided_cross_domain
+	cipt_clip_teacher_temperature: 0.2
+	cipt_clip_teacher_mix: 0.25
+	cipt_clip_teacher_topk: 0
+	cipt_neighbor_k: 5
+	cipt_neighbor_alpha: 0.5
+	cipt_neighbor_diagnostics: False
+	cipt_use_aug_view: False
+	cipt_debug_shapes: False
+	cipt_objective: env_anchor
+	ind_mode: condcov
+	cipt_condcov_weight: 5.0
+	cipt_coopood_weight: None
+	ind_grad_steps: 
+	cipt_env_kl_weight: 0.0
+	cipt_fused_cls_weight: 0.0
+	cipt_env_constraint: relative_distance
+	cipt_env_topk: 80
+	cipt_env_loss_weight: 2.0
+	cipt_env_selection: all
+	cipt_class_text_mode: learnable
+	cipt_lr_schedule: cosine
+	cipt_lr_min: 0.0
+	cipt_rd_anchor_mode: full
+	cipt_e_cls_weight: 1.0
+	cipt_s_uniform_weight: 1.0
+	freeze_bn: True
+	pretrained: True
+	lr: 2e-05
+	[36mbatch_size: 32
+	[0mweight_decay: 0.0
+	t: 0.1
+	t_pre: 0.1
+	l: 1
+	l_d: 0.05
+	l_layer: 0.1
+	n_layer: 2
+	sup: True
+	two_ce: False
+	sample_d: False
+	re_w: False
+	pos_mask: False
+	mix: 0
+	aug: 0.0
+	model: resnet50
+	label_ratio: 1.0
+	TN: False
+	lamda: 5
+	start_epoch: 1000
+	log: False
+	swad: None
+	swad_kwargs: 
+	  n_converge: 3
+	  n_tolerance: 6
+	  tolerance_ratio: 0.3
+	test_batchsize: 64
+	indomain_test: False
+	cipt_pure: False
+	cipt_use_de: True
+	cipt_use_ind: False
+	cipt_use_tda: False
+	cipt_use_contrastive: True
+	cipt_causal_contrastive_weight: 0.025
+	cipt_contrastive_warmup_steps: 0
+	cipt_env_inference: e_only
+Dataset:
+	[TerraIncognita] #envs=4, #classes=10
+	env0: L100 (#4879)
+	env1: L38 (#9767)
+	env2: L43 (#4020)
+	env3: L46 (#6122)
+
+[37m[36mINFO[0m[0m 11/30 10:37:46 | checkpoint_freq = 300
+[37m[36mINFO[0m[0m 11/30 10:37:46 | Training budget: 5001 updates, including evaluation at the final step
+[37m[36mINFO[0m[0m 11/30 10:37:46 | Target test envs = [[2]]
+[37m[36mINFO[0m[0m 11/30 10:37:46 | 
+[37m[36mINFO[0m[0m 11/30 10:37:46 | Fold RNG: strategy=domainbed_sweep, test_envs=[2], seed=692289322, hparams_seed=0, trial_seed=1
+[37m[36mINFO[0m[0m 11/30 10:39:56 | Testenv name escaping te_L43 -> te_L43
+[37m[36mINFO[0m[0m 11/30 10:39:56 | Test envs = [2], name = te_L43
+[37m[36mINFO[0m[0m 11/30 10:39:56 | Source sampling: domain_balanced
+[37m[36mINFO[0m[0m 11/30 10:39:56 | Batch sizes for each domain: [32, 32, 0, 32] (total=96)
+[37m[36mINFO[0m[0m 11/30 10:39:56 | steps-per-epoch for each domain: 122.00, 244.19, 153.06 -> min = 122.00
+[37m[36mINFO[0m[0m 11/30 10:39:56 | DataLoader workers: train=8 per source domain (24 total), eval=0 per loader
+[37m[36mINFO[0m[0m 11/30 10:42:20 | # of params = 151200257
+[37m[36mINFO[0m[0m 11/30 10:42:20 | CIPT cosine LR: initial=[2e-05], eta_min=0.0, T_max=5001 steps
+[37m[36mINFO[0m[0m 11/30 10:50:22 | test_in     test_out    train_in    train_out   tr_outloss  env0_in     env0_out    env1_in     env1_out    env2_in     env2_out    env3_in     env3_out    step        epoch       entropy_se  env_loss    env_mcc_lo  env_rd_los  env_center  env_mean_t  env_loss_w  env_topk    env_all_te  env_anchor  random_sel  env_rd_sel  env_loss_t  e_feature_  e_feature_  e_feature_  s_feature_  s_feature_  s_feature_  condcov_va  loss_condc  loss_contr  tr_loss     weight_e_c  weighted_e  weight_s_u  weighted_s  weight_con  weighted_c  weight_rd   weighted_r  weight_con  weighted_c  nbr_check   nbr_pur_v   nbr_pur_e   nbr_gap     nbr_cover   nbr_drop    cg_contras  cg_valid_a  cg_cross_d  cg_teacher  cg_teacher  cg_teacher  cg_active   nbr_wmean   nbr_wmax    prompt_sel  prompt_cou  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  total_loss  loss_total  loss_e_cls  loss_s_uni  loss_rd     loss_clip_  ind_weight  cipt_base_  cipt_cls_l  cipt_de_lo  cipt_de_or  cipt_de_au  cipt_ind_l  causal_con  dccl_contr  contrastiv  contrastiv  pre_cl_los  reg_loss    mean_e_nor  mean_s_nor  mean_es_co  ablation_d  ablation_i  ablation_t  ablation_c  class_text  class_text  e_cls_loss  fused_cls_  s_uni_loss  env_kl_los  e_cls_w     fused_cls_  s_uni_w     env_kl_w    e_cls_term  fused_cls_  s_uni_term  env_kl_ter  env_shift   env_spread  env_l2_shi  env_spread  env_pred_a  sigm_activ  inference_  env_active  env_kl_act  fused_cls_  e_only_inf  lr          step_time   actual_lr   optimizer_  scheduler_  eval_time   eval_visua  eval_visua 
+[37m[36mINFO[0m[0m 11/30 10:50:22 | 0.330224    0.313433    0.353254    0.368273    2.334175    0.529457    0.547692    0.223445    0.236047    0.330224    0.313433    0.306860    0.321078    0           0.000000    0.000000    0.464043    0.000000    0.464043    0.000000    0.000000    2.000000    80.000000   1.000000    1.000000    0.000000    0.000000    0.928085    0.003364    0.044066    0.000338    0.003364    0.044066    0.000338    8.000000    0.003714    4.342819    5.982480    1.000000    2.389655    1.000000    2.537596    5.000000    0.018572    2.000000    0.928085    0.025000    0.108570    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.342819    0.875000    12.309524   0.863678    2.077380    1.000000    1.000000    1.000000    1.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    5.982480    5.982480    2.389655    2.537596    0.464043    4.342819    5.000000    4.945824    2.389655    4.927252    4.927252    0.000000    0.000000    0.464043    4.342819    0.025000    0.875000    0.000000    0.000000    1.000000    1.000000    1.000000    1.000000    1.000000    0.000000    1.000000    0.000000    1.000000    2.389655    0.000000    2.537596    0.000000    1.000000    0.000000    1.000000    0.000000    2.389655    0.000000    2.537596    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    0.000020    1.684929    0.000020    1           1           480.545355  0           50964128   
+[37m[36mINFO[0m[0m 11/30 10:51:56 | 0.448694    0.446517    0.651475    0.641087    1.012767    0.732582    0.721026    0.681213    0.676907    0.448694    0.446517    0.540629    0.525327    300         2.459016    0.000000    0.375423    0.000000    0.375423    0.000000    0.000000    2.000000    80.000000   1.000000    1.000000    0.000000    0.000000    0.750845    0.003716    0.043141    0.000358    0.003408    0.046846    0.000355    8.963333    0.005899    4.520367    2.473800    1.000000    1.189982    1.000000    0.390469    5.000000    0.029494    2.000000    0.750845    0.025000    0.113009    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.520367    0.875660    10.546672   0.845161    1.978688    0.959894    1.000000    1.000000    1.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    2.473800    2.473800    1.189982    0.390469    0.375423    4.520367    5.000000    1.609945    1.189982    1.580451    1.580451    0.000000    0.000000    0.375423    4.520367    0.025000    0.875660    0.000000    0.000000    0.979775    1.062755    0.967762    1.000000    1.000000    0.000000    1.000000    0.000000    1.000000    1.189982    0.000000    0.390469    0.000000    1.000000    0.000000    1.000000    0.000000    1.189982    0.000000    0.390469    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    0.000020    0.297461    0.000020    301         301         4.099841    8           50964128   
+[37m[36mINFO[0m[0m 11/30 10:54:00 | 0.475746    0.485075    0.685003    0.680635    0.895372    0.768699    0.770256    0.708728    0.703021    0.475746    0.485075    0.577583    0.568627    600         4.918033    0.000000    0.217044    0.000000    0.217044    0.000000    0.000000    2.000000    80.000000   1.000000    1.000000    0.000000    0.000000    0.434088    0.003041    0.039754    0.000352    0.003345    0.050710    0.000349    8.966667    0.005542    4.556667    1.597405    1.000000    0.943241    1.000000    0.078450    5.000000    0.027710    2.000000    0.434088    0.025000    0.113917    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.556667    0.886701    10.399978   0.844984    1.957185    0.968484    1.000000    1.000000    1.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.597405    1.597405    0.943241    0.078450    0.217044    4.556667    5.000000    1.049400    0.943241    1.021690    1.021690    0.000000    0.000000    0.217044    4.556667    0.025000    0.886701    0.000000    0.000000    0.901992    1.149742    0.845937    1.000000    1.000000    0.000000    1.000000    0.000000    1.000000    0.943241    0.000000    0.078450    0.000000    1.000000    0.000000    1.000000    0.000000    0.943241    0.000000    0.078450    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    0.000020    0.390668    0.000019    601         601         5.991125    8           50964128   
+[37m[36mINFO[0m[0m 11/30 10:55:52 | 0.480410    0.463930    0.706802    0.700725    0.831316    0.788934    0.787692    0.723061    0.718894    0.480410    0.463930    0.608412    0.595588    900         7.377049    0.000000    0.135355    0.000000    0.135355    0.000000    0.000000    2.000000    80.000000   1.000000    1.000000    0.000000    0.000000    0.270710    0.002257    0.037044    0.000341    0.003280    0.052997    0.000342    9.043333    0.005163    4.576958    1.315663    1.000000    0.861883    1.000000    0.042830    5.000000    0.025816    2.000000    0.270710    0.025000    0.114424    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.576958    0.884826    10.389908   0.844730    1.959574    0.961218    1.000000    1.000000    1.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.315663    1.315663    0.861883    0.042830    0.135355    4.576958    5.000000    0.930529    0.861883    0.904713    0.904713    0.000000    0.000000    0.135355    4.576958    0.025000    0.884826    0.000000    0.000000    0.839434    1.201167    0.703470    1.000000    1.000000    0.000000    1.000000    0.000000    1.000000    0.861883    0.000000    0.042830    0.000000    1.000000    0.000000    1.000000    0.000000    0.861883    0.000000    0.042830    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    0.000019    0.351819    0.000018    901         901         5.983199    8           50964128   
+[37m[36mINFO[0m[0m 11/30 10:58:22 | 0.495025    0.504975    0.719876    0.715198    0.798773    0.801486    0.807179    0.731764    0.732207    0.495025    0.504975    0.626378    0.606209    1200        9.836066    0.000000    0.094886    0.000000    0.094886    0.000000    0.000000    2.000000    80.000000   1.000000    1.000000    0.000000    0.000000    0.189773    0.001818    0.035266    0.000327    0.003232    0.054700    0.000332    9.040000    0.004654    4.588367    1.173011    1.000000    0.817404    1.000000    0.027852    5.000000    0.023272    2.000000    0.189773    0.025000    0.114709    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.588367    0.890174    10.361867   0.843616    1.958760    0.968878    1.000000    1.000000    1.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.173011    1.173011    0.817404    0.027852    0.094886    4.588367    5.000000    0.868529    0.817404    0.845257    0.845257    0.000000    0.000000    0.094886    4.588367    0.025000    0.890174    0.000000    0.000000    0.798600    1.239466    0.594486    1.000000    1.000000    0.000000    1.000000    0.000000    1.000000    0.817404    0.000000    0.027852    0.000000    1.000000    0.000000    1.000000    0.000000    0.817404    0.000000    0.027852    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    0.000018    0.450291    0.000017    1201        1201        13.310467   8           50964128   
+[37m[36mINFO[0m[0m 11/30 11:01:43 | 0.493781    0.485075    0.731327    0.731990    0.767588    0.809682    0.809231    0.739954    0.738863    0.493781    0.485075    0.644345    0.647876    1500        12.295082   0.000000    0.072788    0.000000    0.072788    0.000000    0.000000    2.000000    80.000000   1.000000    1.000000    0.000000    0.000000    0.145576    0.001557    0.034073    0.000315    0.003170    0.056031    0.000323    8.986667    0.004240    4.579931    1.075852    1.000000    0.774080    1.000000    0.020496    5.000000    0.021201    2.000000    0.145576    0.025000    0.114498    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.579931    0.886458    10.443726   0.844362    1.971215    0.954365    1.000000    1.000000    1.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.075852    1.075852    0.774080    0.020496    0.072788    4.579931    5.000000    0.815777    0.774080    0.794576    0.794576    0.000000    0.000000    0.072788    4.579931    0.025000    0.886458    0.000000    0.000000    0.771313    1.269379    0.522592    1.000000    1.000000    0.000000    1.000000    0.000000    1.000000    0.774080    0.000000    0.020496    0.000000    1.000000    0.000000    1.000000    0.000000    0.774080    0.000000    0.020496    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    0.000017    0.639819    0.000016    1501        1501        8.497197    8           50964128   
+[37m[36mINFO[0m[0m 11/30 11:04:25 | 0.513993    0.517413    0.733191    0.733804    0.751643    0.811475    0.813333    0.739058    0.743472    0.513993    0.517413    0.649040    0.644608    1800        14.754098   0.000000    0.058628    0.000000    0.058628    0.000000    0.000000    2.000000    80.000000   1.000000    1.000000    0.000000    0.000000    0.117257    0.001432    0.033288    0.000302    0.003130    0.057128    0.000312    8.943333    0.003851    4.566779    1.017364    1.000000    0.750659    1.000000    0.016024    5.000000    0.019254    2.000000    0.117257    0.025000    0.114169    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.566779    0.885417    10.427384   0.844807    1.968247    0.950652    1.000000    1.000000    1.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.017364    1.017364    0.750659    0.016024    0.058628    4.566779    5.000000    0.785938    0.750659    0.766683    0.766683    0.000000    0.000000    0.058628    4.566779    0.025000    0.885417    0.000000    0.000000    0.753456    1.294058    0.473076    1.000000    1.000000    0.000000    1.000000    0.000000    1.000000    0.750659    0.000000    0.016024    0.000000    1.000000    0.000000    1.000000    0.000000    0.750659    0.000000    0.016024    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    0.000015    0.513153    0.000014    1801        1801        7.414710    8           50964128   
