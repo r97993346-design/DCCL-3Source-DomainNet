@@ -29,3 +29,4 @@ Trial 26 complete with objectives [0.9864736160320777, 0.9702684975106841].
 Trial 27 complete with objectives [0.9864736160320777, 0.9705800626212912].
 Trial 28 complete with objectives [0.987314307688492, 0.9679410440121367].
 Trial 29: duplicate skipped. Fallback candidate (0.5, 1.0, 3.0, 0.025).
+Trial 30 complete with objectives [0.9868811139945879, 0.9679412773819991].
