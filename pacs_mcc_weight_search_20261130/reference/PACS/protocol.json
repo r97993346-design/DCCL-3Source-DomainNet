@@ -1,0 +1,78 @@
+{
+  "gpu": 1,
+  "order": [
+    "PACS",
+    "VLCS",
+    "OfficeHome"
+  ],
+  "cases": {
+    "PACS": [
+      "PACS",
+      {
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0,
+        "cipt_env_constraint": "mcc"
+      }
+    ],
+    "VLCS": [
+      "VLCS",
+      {
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0,
+        "cipt_env_constraint": "mcc"
+      }
+    ],
+    "OfficeHome": [
+      "OfficeHome",
+      {
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0,
+        "cipt_env_constraint": "mcc"
+      }
+    ]
+  },
+  "cache": true,
+  "workers": 4,
+  "eval_workers": 0,
+  "selection": "earliest_max_source_val",
+  "historical_mcc": "74e7ad6",
+  "mcc_weight_key": "cipt_env_loss_weight",
+  "source_refs": {
+    "PACS": {
+      "trial": 7,
+      "result_branch": "results/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128-pacs",
+      "github_commit": "5ca97abf3fc89bce0d24db493007e9cc2281a38b",
+      "fold_seeds": [
+        280998037,
+        1975502969,
+        683537036,
+        990940125
+      ]
+    },
+    "VLCS": {
+      "trial": 2,
+      "result_branch": "results/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128-vlcs",
+      "github_commit": "2122fc6d899e1c964b5a5f824e96c24814f8117c",
+      "fold_seeds": [
+        1141299501,
+        592449405,
+        374236774,
+        733132323
+      ]
+    },
+    "OfficeHome": {
+      "trial": 5,
+      "result_branch": "results/condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128-officehome",
+      "github_commit": "f9b5cc5aff8054ef695d30ec46dd7e777b5fffa1",
+      "fold_seeds": [
+        1892989228,
+        846366325,
+        1343141770,
+        728627790
+      ]
+    }
+  }
+}
