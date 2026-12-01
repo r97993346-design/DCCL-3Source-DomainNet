@@ -1,0 +1,117 @@
+{
+  "gpu": 1,
+  "order": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V07"
+  ],
+  "cases": {
+    "V01": [
+      "VLCS",
+      {
+        "cipt_s_uniform_weight": 2.0,
+        "cipt_condcov_weight": 2.5,
+        "cipt_env_constraint": "none",
+        "cipt_env_loss_weight": 0.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0,
+        "ind_grad_steps": [],
+        "cipt_neighbor_diagnostics": false
+      }
+    ],
+    "V02": [
+      "VLCS",
+      {
+        "cipt_s_uniform_weight": 2.0,
+        "cipt_condcov_weight": 4.0,
+        "cipt_env_constraint": "none",
+        "cipt_env_loss_weight": 0.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0,
+        "ind_grad_steps": [],
+        "cipt_neighbor_diagnostics": false
+      }
+    ],
+    "V03": [
+      "VLCS",
+      {
+        "cipt_s_uniform_weight": 3.0,
+        "cipt_condcov_weight": 5.0,
+        "cipt_env_constraint": "none",
+        "cipt_env_loss_weight": 0.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0,
+        "ind_grad_steps": [],
+        "cipt_neighbor_diagnostics": false
+      }
+    ],
+    "V04": [
+      "VLCS",
+      {
+        "cipt_s_uniform_weight": 3.0,
+        "cipt_condcov_weight": 7.0,
+        "cipt_env_constraint": "none",
+        "cipt_env_loss_weight": 0.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0,
+        "ind_grad_steps": [],
+        "cipt_neighbor_diagnostics": false
+      }
+    ],
+    "V07": [
+      "VLCS",
+      {
+        "cipt_s_uniform_weight": 4.0,
+        "cipt_condcov_weight": 7.0,
+        "cipt_env_constraint": "none",
+        "cipt_env_loss_weight": 0.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0,
+        "ind_grad_steps": [],
+        "cipt_neighbor_diagnostics": false
+      }
+    ]
+  },
+  "active_losses": [
+    "e_cls",
+    "s_uniform",
+    "condcov"
+  ],
+  "evaluation_cache": true,
+  "selection": "earliest_max_source_val",
+  "num_workers": 4,
+  "eval_num_workers": 0,
+  "extra_gradient_diagnostics": false,
+  "minimum_available_ram_bytes": 10000000000,
+  "fixed_args": {
+    "VLCS": {
+      "algorithm": "CIPTDCCL",
+      "source_sampling": "domain_balanced",
+      "steps": 5001,
+      "checkpoint_freq": 300,
+      "trial_seed": 1,
+      "hparams_seed": 0,
+      "holdout_fraction": 0.2,
+      "aug": 0.0,
+      "evalmode": "all",
+      "num_workers": 4,
+      "eval_num_workers": 0,
+      "model_save": 0
+    }
+  },
+  "seeds": {
+    "VLCS": [
+      1141299501,
+      592449405,
+      374236774,
+      733132323
+    ]
+  }
+}
