@@ -26,6 +26,7 @@ from domainbed.algorithms.cipt_ind import (
     ind_gradient_diagnostics, resolve_ind_config,
 )
 from domainbed.optimizers import get_optimizer
+from domainbed.algorithms.cipt_joint_gradient import joint_gradient_diagnostics
 from domainbed.algorithms.cipt_losses import (
     classification_loss as cipt_classification_loss,
     decomposition_loss_terms,
@@ -181,8 +182,8 @@ class CIPTDCCL(_BaseCIPTDCCL):
         self.env_constraint = str(hparams.get("cipt_env_constraint", "mcc")).lower()
         if self.env_constraint not in (
                 "mcc", "relative_distance", "center_mse",
-                "mean_template_mse", "none"):
-            raise ValueError("cipt_env_constraint must be mcc, relative_distance, center_mse, mean_template_mse, or none")
+                "mean_template_mse", "none", "rd_mcc"):
+            raise ValueError("cipt_env_constraint must be mcc, relative_distance, center_mse, mean_template_mse, none, or rd_mcc")
         if self.cipt_template_mode != "b5b" or self.prompt_selector_mode != "random":
             raise ValueError("env_anchor requires cipt_template_mode=b5b and cipt_selector_mode=random")
         self.inference_mode = str(hparams.get("cipt_env_inference", "e_only")).lower()
@@ -199,6 +200,13 @@ class CIPTDCCL(_BaseCIPTDCCL):
         self.s_uniform_weight = s_weight if self.use_de else 0.0
         self.gamma = coefficient("cipt_gamma", self.gamma)
         self.env_loss_weight = coefficient("cipt_env_loss_weight", 1.0)
+        self.joint_env = self.env_constraint == "rd_mcc"
+        if self.joint_env and self.env_loss_weight:
+            raise ValueError("rd_mcc requires cipt_env_loss_weight=0; set RD and MCC weights separately")
+        self.rd_weight = (coefficient("cipt_rd_weight", 0.0) if self.joint_env
+                          else self.env_loss_weight if self.env_constraint == "relative_distance" else 0.0)
+        self.mcc_weight = (coefficient("cipt_mcc_weight", 0.0) if self.joint_env
+                           else self.env_loss_weight if self.env_constraint == "mcc" else 0.0)
         # Independent classifier text switch: keep learnable CIPT prompts by
         # default; optionally replace them with frozen 80-template prototypes.
         # This does NOT alter the RD / Center-MSE teacher bank or formula.
@@ -233,7 +241,10 @@ class CIPTDCCL(_BaseCIPTDCCL):
         # random or all). mean_template_mse remains the original all-80 control.
         if self.env_constraint == "mean_template_mse" and self.env_selection != "all":
             raise ValueError("mean_template_mse requires all 80 official templates")
-        self.env_active = self.env_constraint != "none" and self.env_loss_weight > 0.0
+        self.env_active = (bool(self.rd_weight or self.mcc_weight) if self.joint_env
+                           else self.env_constraint != "none" and self.env_loss_weight > 0.0)
+        if self.joint_env:
+            print(f"CIPT independent environment weights: RD={self.rd_weight}, MCC={self.mcc_weight}")
         self.fusion_mode = "none"
         self.env_kl_active = self.fused_cls_active = False
 
@@ -299,24 +310,21 @@ class CIPTDCCL(_BaseCIPTDCCL):
             indices, metrics = self.random_selector(visual, bank)
         else:
             indices, metrics = self.entropy_selector(visual, bank, scale)
-        if self.env_constraint == "mcc":
-            # Compute [B,80,C], then gather [B,n,C]. No [B,n,n,C] tensor
-            # or [B,n,C,D] copy of the entire bank is needed.
+        terms = {}
+        if self.mcc_weight:
             logits = class_prompt_logits(causal, bank, scale)
             logits = logits.gather(1, indices[:, :, None].expand(-1, -1, bank.shape[0]))
-            loss = prompt_consistency_loss(logits.float())
-        elif self.env_constraint == "relative_distance":
-            loss = relative_distance_loss(
+            terms["mcc"] = prompt_consistency_loss(logits.float())
+        if self.rd_weight:
+            terms["rd"] = relative_distance_loss(
                 causal, self.env_class_anchors, bank, labels, indices,
                 anchor_mode=self.rd_anchor_mode,
             )
-        elif self.env_constraint in ("center_mse", "mean_template_mse"):
-            loss = template_alignment_loss(
+        if self.env_constraint in ("center_mse", "mean_template_mse"):
+            terms[self.env_constraint] = template_alignment_loss(
                 causal, bank, labels, indices, mode=self.env_constraint,
             )
-        else:
-            raise RuntimeError("Disabled environment constraint must bypass selection")
-        return loss, metrics
+        return terms, metrics
 
     def _clip_ce_visual(self, images):
         # CLIP is frozen; leave gradient flow through the text encoder only.
@@ -390,17 +398,20 @@ class CIPTDCCL(_BaseCIPTDCCL):
         selector_metrics = self._empty_selector_metrics(causal, prompt_count=0)
         anchor_mode = self.objective_mode == "env_anchor"
         anchor_metrics = {}
+        anchor_terms = {}
+        joint_mode = anchor_mode and self.joint_env
         if anchor_mode:
             if self.env_active:
-                loss_env, selection_metrics = self._env_anchor_loss(visual, causal, labels)
+                anchor_terms, selection_metrics = self._env_anchor_loss(visual, causal, labels)
+                loss_env = sum(anchor_terms.values()) if joint_mode else next(iter(anchor_terms.values()))
                 selector_metrics["prompt_count"] = causal.new_tensor(float(self.env_topk))
                 anchor_metrics.update(self._selector_metric_items(selection_metrics))
             else:
                 anchor_metrics["entropy_selector_active"] = 0.0
             anchor_metrics.update({
                 "env_loss": loss_env.item(),
-                "env_mcc_loss": loss_env.item() if self.env_constraint == "mcc" else 0.0,
-                "env_rd_loss": loss_env.item() if self.env_constraint == "relative_distance" else 0.0,
+                "env_mcc_loss": anchor_terms.get("mcc", zero).item(),
+                "env_rd_loss": anchor_terms.get("rd", zero).item(),
                 "env_center_mse_loss": loss_env.item() if self.env_constraint == "center_mse" else 0.0,
                 "env_mean_template_mse_loss": loss_env.item() if self.env_constraint == "mean_template_mse" else 0.0,
                 "env_loss_w": self.env_loss_weight if self.env_active else 0.0,
@@ -409,7 +420,7 @@ class CIPTDCCL(_BaseCIPTDCCL):
                 "env_anchor_active": float(self.env_active),
                 "random_selector_active": float(self.env_active and self.env_selection == "random"),
                 "env_rd_selected_anchor": float(
-                    self.env_active and self.env_constraint == "relative_distance"
+                    self.rd_weight > 0
                     and self.rd_anchor_mode == "selected"
                 ),
             })
@@ -450,18 +461,31 @@ class CIPTDCCL(_BaseCIPTDCCL):
                 visual, causal, labels, y, domain_batches=kwargs.get("d"),
             )
         )
-        env_term = (self.env_loss_weight if anchor_mode else self.env_kl_weight) * loss_env
+        loss_rd = anchor_terms.get("rd", zero)
+        loss_mcc = anchor_terms.get("mcc", zero)
+        if joint_mode:
+            env_term = self.rd_weight * loss_rd + self.mcc_weight * loss_mcc
+        else:
+            env_term = (self.env_loss_weight if anchor_mode else self.env_kl_weight) * loss_env
         if anchor_mode:
             anchor_metrics["env_loss_term"] = env_term.item()
         fused_cls_term = self.fused_cls_weight * loss_fused_cls
         base = base + fused_cls_term
         total = base + con_weight * loss_con + env_term
-        loss_rd = loss_env if anchor_mode and self.env_constraint == "relative_distance" else zero
         grad_metrics = {}
         if kwargs.get("step") in self.ind_grad_steps:
             grad_metrics = ind_gradient_diagnostics(
                 causal, spurious, loss_e, loss_s, loss_rd, loss_ind, self.ind_weight,
             )
+            if joint_mode and (record := getattr(self, "record_joint_gradients", None)):
+                components = {
+                    "e_cls": (loss_e, self.e_cls_weight),
+                    "s_uniform": (loss_s, self.s_uniform_weight),
+                    "condcov": (loss_ind, self.ind_weight),
+                    "rd": (loss_rd, self.rd_weight),
+                    "mcc": (loss_mcc, self.mcc_weight),
+                }
+                record(joint_gradient_diagnostics(self, causal, spurious, components))
 
         if self.debug_shapes:
             print(
@@ -487,13 +511,17 @@ class CIPTDCCL(_BaseCIPTDCCL):
             name = "original_ind" if self.ind_mode == "original" else self.ind_mode
             ind_metrics[f"loss_{name}"] = ind_value
         supcon_metrics = {}
-        if self.contrastive_type == "clip_guided_supcon" and anchor_mode:
+        if anchor_mode and (joint_mode or self.contrastive_type == "clip_guided_supcon"):
             components = {
                 "e_cls": (e_value, self.e_cls_weight), "s_uniform": (s_value, self.s_uniform_weight),
-                "condcov": (ind_value, self.ind_weight), "rd": (anchor_metrics.get("env_rd_loss", 0.0), self.env_loss_weight),
+                "condcov": (ind_value, self.ind_weight),
+                "rd": (anchor_metrics.get("env_rd_loss", 0.0), self.rd_weight if joint_mode else self.env_loss_weight),
                 "contrastive": (con_value, con_weight),
             }
             supcon_metrics = {"loss_contrastive": con_value, "tr_loss": total_value}
+            if joint_mode:
+                components["mcc"] = (anchor_metrics["env_mcc_loss"], self.mcc_weight)
+                supcon_metrics["loss_mcc"] = anchor_metrics["env_mcc_loss"]
             for name, (value, weight) in components.items():
                 supcon_metrics[f"weight_{name}"] = weight
                 supcon_metrics[f"weighted_{name}"] = weight * value
