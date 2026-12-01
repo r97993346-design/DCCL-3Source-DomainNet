@@ -2,7 +2,6 @@
 import fcntl
 import os
 import statistics
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -94,22 +93,18 @@ def prepare():
     p.write_json(ROOT / "protocol.json", dict(gpu=GPU,order=list(CASES),cases=CASES,
         fixed_args=args,training_seeds=seeds,model_selection="earliest_max_source_val",
         diagnostics_steps=STEPS, fixed_hparams=required, eval_cache=True,
-        minimum_available_ram_bytes=10_000_000_000))
+        minimum_available_ram_bytes=10_000_000_000,startup_gate="system_ram_only"))
     return args, effective
 
 
-def resource_gate(gpu, case, fold):
+def resource_gate(case, fold):
     while True:
         ram = runner.available_ram_kib() * 1024
-        query = subprocess.check_output(["nvidia-smi","-i",gpu,"--query-compute-apps=pid",
-                                         "--format=csv,noheader,nounits"], text=True)
-        busy = [int(pid) for pid in query.splitlines() if pid.strip().isdigit()]
-        if ram > 10_000_000_000 and not busy:
+        if ram > 10_000_000_000:
             p.write_json(ROOT / "resource_gate.json", dict(case=case,fold=fold,gpu=GPU,
-                         available_ram_bytes=ram,gpu0_compute_pids=busy))
+                         available_ram_bytes=ram))
             return
-        status("waiting_for_gpu0_or_ram",case=case,fold=fold,
-               available_ram_bytes=ram,gpu0_compute_pids=busy)
+        status("waiting_for_ram",case=case,fold=fold,available_ram_bytes=ram)
         time.sleep(15)
 
 
@@ -223,7 +218,7 @@ def run():
                 if good:
                     attempt=good[-1]
                 else:
-                    resource_gate(gpu,case,fold)
+                    resource_gate(case,fold)
                     attempt=parent/f"attempt_{len(attempts)+1:03d}"
                     runner.start_attempt(attempt,DATASET,fold,number,folder/"config.json",
                                          GPU,runner.environment_for(gpu),lock.fileno())
