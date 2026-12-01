@@ -219,3 +219,25 @@ HParams:
 	cipt_causal_contrastive_weight: 0.0
 	cipt_contrastive_warmup_steps: 0
 	cipt_env_inference: e_only
+Dataset:
+	[TerraIncognita] #envs=4, #classes=10
+	env0: L100 (#4879)
+	env1: L38 (#9767)
+	env2: L43 (#4020)
+	env3: L46 (#6122)
+
+[37m[36mINFO[0m[0m 12/01 18:18:34 | checkpoint_freq = 100
+[37m[36mINFO[0m[0m 12/01 18:18:34 | Training budget: 5000 updates, including evaluation at the final step
+[37m[36mINFO[0m[0m 12/01 18:18:34 | Target test envs = [[2]]
+[37m[36mINFO[0m[0m 12/01 18:18:34 | 
+[37m[36mINFO[0m[0m 12/01 18:18:34 | Fold RNG: strategy=domainbed_sweep, test_envs=[2], seed=692289322, hparams_seed=0, trial_seed=1
+[37m[36mINFO[0m[0m 12/01 18:19:48 | Testenv name escaping te_L43 -> te_L43
+[37m[36mINFO[0m[0m 12/01 18:19:48 | Test envs = [2], name = te_L43
+[37m[36mINFO[0m[0m 12/01 18:19:48 | Source sampling: domain_balanced
+[37m[36mINFO[0m[0m 12/01 18:19:48 | Batch sizes for each domain: [32, 32, 0, 32] (total=96)
+[37m[36mINFO[0m[0m 12/01 18:19:48 | steps-per-epoch for each domain: 122.00, 244.19, 153.06 -> min = 122.00
+[37m[36mINFO[0m[0m 12/01 18:19:48 | DataLoader workers: train=4 per source domain (12 total), eval=0 per loader
+[37m[36mINFO[0m[0m 12/01 18:22:54 | # of params = 151200257
+[37m[36mINFO[0m[0m 12/01 18:22:54 | CIPT cosine LR: initial=[2e-05], eta_min=0.0, T_max=5000 steps
+[37m[36mINFO[0m[0m 12/01 18:44:43 | test_in     test_out    train_in    train_out   tr_outloss  env0_in     env0_out    env1_in     env1_out    env2_in     env2_out    env3_in     env3_out    step        epoch       entropy_se  env_loss    env_mcc_lo  env_rd_los  env_center  env_mean_t  env_loss_w  env_topk    env_all_te  env_anchor  random_sel  env_rd_sel  env_loss_t  e_feature_  e_feature_  e_feature_  s_feature_  s_feature_  s_feature_  condcov_va  loss_condc  ind_grad_e  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_e  ind_grad_s  nbr_check   nbr_pur_v   nbr_pur_e   nbr_gap     nbr_cover   nbr_drop    cg_contras  cg_valid_a  cg_cross_d  cg_teacher  cg_teacher  cg_teacher  cg_active   nbr_wmean   nbr_wmax    prompt_sel  prompt_cou  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  total_loss  loss_total  loss_e_cls  loss_s_uni  loss_rd     loss_clip_  ind_weight  cipt_base_  cipt_cls_l  cipt_de_lo  cipt_de_or  cipt_de_au  cipt_ind_l  causal_con  dccl_contr  contrastiv  contrastiv  pre_cl_los  reg_loss    mean_e_nor  mean_s_nor  mean_es_co  ablation_d  ablation_i  ablation_t  ablation_c  class_text  class_text  e_cls_loss  fused_cls_  s_uni_loss  env_kl_los  e_cls_w     fused_cls_  s_uni_w     env_kl_w    e_cls_term  fused_cls_  s_uni_term  env_kl_ter  env_shift   env_spread  env_l2_shi  env_spread  env_pred_a  sigm_activ  inference_  env_active  env_kl_act  fused_cls_  e_only_inf  loss_mcc    loss_contr  weight_e_c  weighted_e  weight_s_u  weighted_s  weight_con  weighted_c  weight_rd   weighted_r  weight_mcc  weighted_m  weight_con  weighted_c  lr          step_time   eval_time   eval_visua  eval_visua 
+[37m[36mINFO[0m[0m 12/01 18:44:43 | 0.330846    0.313433    0.352751    0.367589    2.333961    0.528945    0.545641    0.223061    0.236047    0.330846    0.313433    0.306247    0.321078    0           0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.003364    0.044066    0.000338    0.003364    0.044066    0.000338    8.000000    0.003714    4.508854    0.000000    3.351804    0.003094    0.003094    0.003094    0.003094    0.022902    0.000000    0.014440    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    7.468559    7.468559    2.389654    2.537595    0.000000    0.000000    1.000000    7.468559    2.389654    4.927250    4.927250    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    2.389654    0.000000    2.537595    0.000000    1.000000    0.000000    2.000000    0.000000    2.389654    0.000000    5.075191    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    2.389654    2.000000    5.075191    1.000000    0.003714    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000020    0.728124    1307.68907  0           50964128   
