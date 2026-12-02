@@ -25,6 +25,8 @@ root=Path('/root/autodl-tmp/outputs/causal_random_linear_trial1_20261202')
 ref=json.loads((root/'reference'/f'{opts.dataset}.json').read_text())
 manifest=json.loads((Path('/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests')/f'{opts.dataset}_env{opts.fold}.json').read_text())
 hp=dict(ref['hparams'])
+# Explicitly disable even dormant zero-weight CL in the text-free experiment.
+hp['cipt_use_contrastive']=False
 # Persist requested effective hparams, with text-related keys retained only as
 # inactive reference metadata.
 steps,check=(3,1) if opts.smoke else (ref['fixed_args']['steps'],ref['fixed_args']['checkpoint_freq'])
