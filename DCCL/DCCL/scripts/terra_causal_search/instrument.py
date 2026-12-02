@@ -118,6 +118,47 @@ CIPTDCCL.encode_eval_visual=encode
 CosineAnnealingLR.step=cosine_step
 first=register_optimizer_step_pre_hook(pre)
 second=register_optimizer_step_post_hook(post)
+
+# Observe the same pre-backward graph without accumulating parameter gradients.
+import domainbed.algorithms.cipt_env_kl as env_module
+from gradient_observer import joint_gradient_diagnostics
+original_init=CIPTDCCL.__init__
+model_holder={}
+def capture_init(self,*args,**kwargs):
+    original_init(self,*args,**kwargs)
+    model_holder['model']=self
+CIPTDCCL.__init__=capture_init
+original_diagnostic=env_module.ind_gradient_diagnostics
+diagnostic_path=destination.parent/'gradient_diagnostics.jsonl'
+diagnostic_index=0
+def observe(e,s,le,ls,lrd,lcc,weight):
+    global diagnostic_index
+    model=model_holder['model']
+    rng=torch.random.get_rng_state()
+    cuda_rng=torch.cuda.get_rng_state()
+    parameters=[p for p in model.parameters() if p.requires_grad]
+    previous=[p.grad for p in parameters]
+    terms={'e_cls':(le,model.e_cls_weight),'s_uniform':(ls,model.s_uniform_weight),
+           'condcov':(lcc,weight),'rd':(lrd,0.),'mcc':(lrd,0.)}
+    observation=joint_gradient_diagnostics(model,e,s,terms)
+    original=original_diagnostic(e,s,le,ls,lrd,lcc,weight)
+    check('diagnostic parameter accumulation',all(p.grad is old for p,old in zip(parameters,previous)),True)
+    check('diagnostic CPU RNG',torch.equal(rng,torch.random.get_rng_state()),True)
+    check('diagnostic CUDA RNG',torch.equal(cuda_rng,torch.cuda.get_rng_state()),True)
+    record=dict(step=config['ind_grad_steps'][diagnostic_index],**observation,
+        losses={name:dict(raw=float(loss.detach()),weight=w,weighted=float(loss.detach())*w)
+                for name,(loss,w) in terms.items()})
+    total=sum(x['weighted'] for x in record['losses'].values())
+    for item in record['losses'].values():item['share']=item['weighted']/total if total else None
+    for scope,norms in observation['norms'].items():
+        denominator=norms['e_cls']['weighted']
+        record.setdefault('ratios',{})[scope]={
+          'S_over_E':norms['s_uniform']['weighted']/denominator if denominator else None,
+          'CondCov_over_E':norms['condcov']['weighted']/denominator if denominator else None}
+    with diagnostic_path.open('a') as stream:stream.write(json.dumps(record,allow_nan=False)+'\n')
+    diagnostic_index+=1
+    return original
+env_module.ind_gradient_diagnostics=observe
 sys.argv=[str(code/"train_all.py"),*args]
 with destination.open("x",buffering=1) as trace:
     runpy.run_path(sys.argv[0],run_name="__main__")

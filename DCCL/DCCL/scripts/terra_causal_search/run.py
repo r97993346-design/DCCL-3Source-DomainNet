@@ -12,13 +12,13 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'terra_causal_search')
 import core
 
 p, runner = core.p, core.runner
-NAME='terra_causal_weight_search_20261201'
+NAME='terra_low_weight_causal_search_20261202'
 ROOT=Path('/media/hooasia/data/outputs')/NAME
 SOURCE=ROOT/'reference'
 DATASETS=('TerraIncognita',)
 METRICS=('source_val','iid','test_in','test_out')
-WEIGHTS={f'T{i}':('TerraIncognita',s,cov) for i,(s,cov) in
-         enumerate(((.5,1.),(2.,1.),(.5,5.),(2.,3.),(2.,5.),(3.,5.)))}
+WEIGHTS={f'B{i}':('TerraIncognita',s,cov) for i,(s,cov) in
+         enumerate(((0.,0.),(.1,1.),(.25,1.),(.75,1.),(1.,1.),(.5,0.),(.5,.1),(.5,.5)))}
 CASES={case:(ds,dict(cipt_s_uniform_weight=s,cipt_condcov_weight=cov,
           cipt_env_constraint='none',cipt_env_loss_weight=0.,
           cipt_use_contrastive=False,cipt_causal_contrastive_weight=0.,
@@ -69,7 +69,15 @@ def prepare():
 def report(bases):
     rows=[]
     folds=[]
-    reference=None
+    reference=p.read_json(ROOT.parent/'terra_causal_weight_search_20261201/TerraIncognita/trials/T0/result.json')
+    for historical in range(6):
+        folder=ROOT.parent/'terra_causal_weight_search_20261201/TerraIncognita/trials'/f'T{historical}'
+        result=p.read_json(folder/'result.json')
+        cfg=p.read_json(folder/'config.json')
+        rows.append(dict(case=f'T{historical}',s_weight=cfg['cipt_s_uniform_weight'],condcov_weight=cfg['cipt_condcov_weight'],
+                    **{k:result[k] for k in METRICS},**{k+'_delta_pp_vs_T0':100*(result[k]-reference[k]) for k in METRICS}))
+        for f in result['folds']:
+            folds.append(dict(case=f'T{historical}',domain=f['domain'],seed=f['seed'],checkpoint=f['selected_step'],**{k:f[k] for k in METRICS}))
     for case,(dataset,_) in CASES.items():
         path=folder_for(case,dataset)/'result.json'
         if not path.exists():continue
@@ -81,19 +89,21 @@ def report(bases):
         for f in result['folds']:
             folds.append(dict(case=case,domain=f['domain'],seed=f['seed'],checkpoint=f['selected_step'],
                               **{k:f[k] for k in METRICS}))
+    diagnostic_files=list(ROOT.glob('TerraIncognita/trials/*/env*/attempt_*/gradient_diagnostics.jsonl'))
+    summary={}
+    for diagnostic in diagnostic_files:
+        records=p.read_rows(diagnostic)
+        summary[str(diagnostic.relative_to(ROOT))]=dict(records=len(records),first_step=records[0]['step'] if records else None,last_step=records[-1]['step'] if records else None)
+    p.write_json(ROOT/'gradient_summary.json',summary)
+    p.write_text(ROOT/'final_analysis.md','# Terra low-weight causal search\n\nSource Val selects checkpoints and configurations. IID and Test Out are reporting metrics.\n\n'+
+        'T0-T5 use Check100 and 5000 updates. Check300 high-weight experiments are archived separately.\n\n'+
+        'Completed low-weight cases: '+str(sum((folder_for(c,d)/'result.json').exists() for c,(d,_) in CASES.items()))+'/8.\n')
     p.write_csv(ROOT/'comparison.csv',rows,['case','s_weight','condcov_weight',*METRICS,*[k+'_delta_pp_vs_T0' for k in METRICS]])
     p.write_csv(ROOT/'folds_comparison.csv',folds,['case','domain','seed','checkpoint',*METRICS])
 
 def wait_for_gpu1(gpu):
-    while True:
-        output=subprocess.check_output(['nvidia-smi','-i',gpu,'--query-compute-apps=pid',
-            '--format=csv,noheader,nounits'],text=True)
-        busy=[int(x) for x in output.splitlines() if x.strip().isdigit()]
-        available=runner.available_ram_kib()*1024
-        if not busy and available>10_000_000_000:
-            p.write_json(ROOT/'startup_gate.json',dict(gpu=1,compute_pids=busy,available_ram_bytes=available))
-            return
-        status('waiting_for_gpu1_or_ram',gpu1_compute_pids=busy,available_ram_bytes=available)
+    while runner.available_ram_kib()*1024<=10_000_000_000:
+        status('waiting_for_ram',available_ram_bytes=runner.available_ram_kib()*1024)
         time.sleep(15)
 
 def gradient_breakdown(row,cfg):
@@ -110,6 +120,7 @@ def gradient_breakdown(row,cfg):
 def run():
     with (ROOT/'ablation.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if (ROOT/'stop.request').exists():raise SystemExit('User stop marker present')
         bases=prepare()
         report(bases)
         gpu=runner.gpu_uuids()[1]
@@ -158,7 +169,7 @@ def run():
             p.write_json(folder/'result.json',p.summarize(folds))
             report(bases)
             status('case_complete',case=case,dataset=ds)
-        status('stopped',completed_cases=list(CASES),completed_folds=24)
+        status('stopped',completed_cases=list(CASES),completed_folds=32)
 
 if __name__=='__main__':
     if len(sys.argv)>2 and sys.argv[2]=='prepare':
