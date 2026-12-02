@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "paper_section": "5.1",
+  "paper_url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/00454.pdf#page=8",
+  "stage2_base_lr": {
+    "PACS": 0.002,
+    "VLCS": 0.002,
+    "OfficeHome": 0.0002,
+    "TerraIncognita": 0.002
+  },
+  "first_update_lr_due_to_preserved_warmup": 1e-05,
+  "official_optimizer": "Both G and D are AdamW and read cfg.OPTIM.LR directly",
+  "configurations_checked": 96,
+  "stage1_configuration_comparisons_passed": 48,
+  "only_learning_change": "OfficeHome Stage2 base learning rate 0.002 -> 0.0002",
+  "protected_files_verified": 123,
+  "protected_files_changed": [],
+  "current_training_pid": 55552,
+  "current_training_command": "/root/miniconda3/envs/cipt/bin/python -u /root/autodl-tmp/spg-unified-20261202/spg_unified.py VLCS --target 0 --trial 1 --stage 2 ",
+  "old_current_job_reporting": "Already running job retains old in-memory after_train. Separate watcher evaluates its selected generator after complete.json appears.",
+  "smoke_completed": {
+    "dataset": "VLCS",
+    "target": 0,
+    "trial_seed": 1,
+    "domain": null,
+    "stage": 2,
+    "training_seed": 1141299501,
+    "epochs": 1,
+    "batches_per_epoch": 232,
+    "counters": {
+      "parse": 464,
+      "main": 232,
+      "G": 232,
+      "D": 232,
+      "prompt": 0
+    },
+    "best_epoch": 1,
+    "source_val": 57.712475566375254,
+    "test_out": 84.09893992932862,
+    "target_used_for_selection": false,
+    "manifest_sha256": "b4cafcf8d9593f8649f704469cfb790611e30c5c02bfd5a749fab0510f1d4043"
+  },
+  "smoke_gradient_checks": {
+    "frozen_encoder_unchanged": true,
+    "trainable_models_changed": true,
+    "finite_nonzero_gradients": true
+  },
+  "smoke_target_reporting": {
+    "dataset": "VLCS",
+    "target": 0,
+    "trial_seed": 1,
+    "training_seed": 1141299501,
+    "IID": 87.89752650176679,
+    "test_out": 86.21908127208481,
+    "test_in": 87.89752650176679,
+    "source_val": 57.712475566375254,
+    "best_epoch": 1,
+    "units": "percent",
+    "selection": "earliest maximum source validation macro accuracy",
+    "target_used_for_selection": false,
+    "target_used_for_training": false,
+    "target_sample_counts": {
+      "test_out": 283,
+      "test_in": 1132
+    },
+    "checkpoint": "/root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage2/generator/model-best.pth.tar",
+    "checkpoint_sha256": "048705f51ca6a87a56fe1aedda3f00b481315d182e335390a96963105988fca9",
+    "evaluation_rng": "same entry RNG state per split; restored after evaluation"
+  },
+  "reporting_test_limitation": "Re-evaluation uses a freshly initialized evaluation process; official stochastic generator may produce different target scores from the old test_out record. The checkpoint SHA256 and source-selected epoch are identical.",
+  "watcher_session": "spg-pending-target-metrics"
+}

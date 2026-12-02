@@ -1,0 +1,36 @@
+{
+  "dataset": "PACS",
+  "target": 0,
+  "domain": "art_painting",
+  "training_seed": 1517293781,
+  "updates": 3,
+  "evaluations": 3,
+  "step0": "evaluation after the first Adam update",
+  "best_step": 2,
+  "iid": 0.5625,
+  "test_in": 0.5625,
+  "test_out": 0.3125,
+  "source_val": 0.25,
+  "train_in": 0.08333333333333333,
+  "selection": "earliest maximum train_out",
+  "elapsed_seconds": 20.81394936144352,
+  "peak_vram_bytes": 6609139712,
+  "official_commit": "fb8700b4b92b0db168e1fb56b54d1631026c4f11",
+  "gradient_checks": [
+    {
+      "update": 1,
+      "lora_gradient_norm": 0.15692734718322754
+    },
+    {
+      "update": 2,
+      "lora_gradient_norm": 0.15692734718322754
+    },
+    {
+      "update": 3,
+      "lora_gradient_norm": 1.0282946825027466
+    }
+  ],
+  "smoke": true,
+  "frozen_clip_unchanged": true,
+  "upstream_update_bitwise_match": true
+}

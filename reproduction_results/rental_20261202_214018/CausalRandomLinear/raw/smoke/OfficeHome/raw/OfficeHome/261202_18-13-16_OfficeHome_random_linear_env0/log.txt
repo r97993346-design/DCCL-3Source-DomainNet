@@ -1,0 +1,282 @@
+[37m[36mINFO[0m[0m 12/02 18:13:16 | Command :: /root/autodl-tmp/causal_random_linear_trial1_20261202-code/DCCL/DCCL/train_all.py OfficeHome_random_linear_env0 /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/OfficeHome/config.json --dataset OfficeHome --test_envs 0 --algorithm CIPTDCCL --data_dir /root/autodl-tmp/datasets --cipt_clip_path /root/autodl-tmp/weights/ViT-B-16.pt --output_root /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/OfficeHome/raw --source_only_selection --deterministic --steps 3 --checkpoint_freq 1 --model_save 0 --cipt_cache_eval_visual --trial_seed 1 --hparams_seed 0 --holdout_fraction 0.2 --aug 0.0 --evalmode all --num_workers 8 --eval_num_workers 0 --source_sampling domain_balanced
+Environment:
+	Python: 3.10.8
+	PyTorch: 2.5.1+cu121
+	Torchvision: 0.20.1+cu121
+	CUDA: 12.1
+	CUDNN: 90100
+	NumPy: 2.2.6
+	PIL: 12.0.0
+Args:
+	TN: False
+	algorithm: CIPTDCCL
+	aug: 0.0
+	checkpoint_freq: 1
+	cipt_beta: 4.0
+	cipt_cache_eval_visual: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /root/autodl-tmp/weights/ViT-B-16.pt
+	cipt_condcov_weight: None
+	cipt_contrastive_warmup_epochs: None
+	cipt_contrastive_weight: 1.0
+	cipt_coopood_weight: None
+	cipt_debug_shapes: False
+	cipt_enabled: True
+	cipt_gamma: 5.0
+	cipt_k: 4
+	cipt_prompt_init: a photo of a
+	cipt_prompt_length: 16
+	cipt_selector_candidates: 8
+	cipt_selector_mode: random
+	cipt_tda_heads: 1
+	configs: ['/root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/OfficeHome/config.json']
+	data_dir: /root/autodl-tmp/datasets
+	dataset: OfficeHome
+	debug: False
+	deterministic: True
+	domainnet_auto_source_count: 3
+	epochs: None
+	erm_baseline: weak
+	eval_num_workers: 0
+	evalmode: all
+	fixed_fold_seed: False
+	holdout_fraction: 0.2
+	hparams_seed: 0
+	ind_grad_steps: None
+	ind_mode: None
+	l: 1
+	l_d: None
+	l_layer: None
+	label_ratio: 1.0
+	lamda: 5
+	log: False
+	mix: 0
+	model: resnet50
+	model_save: 0
+	n_layer: 1
+	name: OfficeHome_random_linear_env0
+	num_workers: 8
+	out_dir: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/OfficeHome/raw/OfficeHome/261202_18-13-16_OfficeHome_random_linear_env0
+	out_root: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/OfficeHome/raw/OfficeHome
+	output_root: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/OfficeHome/raw
+	pos_mask: False
+	prebuild_loader: False
+	re_w: False
+	sample_d: False
+	seed: 0
+	show: False
+	source_envs: None
+	source_only_selection: True
+	source_sampling: domain_balanced
+	start_epoch: 1000
+	steps: 3
+	sup: True
+	t: 0.1
+	t_pre: 0.2
+	target_env: None
+	tb_freq: 10
+	test_envs: [0]
+	trial_seed: 1
+	two_ce: False
+	unique_name: 261202_18-13-16_OfficeHome_random_linear_env0
+	weak_erm: False
+	work_dir: .
+HParams:
+	data_augmentation: True
+	val_augment: False
+	resnet18: False
+	resnet_dropout: 0.0
+	class_balanced: False
+	optimizer: adam
+	cipt_enabled: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /root/autodl-tmp/weights/ViT-B-16.pt
+	cipt_beta: 4.0
+	cipt_gamma: 0.0
+	cipt_k: 4
+	cipt_prompt_length: 4
+	cipt_prompt_init: a photo of a
+	cipt_template_mode: b5b
+	cipt_neutral_subject: subject
+	cipt_tda_heads: 1
+	cipt_selector_mode: random
+	cipt_selector_candidates: 8
+	cipt_contrastive_weight: 0.0
+	cipt_contrastive_temperature: 0.07
+	cipt_contrastive_type: clip_guided_cross_domain
+	cipt_clip_teacher_temperature: 0.2
+	cipt_clip_teacher_mix: 0.25
+	cipt_clip_teacher_topk: 0
+	cipt_neighbor_k: 5
+	cipt_neighbor_alpha: 0.5
+	cipt_neighbor_diagnostics: False
+	cipt_use_aug_view: False
+	cipt_debug_shapes: False
+	cipt_objective: env_anchor
+	ind_mode: condcov
+	cipt_condcov_weight: 5.0
+	cipt_coopood_weight: None
+	ind_grad_steps: 
+	cipt_env_kl_weight: 0.0
+	cipt_fused_cls_weight: 0.0
+	cipt_env_constraint: none
+	cipt_env_topk: 80
+	cipt_env_loss_weight: 0.0
+	cipt_env_selection: all
+	cipt_class_text_mode: learnable
+	cipt_lr_schedule: cosine
+	cipt_lr_min: 0.0
+	cipt_rd_anchor_mode: full
+	cipt_e_cls_weight: 1.0
+	cipt_s_uniform_weight: 0.5
+	freeze_bn: True
+	pretrained: True
+	lr: 2e-05
+	batch_size: 32
+	weight_decay: 0.0
+	t: 0.1
+	t_pre: 0.3
+	l: 1
+	l_d: 0.05
+	l_layer: 5
+	n_layer: 1
+	sup: True
+	two_ce: False
+	sample_d: False
+	re_w: False
+	pos_mask: False
+	mix: 0
+	aug: 0.0
+	model: resnet50
+	label_ratio: 1.0
+	TN: False
+	lamda: 5
+	start_epoch: 1000
+	log: False
+	swad: None
+	swad_kwargs: 
+	  n_converge: 3
+	  n_tolerance: 6
+	  tolerance_ratio: 0.3
+	test_batchsize: 64
+	indomain_test: False
+	cipt_pure: False
+	cipt_use_de: True
+	cipt_use_ind: False
+	cipt_use_tda: False
+	cipt_use_contrastive: False
+	cipt_causal_contrastive_weight: 0.0
+	cipt_contrastive_warmup_steps: 0
+	cipt_class_names: 
+	  - Alarm_Clock
+	  - Backpack
+	  - Batteries
+	  - Bed
+	  - Bike
+	  - Bottle
+	  - Bucket
+	  - Calculator
+	  - Calendar
+	  - Candles
+	  - Chair
+	  - Clipboards
+	  - Computer
+	  - Couch
+	  - Curtains
+	  - Desk_Lamp
+	  - Drill
+	  - Eraser
+	  - Exit_Sign
+	  - Fan
+	  - File_Cabinet
+	  - Flipflops
+	  - Flowers
+	  - Folder
+	  - Fork
+	  - Glasses
+	  - Hammer
+	  - Helmet
+	  - Kettle
+	  - Keyboard
+	  - Knives
+	  - Lamp_Shade
+	  - Laptop
+	  - Marker
+	  - Monitor
+	  - Mop
+	  - Mouse
+	  - Mug
+	  - Notebook
+	  - Oven
+	  - Pan
+	  - Paper_Clip
+	  - Pen
+	  - Pencil
+	  - Postit_Notes
+	  - Printer
+	  - Push_Pin
+	  - Radio
+	  - Refrigerator
+	  - Ruler
+	  - Scissors
+	  - Screwdriver
+	  - Shelf
+	  - Sink
+	  - Sneakers
+	  - Soda
+	  - Speaker
+	  - Spoon
+	  - TV
+	  - Table
+	  - Telephone
+	  - ToothBrush
+	  - Toys
+	  - Trash_Can
+	  - Webcam
+	cipt_env_inference: e_only
+	total_num_domains: 4
+	classifier_mode: random_linear
+	detach_s_classifier: True
+Dataset:
+	[OfficeHome] #envs=4, #classes=65
+	env0: Art (#2427)
+	env1: Clipart (#4365)
+	env2: Product (#4439)
+	env3: RealWorld (#4357)
+
+[37m[36mINFO[0m[0m 12/02 18:14:49 | checkpoint_freq = 1
+[37m[36mINFO[0m[0m 12/02 18:14:49 | Training budget: 3 updates, including evaluation at the final step
+[37m[36mINFO[0m[0m 12/02 18:14:49 | Target test envs = [[0]]
+[37m[36mINFO[0m[0m 12/02 18:14:49 | 
+[37m[36mINFO[0m[0m 12/02 18:14:49 | Fold RNG: strategy=domainbed_sweep, test_envs=[0], seed=1892989228, hparams_seed=0, trial_seed=1
+[37m[36mINFO[0m[0m 12/02 18:16:13 | Testenv name escaping te_Art -> te_Art
+[37m[36mINFO[0m[0m 12/02 18:16:13 | Test envs = [0], name = te_Art
+[37m[36mINFO[0m[0m 12/02 18:16:13 | Source sampling: domain_balanced
+[37m[36mINFO[0m[0m 12/02 18:16:13 | Batch sizes for each domain: [0, 32, 32, 32] (total=96)
+[37m[36mINFO[0m[0m 12/02 18:16:13 | steps-per-epoch for each domain: 109.12, 111.00, 108.94 -> min = 108.94
+[37m[36mINFO[0m[0m 12/02 18:16:13 | DataLoader workers: train=8 per source domain (24 total), eval=0 per loader
+[37m[36mINFO[0m[0m 12/02 18:16:22 | # of params = 86751297
+[37m[36mINFO[0m[0m 12/02 18:16:22 | CIPT cosine LR: initial=[2e-05], eta_min=0.0, T_max=3 steps
+[37m[36mINFO[0m[0m 12/02 18:16:25 | test_in     test_out    train_in    train_out   tr_outloss  env0_in     env0_out    env1_in     env1_out    env2_in     env2_out    env3_in     env3_out    step        epoch       loss_total  total_loss  e_feature_  e_feature_  e_feature_  s_feature_  s_feature_  s_feature_  condcov_va  mean_e_nor  mean_s_nor  mean_es_co  logits_std  logits_abs  e_only_inf  ablation_d  ablation_i  ablation_t  ablation_c  cipt_ind_l  nbr_check   env_anchor  cg_active   env_mcc_lo  env_rd_los  loss_e_cls  weight_e_c  weighted_e  loss_s_uni  weight_s_u  weighted_s  loss_condc  weight_con  weighted_c  loss_rd     weight_rd   weighted_r  loss_mcc    weight_mcc  weighted_m  loss_contr  weight_con  weighted_c  share_e_cl  share_s_un  share_cond  lr          step_time   actual_lr   optimizer_  scheduler_  eval_time   eval_visua  eval_visua 
+[37m[36mINFO[0m[0m 12/02 18:16:25 | 0.000000    0.000000    0.000000    0.000000    4.180059    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0           0.000000    4.397817    4.397817    0.001508    0.044168    0.000788    0.001508    0.044168    0.000788    27.000000   1.000000    1.000000    1.000000    0.039191    0.115401    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.168810    1.000000    4.168810    0.000765    0.500000    0.000382    0.045725    5.000000    0.228624    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.947927    0.000087    0.051986    0.000020    1.725349    0.000020    1           1           1.274538    0           131584     
+[37m[36mINFO[0m[0m 12/02 18:16:25 | 0.000000    0.000000    0.000000    0.000000    4.179957    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1           0.009180    4.430192    4.430192    0.001637    0.044158    0.000792    0.001635    0.044155    0.000792    30.000000   0.999873    0.999808    0.999999    0.039102    0.118232    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.171897    1.000000    4.171897    0.000761    0.500000    0.000380    0.051583    5.000000    0.257914    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.941697    0.000086    0.058217    0.000015    0.350294    0.000015    2           2           0.025596    8           131584     
+[37m[36mINFO[0m[0m 12/02 18:16:26 | 0.000000    0.000000    0.000000    0.000000    4.179915    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    2           0.018359    4.384972    4.384972    0.001675    0.044153    0.000769    0.001674    0.044148    0.000769    29.000000   0.999787    0.999677    0.999998    0.039219    0.109524    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.170946    1.000000    4.170946    0.000763    0.500000    0.000382    0.042729    5.000000    0.213644    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.951191    0.000087    0.048722    0.000005    0.416340    0.000005    3           3           0.088858    8           131584     
+[37m[36mINFO[0m[0m 12/02 18:16:26 | ---
+[37m[36mINFO[0m[0m 12/02 18:16:26 | iid = 0.000%
+[37m[36mINFO[0m[0m 12/02 18:16:26 | last = 0.000%
+[37m[36mINFO[0m[0m 12/02 18:16:26 | last (inD) = 0.000%
+[37m[36mINFO[0m[0m 12/02 18:16:26 | iid (inD) = 0.000%
+[37m[36mINFO[0m[0m 12/02 18:16:27 | === Summary ===
+[37m[36mINFO[0m[0m 12/02 18:16:27 | Command: /root/autodl-tmp/causal_random_linear_trial1_20261202-code/DCCL/DCCL/train_all.py OfficeHome_random_linear_env0 /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/OfficeHome/config.json --dataset OfficeHome --test_envs 0 --algorithm CIPTDCCL --data_dir /root/autodl-tmp/datasets --cipt_clip_path /root/autodl-tmp/weights/ViT-B-16.pt --output_root /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/OfficeHome/raw --source_only_selection --deterministic --steps 3 --checkpoint_freq 1 --model_save 0 --cipt_cache_eval_visual --trial_seed 1 --hparams_seed 0 --holdout_fraction 0.2 --aug 0.0 --evalmode all --num_workers 8 --eval_num_workers 0 --source_sampling domain_balanced
+[37m[36mINFO[0m[0m 12/02 18:16:27 | Unique name: 261202_18-13-16_OfficeHome_random_linear_env0
+[37m[36mINFO[0m[0m 12/02 18:16:27 | Out path: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/OfficeHome/raw/OfficeHome/261202_18-13-16_OfficeHome_random_linear_env0
+[37m[36mINFO[0m[0m 12/02 18:16:27 | Algorithm: CIPTDCCL
+[37m[36mINFO[0m[0m 12/02 18:16:27 | Dataset: OfficeHome
++------------+--------+--------+
+| Selection  |  env0  |  Avg.  |
++------------+--------+--------+
+|    iid     | 0.000% | 0.000% |
+|    last    | 0.000% | 0.000% |
+| last (inD) | 0.000% | 0.000% |
+| iid (inD)  | 0.000% | 0.000% |
++------------+--------+--------+

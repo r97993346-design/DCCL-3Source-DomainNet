@@ -1,0 +1,21 @@
+{
+  "cause": "train_all metadata call used test_envs=[0] while manifest used current held-out fold, causing source/target in-index ordering assertion",
+  "fix": "Pass the actual held-out target to the metadata dataset constructor, retaining all membership/order checks",
+  "smoke": "smoke/PACS_env1_dummy_fix/summary.json",
+  "patched_entry_sha256": "9cd2d4f4e2eaab5de22f013e59f7841455daaa7e7eb7e578fc216124c309f68a",
+  "new_state": {
+    "state": "running",
+    "controller_pid": 244182,
+    "gpu": 0,
+    "order": [
+      "PACS",
+      "VLCS",
+      "OfficeHome",
+      "TerraIncognita"
+    ],
+    "dataset": "PACS",
+    "fold": 1,
+    "training_pid": 244183,
+    "output": "/root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/formal/PACS/env1/attempt_003"
+  }
+}

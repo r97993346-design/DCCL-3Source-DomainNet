@@ -1,0 +1,222 @@
+[37m[36mINFO[0m[0m 12/02 17:56:34 | Command :: /root/autodl-tmp/causal_random_linear_trial1_20261202-code/DCCL/DCCL/train_all.py VLCS_random_linear_env0 /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/VLCS/config.json --dataset VLCS --test_envs 0 --algorithm CIPTDCCL --data_dir /root/autodl-tmp/datasets --cipt_clip_path /root/autodl-tmp/weights/ViT-B-16.pt --output_root /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/VLCS/raw --source_only_selection --deterministic --steps 3 --checkpoint_freq 1 --model_save 0 --cipt_cache_eval_visual --trial_seed 1 --hparams_seed 0 --holdout_fraction 0.2 --aug 0 --evalmode all --num_workers 8 --eval_num_workers 0 --source_sampling domain_balanced
+Environment:
+	Python: 3.10.8
+	PyTorch: 2.5.1+cu121
+	Torchvision: 0.20.1+cu121
+	CUDA: 12.1
+	CUDNN: 90100
+	NumPy: 2.2.6
+	PIL: 12.0.0
+Args:
+	TN: False
+	algorithm: CIPTDCCL
+	aug: 0.0
+	checkpoint_freq: 1
+	cipt_beta: 4.0
+	cipt_cache_eval_visual: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /root/autodl-tmp/weights/ViT-B-16.pt
+	cipt_condcov_weight: None
+	cipt_contrastive_warmup_epochs: None
+	cipt_contrastive_weight: 1.0
+	cipt_coopood_weight: None
+	cipt_debug_shapes: False
+	cipt_enabled: True
+	cipt_gamma: 5.0
+	cipt_k: 4
+	cipt_prompt_init: a photo of a
+	cipt_prompt_length: 16
+	cipt_selector_candidates: 8
+	cipt_selector_mode: random
+	cipt_tda_heads: 1
+	configs: ['/root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/VLCS/config.json']
+	data_dir: /root/autodl-tmp/datasets
+	dataset: VLCS
+	debug: False
+	deterministic: True
+	domainnet_auto_source_count: 3
+	epochs: None
+	erm_baseline: weak
+	eval_num_workers: 0
+	evalmode: all
+	fixed_fold_seed: False
+	holdout_fraction: 0.2
+	hparams_seed: 0
+	ind_grad_steps: None
+	ind_mode: None
+	l: 1
+	l_d: None
+	l_layer: None
+	label_ratio: 1.0
+	lamda: 5
+	log: False
+	mix: 0
+	model: resnet50
+	model_save: 0
+	n_layer: 1
+	name: VLCS_random_linear_env0
+	num_workers: 8
+	out_dir: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/VLCS/raw/VLCS/261202_17-56-34_VLCS_random_linear_env0
+	out_root: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/VLCS/raw/VLCS
+	output_root: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/VLCS/raw
+	pos_mask: False
+	prebuild_loader: False
+	re_w: False
+	sample_d: False
+	seed: 0
+	show: False
+	source_envs: None
+	source_only_selection: True
+	source_sampling: domain_balanced
+	start_epoch: 1000
+	steps: 3
+	sup: True
+	t: 0.1
+	t_pre: 0.2
+	target_env: None
+	tb_freq: 10
+	test_envs: [0]
+	trial_seed: 1
+	two_ce: False
+	unique_name: 261202_17-56-34_VLCS_random_linear_env0
+	weak_erm: False
+	work_dir: .
+HParams:
+	data_augmentation: True
+	val_augment: False
+	resnet18: False
+	resnet_dropout: 0
+	class_balanced: False
+	optimizer: adam
+	cipt_enabled: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /root/autodl-tmp/weights/ViT-B-16.pt
+	cipt_beta: 4
+	cipt_gamma: 0
+	cipt_k: 4
+	cipt_prompt_length: 4
+	cipt_prompt_init: a photo of a
+	cipt_template_mode: b5b
+	cipt_neutral_subject: subject
+	cipt_tda_heads: 1
+	cipt_selector_mode: random
+	cipt_selector_candidates: 8
+	cipt_contrastive_weight: 0
+	cipt_contrastive_temperature: 0.07
+	cipt_contrastive_type: clip_guided_cross_domain
+	cipt_clip_teacher_temperature: 0.2
+	cipt_clip_teacher_mix: 0.25
+	cipt_clip_teacher_topk: 0
+	cipt_neighbor_k: 5
+	cipt_neighbor_alpha: 0.5
+	cipt_neighbor_diagnostics: False
+	cipt_use_aug_view: False
+	cipt_debug_shapes: False
+	cipt_objective: env_anchor
+	ind_mode: condcov
+	cipt_condcov_weight: 4
+	cipt_coopood_weight: None
+	ind_grad_steps: 
+	cipt_env_kl_weight: 0
+	cipt_fused_cls_weight: 0
+	cipt_env_constraint: none
+	cipt_env_topk: 80
+	cipt_env_loss_weight: 0
+	cipt_env_selection: all
+	cipt_class_text_mode: learnable
+	cipt_lr_schedule: cosine
+	cipt_lr_min: 0
+	cipt_rd_anchor_mode: full
+	cipt_e_cls_weight: 1
+	cipt_s_uniform_weight: 2
+	freeze_bn: True
+	pretrained: True
+	lr: 2e-05
+	batch_size: 32
+	weight_decay: 0
+	t: 0.1
+	t_pre: 0.2
+	l: 1
+	l_d: 0.05
+	l_layer: 1
+	n_layer: 1
+	sup: True
+	two_ce: False
+	sample_d: False
+	re_w: False
+	pos_mask: False
+	mix: 0
+	aug: 0.0
+	model: resnet50
+	label_ratio: 1
+	TN: False
+	lamda: 5
+	start_epoch: 1000
+	log: False
+	swad: None
+	swad_kwargs: 
+	  n_converge: 3
+	  n_tolerance: 6
+	  tolerance_ratio: 0.3
+	test_batchsize: 64
+	indomain_test: False
+	cipt_pure: False
+	cipt_use_de: True
+	cipt_use_ind: False
+	cipt_use_tda: False
+	cipt_use_contrastive: False
+	cipt_causal_contrastive_weight: 0
+	cipt_contrastive_warmup_steps: 0
+	cipt_class_names: 
+	  - bird
+	  - car
+	  - chair
+	  - dog
+	  - person
+	cipt_env_inference: e_only
+	total_num_domains: 4
+	classifier_mode: random_linear
+	detach_s_classifier: True
+Dataset:
+	[VLCS] #envs=4, #classes=5
+	env0: CALTECH (#1415)
+	env1: LABELME (#2656)
+	env2: PASCAL (#3376)
+	env3: SUN (#3282)
+
+[37m[36mINFO[0m[0m 12/02 17:58:20 | checkpoint_freq = 1
+[37m[36mINFO[0m[0m 12/02 17:58:20 | Training budget: 3 updates, including evaluation at the final step
+[37m[36mINFO[0m[0m 12/02 17:58:20 | Target test envs = [[0]]
+[37m[36mINFO[0m[0m 12/02 17:58:20 | 
+[37m[36mINFO[0m[0m 12/02 17:58:20 | Fold RNG: strategy=domainbed_sweep, test_envs=[0], seed=1141299501, hparams_seed=0, trial_seed=1
+[37m[36mINFO[0m[0m 12/02 18:00:15 | Testenv name escaping te_CALTECH -> te_CALTECH
+[37m[36mINFO[0m[0m 12/02 18:00:15 | Test envs = [0], name = te_CALTECH
+[37m[36mINFO[0m[0m 12/02 18:00:15 | Source sampling: domain_balanced
+[37m[36mINFO[0m[0m 12/02 18:00:15 | Batch sizes for each domain: [0, 32, 32, 32] (total=96)
+[37m[36mINFO[0m[0m 12/02 18:00:15 | steps-per-epoch for each domain: 66.41, 84.41, 82.06 -> min = 66.41
+[37m[36mINFO[0m[0m 12/02 18:00:15 | DataLoader workers: train=8 per source domain (24 total), eval=0 per loader
+[37m[36mINFO[0m[0m 12/02 18:00:25 | # of params = 86720517
+[37m[36mINFO[0m[0m 12/02 18:00:25 | CIPT cosine LR: initial=[2e-05], eta_min=0, T_max=3 steps
+[37m[36mINFO[0m[0m 12/02 18:05:30 | test_in     test_out    train_in    train_out   tr_outloss  env0_in     env0_out    env1_in     env1_out    env2_in     env2_out    env3_in     env3_out    step        epoch       loss_total  total_loss  e_feature_  e_feature_  e_feature_  s_feature_  s_feature_  s_feature_  condcov_va  mean_e_nor  mean_s_nor  mean_es_co  logits_std  logits_abs  e_only_inf  ablation_d  ablation_i  ablation_t  ablation_c  cipt_ind_l  nbr_check   env_anchor  cg_active   env_mcc_lo  env_rd_los  loss_e_cls  weight_e_c  weighted_e  loss_s_uni  weight_s_u  weighted_s  loss_condc  weight_con  weighted_c  loss_rd     weight_rd   weighted_r  loss_mcc    weight_mcc  weighted_m  loss_contr  weight_con  weighted_c  share_e_cl  share_s_un  share_cond  lr          step_time   actual_lr   optimizer_  scheduler_  eval_time   eval_visua  eval_visua 
+[37m[36mINFO[0m[0m 12/02 18:05:30 | 0.058304    0.060071    0.213877    0.210243    1.600991    0.058304    0.060071    0.182588    0.160075    0.207331    0.223704    0.251714    0.246951    0           0.000000    1.659411    1.659411    0.001216    0.044177    0.000930    0.001216    0.044177    0.000930    5.000000    1.000000    1.000000    1.000000    0.030933    0.089262    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.597769    1.000000    1.597769    0.000454    2.000000    0.000907    0.015184    4.000000    0.060735    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.962853    0.000547    0.036600    0.000020    1.791853    0.000020    1           1           302.712023  0           22058824   
+[37m[36mINFO[0m[0m 12/02 18:05:31 | 0.058304    0.070671    0.221374    0.216748    1.600460    0.058304    0.070671    0.195294    0.167608    0.211403    0.231111    0.257426    0.251524    1           0.015059    1.664940    1.664940    0.001163    0.044173    0.000940    0.001163    0.044164    0.000940    5.000000    0.999867    0.999667    0.999995    0.031743    0.091716    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.600315    1.000000    1.600315    0.000464    2.000000    0.000929    0.015924    4.000000    0.063696    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.961185    0.000558    0.038258    0.000015    0.163689    0.000015    2           2           0.611655    8           22058824   
+[37m[36mINFO[0m[0m 12/02 18:05:32 | 0.058304    0.070671    0.223313    0.220395    1.600288    0.058304    0.070671    0.198118    0.177024    0.213254    0.231111    0.258568    0.253049    2           0.030118    1.667821    1.667821    0.001072    0.044173    0.000934    0.001073    0.044160    0.000933    5.000000    0.999808    0.999519    0.999986    0.031547    0.094080    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.599095    1.000000    1.599095    0.000453    2.000000    0.000906    0.016955    4.000000    0.067820    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.958793    0.000543    0.040664    0.000005    0.320021    0.000005    3           3           0.655234    8           22058824   
+[37m[36mINFO[0m[0m 12/02 18:05:32 | ---
+[37m[36mINFO[0m[0m 12/02 18:05:32 | iid = 5.830%
+[37m[36mINFO[0m[0m 12/02 18:05:32 | last = 5.830%
+[37m[36mINFO[0m[0m 12/02 18:05:32 | last (inD) = 22.039%
+[37m[36mINFO[0m[0m 12/02 18:05:32 | iid (inD) = 22.039%
+[37m[36mINFO[0m[0m 12/02 18:05:33 | === Summary ===
+[37m[36mINFO[0m[0m 12/02 18:05:33 | Command: /root/autodl-tmp/causal_random_linear_trial1_20261202-code/DCCL/DCCL/train_all.py VLCS_random_linear_env0 /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/VLCS/config.json --dataset VLCS --test_envs 0 --algorithm CIPTDCCL --data_dir /root/autodl-tmp/datasets --cipt_clip_path /root/autodl-tmp/weights/ViT-B-16.pt --output_root /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/VLCS/raw --source_only_selection --deterministic --steps 3 --checkpoint_freq 1 --model_save 0 --cipt_cache_eval_visual --trial_seed 1 --hparams_seed 0 --holdout_fraction 0.2 --aug 0 --evalmode all --num_workers 8 --eval_num_workers 0 --source_sampling domain_balanced
+[37m[36mINFO[0m[0m 12/02 18:05:33 | Unique name: 261202_17-56-34_VLCS_random_linear_env0
+[37m[36mINFO[0m[0m 12/02 18:05:33 | Out path: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/VLCS/raw/VLCS/261202_17-56-34_VLCS_random_linear_env0
+[37m[36mINFO[0m[0m 12/02 18:05:33 | Algorithm: CIPTDCCL
+[37m[36mINFO[0m[0m 12/02 18:05:33 | Dataset: VLCS
++------------+---------+---------+
+| Selection  |   env0  |   Avg.  |
++------------+---------+---------+
+|    iid     |  5.830% |  5.830% |
+|    last    |  5.830% |  5.830% |
+| last (inD) | 22.039% | 22.039% |
+| iid (inD)  | 22.039% | 22.039% |
++------------+---------+---------+

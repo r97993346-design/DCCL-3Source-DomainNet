@@ -1,0 +1,280 @@
+[36mINFO[0m 12/02 18:16:33 | Command :: /root/autodl-tmp/causal_random_linear_trial1_20261202-code/DCCL/DCCL/train_all.py TerraIncognita_random_linear_env0 /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/config.json --dataset TerraIncognita --test_envs 0 --algorithm CIPTDCCL --data_dir /root/autodl-tmp/datasets --cipt_clip_path /root/autodl-tmp/weights/ViT-B-16.pt --output_root /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/raw --source_only_selection --deterministic --steps 3 --checkpoint_freq 1 --model_save 0 --cipt_cache_eval_visual --trial_seed 1 --hparams_seed 0 --holdout_fraction 0.2 --aug 0 --evalmode all --num_workers 8 --eval_num_workers 0 --source_sampling domain_balanced
+Environment:
+	Python: 3.10.8
+	PyTorch: 2.5.1+cu121
+	Torchvision: 0.20.1+cu121
+	CUDA: 12.1
+	CUDNN: 90100
+	NumPy: 2.2.6
+	PIL: 12.0.0
+Args:
+	TN: False
+	algorithm: CIPTDCCL
+	aug: 0.0
+	checkpoint_freq: 1
+	cipt_beta: 4.0
+	cipt_cache_eval_visual: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /root/autodl-tmp/weights/ViT-B-16.pt
+	cipt_condcov_weight: None
+	cipt_contrastive_warmup_epochs: None
+	cipt_contrastive_weight: 1.0
+	cipt_coopood_weight: None
+	cipt_debug_shapes: False
+	cipt_enabled: True
+	cipt_gamma: 5.0
+	cipt_k: 4
+	cipt_prompt_init: a photo of a
+	cipt_prompt_length: 16
+	cipt_selector_candidates: 8
+	cipt_selector_mode: random
+	cipt_tda_heads: 1
+	configs: ['/root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/config.json']
+	data_dir: /root/autodl-tmp/datasets
+	dataset: TerraIncognita
+	debug: False
+	deterministic: True
+	domainnet_auto_source_count: 3
+	epochs: None
+	erm_baseline: weak
+	eval_num_workers: 0
+	evalmode: all
+	fixed_fold_seed: False
+	holdout_fraction: 0.2
+	hparams_seed: 0
+	ind_grad_steps: None
+	ind_mode: None
+	l: 1
+	l_d: None
+	l_layer: None
+	label_ratio: 1.0
+	lamda: 5
+	log: False
+	mix: 0
+	model: resnet50
+	model_save: 0
+	n_layer: 1
+	name: TerraIncognita_random_linear_env0
+	num_workers: 8
+	out_dir: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/raw/TerraIncognita/261202_18-16-33_TerraIncognita_random_linear_env0
+	out_root: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/raw/TerraIncognita
+	output_root: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/raw
+	pos_mask: False
+	prebuild_loader: False
+	re_w: False
+	sample_d: False
+	seed: 0
+	show: False
+	source_envs: None
+	source_only_selection: True
+	source_sampling: domain_balanced
+	start_epoch: 1000
+	steps: 3
+	sup: True
+	t: 0.1
+	t_pre: 0.2
+	target_env: None
+	tb_freq: 10
+	test_envs: [0]
+	trial_seed: 1
+	two_ce: False
+	unique_name: 261202_18-16-33_TerraIncognita_random_linear_env0
+	weak_erm: False
+	work_dir: .
+HParams:
+	data_augmentation: True
+	val_augment: False
+	resnet18: False
+	resnet_dropout: 0
+	class_balanced: False
+	optimizer: adam
+	cipt_enabled: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /root/autodl-tmp/weights/ViT-B-16.pt
+	cipt_beta: 4
+	cipt_gamma: 0
+	cipt_k: 4
+	cipt_prompt_length: 4
+	cipt_prompt_init: a photo of a
+	cipt_template_mode: b5b
+	cipt_neutral_subject: subject
+	cipt_tda_heads: 1
+	cipt_selector_mode: random
+	cipt_selector_candidates: 8
+	cipt_contrastive_weight: 0
+	cipt_contrastive_temperature: 0.07
+	cipt_contrastive_type: clip_guided_cross_domain
+	cipt_clip_teacher_temperature: 0.2
+	cipt_clip_teacher_mix: 0.25
+	cipt_clip_teacher_topk: 0
+	cipt_neighbor_k: 5
+	cipt_neighbor_alpha: 0.5
+	cipt_neighbor_diagnostics: False
+	cipt_use_aug_view: False
+	cipt_debug_shapes: False
+	cipt_objective: env_anchor
+	ind_mode: condcov
+	cipt_condcov_weight: 1
+	cipt_coopood_weight: None
+	ind_grad_steps: 
+	  - 0
+	  - 100
+	  - 200
+	  - 300
+	  - 400
+	  - 500
+	  - 600
+	  - 700
+	  - 800
+	  - 900
+	  - 1000
+	  - 1100
+	  - 1200
+	  - 1300
+	  - 1400
+	  - 1500
+	  - 1600
+	  - 1700
+	  - 1800
+	  - 1900
+	  - 2000
+	  - 2100
+	  - 2200
+	  - 2300
+	  - 2400
+	  - 2500
+	  - 2600
+	  - 2700
+	  - 2800
+	  - 2900
+	  - 3000
+	  - 3100
+	  - 3200
+	  - 3300
+	  - 3400
+	  - 3500
+	  - 3600
+	  - 3700
+	  - 3800
+	  - 3900
+	  - 4000
+	  - 4100
+	  - 4200
+	  - 4300
+	  - 4400
+	  - 4500
+	  - 4600
+	  - 4700
+	  - 4800
+	  - 4900
+	  - 4999
+	cipt_env_kl_weight: 0
+	cipt_fused_cls_weight: 0
+	cipt_env_constraint: none
+	cipt_env_topk: 80
+	cipt_env_loss_weight: 0
+	cipt_env_selection: all
+	cipt_class_text_mode: learnable
+	cipt_lr_schedule: cosine
+	cipt_lr_min: 0
+	cipt_rd_anchor_mode: full
+	cipt_e_cls_weight: 1
+	cipt_s_uniform_weight: 0.5
+	freeze_bn: True
+	pretrained: True
+	lr: 2e-05
+	batch_size: 32
+	weight_decay: 0
+	t: 0.1
+	t_pre: 0.1
+	l: 1
+	l_d: 0.05
+	l_layer: 0.1
+	n_layer: 2
+	sup: True
+	two_ce: False
+	sample_d: False
+	re_w: False
+	pos_mask: False
+	mix: 0
+	aug: 0.0
+	model: resnet50
+	label_ratio: 1
+	TN: False
+	lamda: 5
+	start_epoch: 1000
+	log: False
+	swad: None
+	swad_kwargs: 
+	  n_converge: 3
+	  n_tolerance: 6
+	  tolerance_ratio: 0.3
+	test_batchsize: 64
+	indomain_test: False
+	cipt_pure: False
+	cipt_use_de: True
+	cipt_use_ind: False
+	cipt_use_tda: False
+	cipt_use_contrastive: False
+	cipt_causal_contrastive_weight: 0
+	cipt_contrastive_warmup_steps: 0
+	cipt_class_names: 
+	  - bird
+	  - bobcat
+	  - cat
+	  - coyote
+	  - dog
+	  - empty
+	  - opossum
+	  - rabbit
+	  - raccoon
+	  - squirrel
+	cipt_env_inference: e_only
+	total_num_domains: 4
+	classifier_mode: random_linear
+	detach_s_classifier: True
+Dataset:
+	[TerraIncognita] #envs=4, #classes=10
+	env0: L100 (#4879)
+	env1: L38 (#9767)
+	env2: L43 (#4020)
+	env3: L46 (#6122)
+
+[36mINFO[0m 12/02 18:18:09 | checkpoint_freq = 1
+[36mINFO[0m 12/02 18:18:09 | Training budget: 3 updates, including evaluation at the final step
+[36mINFO[0m 12/02 18:18:09 | Target test envs = [[0]]
+[36mINFO[0m 12/02 18:18:09 | 
+[36mINFO[0m 12/02 18:18:09 | Fold RNG: strategy=domainbed_sweep, test_envs=[0], seed=1699798815, hparams_seed=0, trial_seed=1
+[36mINFO[0m 12/02 18:20:03 | Testenv name escaping te_L100 -> te_L100
+[36mINFO[0m 12/02 18:20:03 | Test envs = [0], name = te_L100
+[36mINFO[0m 12/02 18:20:03 | Source sampling: domain_balanced
+[36mINFO[0m 12/02 18:20:03 | Batch sizes for each domain: [0, 32, 32, 32] (total=96)
+[36mINFO[0m 12/02 18:20:03 | steps-per-epoch for each domain: 244.19, 100.50, 153.06 -> min = 100.50
+[36mINFO[0m 12/02 18:20:03 | DataLoader workers: train=8 per source domain (24 total), eval=0 per loader
+[36mINFO[0m 12/02 18:20:10 | # of params = 86723082
+[36mINFO[0m 12/02 18:20:10 | CIPT cosine LR: initial=[2e-05], eta_min=0, T_max=3 steps
+[36mINFO[0m 12/02 18:20:13 | test_in     test_out    train_in    train_out   tr_outloss  env0_in     env0_out    env1_in     env1_out    env2_in     env2_out    env3_in     env3_out    step        epoch       loss_total  total_loss  e_feature_  e_feature_  e_feature_  s_feature_  s_feature_  s_feature_  condcov_va  ind_grad_e  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_e  ind_grad_s  mean_e_nor  mean_s_nor  mean_es_co  logits_std  logits_abs  e_only_inf  ablation_d  ablation_i  ablation_t  ablation_c  cipt_ind_l  nbr_check   env_anchor  cg_active   env_mcc_lo  env_rd_los  loss_e_cls  weight_e_c  weighted_e  loss_s_uni  weight_s_u  weighted_s  loss_condc  weight_con  weighted_c  loss_rd     weight_rd   weighted_r  loss_mcc    weight_mcc  weighted_m  loss_contr  weight_con  weighted_c  share_e_cl  share_s_un  share_cond  lr          step_time   actual_lr   optimizer_  scheduler_  eval_time   eval_visua  eval_visua 
+[36mINFO[0m 12/02 18:20:13 | 0.750000    0.500000    0.000000    0.083333    2.319214    0.750000    0.500000    0.000000    0.000000    0.000000    0.000000    0.000000    0.250000    0           0.000000    2.322188    2.322188    0.002731    0.044110    0.000379    0.002731    0.044110    0.000379    9.000000    0.056326    0.000000    0.000778    0.004534    0.004534    0.004534    0.004534    0.000447    0.000000    0.032416    1.000000    1.000000    1.000000    0.041770    0.108908    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    2.315237    1.000000    2.315237    0.000869    0.500000    0.000434    0.006517    1.000000    0.006517    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.997007    0.000187    0.002806    0.000020    1.120421    0.000020    1           1           1.396416    0           131584     
+[36mINFO[0m 12/02 18:20:13 | test_in     test_out    train_in    train_out   tr_outloss  env0_in     env0_out    env1_in     env1_out    env2_in     env2_out    env3_in     env3_out    step        epoch       loss_total  total_loss  e_feature_  e_feature_  e_feature_  s_feature_  s_feature_  s_feature_  condcov_va  mean_e_nor  mean_s_nor  mean_es_co  logits_std  logits_abs  e_only_inf  ablation_d  ablation_i  ablation_t  ablation_c  cipt_ind_l  nbr_check   env_anchor  cg_active   env_mcc_lo  env_rd_los  loss_e_cls  weight_e_c  weighted_e  loss_s_uni  weight_s_u  weighted_s  loss_condc  weight_con  weighted_c  loss_rd     weight_rd   weighted_r  loss_mcc    weight_mcc  weighted_m  loss_contr  weight_con  weighted_c  share_e_cl  share_s_un  share_cond  lr          step_time   actual_lr   optimizer_  scheduler_  eval_time   eval_visua  eval_visua 
+[36mINFO[0m 12/02 18:20:13 | 0.750000    0.500000    0.000000    0.083333    2.318203    0.750000    0.500000    0.000000    0.000000    0.000000    0.000000    0.000000    0.250000    1           0.009950    2.316895    2.316895    0.002854    0.044099    0.000406    0.002858    0.044066    0.000404    9.000000    0.999924    0.999193    0.999986    0.042012    0.111342    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    2.308587    1.000000    2.308587    0.000867    0.500000    0.000433    0.007874    1.000000    0.007874    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.996414    0.000187    0.003399    0.000015    0.178933    0.000015    2           2           0.020359    8           131584     
+[36mINFO[0m 12/02 18:20:13 | 0.750000    0.500000    0.000000    0.083333    2.317860    0.750000    0.500000    0.000000    0.000000    0.000000    0.000000    0.000000    0.250000    2           0.019900    2.320528    2.320528    0.002828    0.044099    0.000384    0.002833    0.044046    0.000382    9.000000    0.999902    0.998696    0.999959    0.041675    0.113193    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    2.313229    1.000000    2.313229    0.000844    0.500000    0.000422    0.006876    1.000000    0.006876    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.996855    0.000182    0.002963    0.000005    0.182517    0.000005    3           3           0.024051    8           131584     
+[36mINFO[0m 12/02 18:20:13 | ---
+[36mINFO[0m 12/02 18:20:13 | iid = 75.000%
+[36mINFO[0m 12/02 18:20:13 | last = 75.000%
+[36mINFO[0m 12/02 18:20:13 | last (inD) = 8.333%
+[36mINFO[0m 12/02 18:20:13 | iid (inD) = 8.333%
+[36mINFO[0m 12/02 18:20:14 | === Summary ===
+[36mINFO[0m 12/02 18:20:14 | Command: /root/autodl-tmp/causal_random_linear_trial1_20261202-code/DCCL/DCCL/train_all.py TerraIncognita_random_linear_env0 /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/config.json --dataset TerraIncognita --test_envs 0 --algorithm CIPTDCCL --data_dir /root/autodl-tmp/datasets --cipt_clip_path /root/autodl-tmp/weights/ViT-B-16.pt --output_root /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/raw --source_only_selection --deterministic --steps 3 --checkpoint_freq 1 --model_save 0 --cipt_cache_eval_visual --trial_seed 1 --hparams_seed 0 --holdout_fraction 0.2 --aug 0 --evalmode all --num_workers 8 --eval_num_workers 0 --source_sampling domain_balanced
+[36mINFO[0m 12/02 18:20:14 | Unique name: 261202_18-16-33_TerraIncognita_random_linear_env0
+[36mINFO[0m 12/02 18:20:14 | Out path: /root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/raw/TerraIncognita/261202_18-16-33_TerraIncognita_random_linear_env0
+[36mINFO[0m 12/02 18:20:14 | Algorithm: CIPTDCCL
+[36mINFO[0m 12/02 18:20:14 | Dataset: TerraIncognita
++------------+---------+---------+
+| Selection  |   env0  |   Avg.  |
++------------+---------+---------+
+|    iid     | 75.000% | 75.000% |
+|    last    | 75.000% | 75.000% |
+| last (inD) |  8.333% |  8.333% |
+| iid (inD)  |  8.333% |  8.333% |
++------------+---------+---------+
+COMPLETE {"dataset": "TerraIncognita", "fold": 0, "domain": "L100", "seed": 1699798815, "updates": 3, "checkpoint_freq": 1, "evaluations": 3, "diagnostic_steps": [0], "selected_step": 0, "source_val": 0.08333333333333333, "iid": 0.75, "test_in": 0.75, "test_out": 0.5, "log": "/root/autodl-tmp/outputs/causal_random_linear_trial1_20261202/smoke/TerraIncognita/raw/TerraIncognita/261202_18-16-33_TerraIncognita_random_linear_env0/results.jsonl", "smoke": true, "original_reference": "/media/hooasia/data/outputs/terra_causal_weight_search_20261201/TerraIncognita/trials/T0", "final_lr": 0.0, "peak_vram_bytes": 1418714112}

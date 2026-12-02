@@ -1,0 +1,2400 @@
+diff --git a/DCCL/DCCL/domainbed/algorithms/causal_random_linear.py b/DCCL/DCCL/domainbed/algorithms/causal_random_linear.py
+new file mode 100644
+index 0000000..50e9a94
+--- /dev/null
++++ b/DCCL/DCCL/domainbed/algorithms/causal_random_linear.py
+@@ -0,0 +1,115 @@
++"""Frozen CLIP visual features, original E/S and CondCov, random shared head."""
++import torch
++from torch import nn
++import torch.nn.functional as F
++from domainbed.algorithms.algorithms import Algorithm
++from domainbed.algorithms.cipt_modules import CausalDecomposition
++from domainbed.algorithms.cipt_prompt import load_frozen_clip
++from domainbed.algorithms.cipt_losses import decomposition_loss_terms
++from domainbed.algorithms.cipt_ind import conditional_covariance_loss,feature_statistics,ind_gradient_diagnostics
++from domainbed.optimizers import get_optimizer
++
++class VisualOnlyCLIP(nn.Module):
++    def __init__(self,visual):
++        super().__init__()
++        self.visual=visual
++        self.visual.requires_grad_(False)
++
++    def encode_image(self,x):
++        return self.visual(x.to(dtype=self.visual.conv1.weight.dtype))
++
++class CausalRandomLinear(Algorithm):
++    def __init__(self,input_shape,num_classes,num_domains,hparams):
++        super().__init__(input_shape,num_classes,num_domains,hparams)
++        for flag in ('cipt_use_tda','cipt_use_contrastive','cipt_use_ind'):
++            assert not hparams[flag],flag
++        assert hparams['cipt_env_constraint']=='none' and hparams['cipt_env_loss_weight']==0
++        assert hparams['cipt_contrastive_weight']==hparams['cipt_causal_contrastive_weight']==0
++        assert hparams['ind_mode']=='condcov' and hparams['swad'] is None
++        frozen,_=load_frozen_clip(hparams['cipt_clip_backbone'],hparams['cipt_clip_path'])
++        self.clip_model=VisualOnlyCLIP(frozen.visual)
++        dim=self.clip_model.visual.output_dim
++        self.causal_decomposition=CausalDecomposition(dim)
++        self.classifier=nn.Linear(dim,num_classes)
++        self.ind_mode='condcov'
++        self.ind_weight=float(hparams['cipt_condcov_weight'])
++        self.e_weight=float(hparams['cipt_e_cls_weight'])
++        self.s_weight=float(hparams['cipt_s_uniform_weight'])
++        self.ind_grad_steps=frozenset(hparams['ind_grad_steps'])
++        self.optimizer=get_optimizer(hparams['optimizer'],
++              [p for p in self.parameters() if p.requires_grad],
++              lr=hparams['lr'],weight_decay=hparams['weight_decay'])
++        self.audit_first_update=False
++        self.last_audit=None
++
++    def train(self,mode=True):
++        super().train(mode)
++        self.clip_model.eval()
++        return self
++
++    def _visual(self,x):
++        with torch.no_grad():
++            return F.normalize(self.clip_model.encode_image(x).float(),dim=-1)
++
++    def loss_terms(self,visual,labels):
++        e,s=self.causal_decomposition(visual)
++        logits_e=self.classifier(e)
++        logits_s=F.linear(s,self.classifier.weight.detach(),self.classifier.bias.detach())
++        loss_e,loss_s=decomposition_loss_terms(logits_e,logits_s,labels)
++        loss_cc,valid=conditional_covariance_loss(e,s,labels,self.num_classes)
++        return e,s,logits_e,loss_e,loss_s,loss_cc,valid
++
++    def update(self,x,y,**kwargs):
++        visual=self._visual(torch.cat(x))
++        labels=torch.cat(y)
++        e,s,logits,loss_e,loss_s,loss_cc,valid=self.loss_terms(visual,labels)
++        total=self.e_weight*loss_e+self.s_weight*loss_s+self.ind_weight*loss_cc
++        diagnostics={}
++        if kwargs.get('step') in self.ind_grad_steps:
++            diagnostics=ind_gradient_diagnostics(e,s,loss_e,loss_s,e.new_zeros(()),loss_cc,self.ind_weight)
++        if self.audit_first_update:
++            head=tuple(self.classifier.parameters())
++            s_grads=torch.autograd.grad(loss_s,(*head,s),allow_unused=True,retain_graph=True)
++            assert all(g is None for g in s_grads[:-1])
++            assert s_grads[-1] is not None and s_grads[-1].norm()>0
++            total_head=torch.autograd.grad(total,head,retain_graph=True)
++            ce_head=torch.autograd.grad(self.e_weight*loss_e,head,retain_graph=True)
++            assert all(torch.allclose(a,b,atol=1e-7,rtol=1e-6) for a,b in zip(total_head,ce_head))
++            self.last_audit=dict(s_classifier_gradients_absent=True,
++                 s_feature_gradient_norm=float(s_grads[-1].norm()),
++                 head_total_gradient_equals_e_ce=True,
++                 initial_logits_std=float(logits.detach().std()),initial_logits_max=float(logits.detach().abs().max()),
++                 initial_ce=float(loss_e),expected_uniform_ce=float(torch.log(torch.tensor(self.num_classes,dtype=torch.float32))))
++            assert self.last_audit['initial_logits_max']<1
++            self.audit_first_update=False
++        self.optimizer.zero_grad()
++        total.backward()
++        self.optimizer.step()
++        terms=dict(e_cls=(loss_e,self.e_weight),s_uniform=(loss_s,self.s_weight),condcov=(loss_cc,self.ind_weight))
++        metrics=dict(loss_total=float(total),total_loss=float(total),**feature_statistics(e,s,valid),**diagnostics,
++             mean_e_norm=float(e.detach().norm(dim=-1).mean()),mean_s_norm=float(s.detach().norm(dim=-1).mean()),
++             mean_es_cosine=float(F.cosine_similarity(e.detach(),s.detach()).mean()),
++             logits_std=float(logits.detach().std()),logits_abs_max=float(logits.detach().abs().max()),
++             e_only_infer=1.,ablation_de_enabled=1.,ablation_ind_enabled=1.,ablation_tda_enabled=0.,
++             ablation_contrastive_enabled=0.,cipt_ind_loss=0.,nbr_check=0.,env_anchor_active=0.,
++             cg_active=0.,env_mcc_loss=0.,env_rd_loss=0.)
++        for name,(loss,weight) in terms.items():
++            metrics.update({f'loss_{name}':float(loss),f'weight_{name}':weight,f'weighted_{name}':float(weight*loss)})
++        for name in ('rd','mcc','contrastive'):
++            metrics.update({f'loss_{name}':0.,f'weight_{name}':0.,f'weighted_{name}':0.})
++        return metrics
++
++    def predict(self,x):
++        return self.predict_from_eval_visual(self.encode_eval_visual(x))
++
++    def encode_eval_visual(self,x):
++        with torch.no_grad():
++            return self.clip_model.encode_image(x)
++
++    def predict_from_eval_visual(self,visual):
++        e,_=self.causal_decomposition(F.normalize(visual.float(),dim=-1))
++        return self.classifier(e)
++
++    def predict_embed(self,x):
++        e,_=self.causal_decomposition(self._visual(x))
++        return e
+diff --git a/DCCL/DCCL/scripts/random_linear/audit/RUN_INFO.txt b/DCCL/DCCL/scripts/random_linear/audit/RUN_INFO.txt
+new file mode 100644
+index 0000000..b686d5a
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/audit/RUN_INFO.txt
+@@ -0,0 +1,35 @@
++Text-free causal decomposition, trial_seed=1
++tmux: causal-random-linear-trial1
++GPU: 0 (rented AutoDL, one RTX 4090)
++Code: /root/autodl-tmp/causal_random_linear_trial1_20261202-code/DCCL/DCCL
++Order: PACS env0..3 -> VLCS env0..3 -> OfficeHome env0..3 -> TerraIncognita env0..3.
++No Optuna, no text-initialized classifier, no model weights.
++RAM gate: minimum of host MemAvailable and container memory headroom >10,000,000,000 bytes.
++Resume: rerun scripts/random_linear/queue_run.py with the cipt Python; file lock prevents duplicates.
++Only successfully finished folders with summary.json AND exit_code=0 are reused.
++Interrupted folds restart in a new attempt folder. Historical attempts are retained.
++
++Classifier: random nn.Linear(512,C), bias=True, raw E input, no CLIP logit scaling.
++S shares detached classifier weights and bias; S gradients remain active.
++Original CausalDecomposition and CondCov implementations imported unchanged.
++CL, RD, MCC, TDA disabled. No text encoder or prompt registered in the trained model.
++Frozen visual cache enabled. Frozen CLIP parameters excluded from optimizer.
++All 16 training seeds and split index order audited against existing baseline manifests.
++
++Inherited training budgets:
++PACS/VLCS/OfficeHome: 5001 updates, check=300, no additional gradient diagnostics.
++TerraIncognita: 5000 updates, check=100, original feature diagnostics at 0,100,...4900,4999.
++All: Adam, LR=2e-5 cosine to zero, weight_decay=0, 32/source, workers=8, eval_workers=0.
++Selection: highest source train_out; earliest tied checkpoint. IID=test_in.
++Each dataset's original complete reference config and result are in reference/.
++OfficeHome original zero-weight RD/CL type switches are explicitly disabled in effective config.
++The smoke-only evaluator uses eight samples per split and three updates; formal evaluation uses all original samples.
++
++Read status.json for the actual current process and fold.
++Follow controller.log and formal/DATASET/envN/attempt_NNN.console.log.
++Formal outputs: formal/DATASET/envN/attempt_NNN/
++Each folder records effective config, model audit, split audit, first-update gradient audit,
++per-update losses/shares, learning rates, raw log.txt/results.jsonl and selected summary.
++folds_summary.csv and dataset_comparison.csv are updated after every complete fold.
++The 16-fold queue stops after the last Terra fold.
++Code branch: experiment/causal_random_linear_trial1_20261202
+diff --git a/DCCL/DCCL/scripts/random_linear/audit/config_diff.json b/DCCL/DCCL/scripts/random_linear/audit/config_diff.json
+new file mode 100644
+index 0000000..6bdbe81
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/audit/config_diff.json
+@@ -0,0 +1,32 @@
++{
++  "allowed_changes": [
++    "random shared Linear replaces the learned text cosine classifier",
++    "detach S-to-classifier gradients",
++    "num_workers to 8",
++    "text, Prompt and TDA construction removed"
++  ],
++  "inherited": {
++    "transform": "CLIP fixed single-view preprocessing",
++    "optimizer": "Adam",
++    "lr": 2e-05,
++    "source_sampling": "domain_balanced",
++    "trial_seed": 1,
++    "eval_workers": 0,
++    "model_save": 0
++  },
++  "terra_reference_note": "T0 uses 5000 updates/check100/51 diagnostics, inherited verbatim. Other datasets use 5001/check300/no extra gradients.",
++  "baseline_runtime_dispatch": "CIPTDCCL registry/class name retained solely to preserve original preprocessing, scheduler and hash seeds.",
++  "no_text_initialization": true,
++  "officehome_inactive_switch_correction": {
++    "reference_cipt_use_contrastive": true,
++    "reference_weights": [
++      0,
++      0
++    ],
++    "effective_cipt_use_contrastive": false,
++    "reason": "User requires no contrastive calculation; both original weights were already zero.",
++    "reference_cipt_env_constraint": "relative_distance",
++    "reference_rd_weight": 0,
++    "effective_cipt_env_constraint": "none"
++  }
++}
+diff --git a/DCCL/DCCL/scripts/random_linear/audit/preflight.json b/DCCL/DCCL/scripts/random_linear/audit/preflight.json
+new file mode 100644
+index 0000000..cd0ee6e
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/audit/preflight.json
+@@ -0,0 +1,11 @@
++{
++  "passed": true,
++  "s_updates_classifier": false,
++  "s_feature_gradient_norm": 0.0007824494387023151,
++  "classifier_total_gradient_equals_e_ce": true,
++  "condcov_original": true,
++  "diagnostics_preserve_gradients_and_rng": true,
++  "linear_input": "raw E, no cosine normalization or CLIP scale",
++  "initial_logits_std": 0.03564857691526413,
++  "initial_cross_entropy": 1.9461110830307007
++}
+diff --git a/DCCL/DCCL/scripts/random_linear/audit/protocol.json b/DCCL/DCCL/scripts/random_linear/audit/protocol.json
+new file mode 100644
+index 0000000..2cb9362
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/audit/protocol.json
+@@ -0,0 +1,210 @@
++{
++  "classifier": "randomly initialized torch.nn.Linear(512,C), bias=True",
++  "classifier_input": "raw E",
++  "temperature": "none, no frozen CLIP logit scaling",
++  "s_classifier_gradient": "weights and bias detached, S retains gradients",
++  "original_module": "CausalDecomposition unchanged",
++  "condcov": "original conditional_covariance_loss unchanged",
++  "text_modules": 0,
++  "tda_modules": 0,
++  "rd": 0,
++  "mcc": 0,
++  "cl": 0,
++  "swad": false,
++  "seed_formula": "MD5(str((dataset,'CIPTDCCL',[target],0,1))) mod 2**31",
++  "trial_seed": 1,
++  "source_sampling": "domain_balanced, 32/source, three sources=96",
++  "num_workers": 8,
++  "eval_num_workers": 0,
++  "selection": "earliest checkpoint with maximum mean source train_out",
++  "iid": "test_in at the selected checkpoint",
++  "evaluation_visual_cache": true,
++  "order": [
++    "PACS",
++    "VLCS",
++    "OfficeHome",
++    "TerraIncognita"
++  ],
++  "datasets": {
++    "PACS": {
++      "fixed_args": {
++        "steps": 5001,
++        "checkpoint_freq": 300,
++        "trial_seed": 1,
++        "hparams_seed": 0,
++        "holdout_fraction": 0.2,
++        "aug": 0,
++        "evalmode": "all",
++        "num_workers": 8,
++        "eval_num_workers": 0,
++        "source_sampling": "domain_balanced"
++      },
++      "lr": 2e-05,
++      "lr_schedule": "cosine",
++      "eta_min": 0,
++      "optimizer": "adam",
++      "weight_decay": 0,
++      "e": 1,
++      "s": 2,
++      "condcov": 5,
++      "gradient_steps": [],
++      "fold_seeds": [
++        280998037,
++        1975502969,
++        683537036,
++        990940125
++      ],
++      "reference": "/media/hooasia/data/outputs/causal_decomposition_s_weight_search_20261130/PACS/trials/A01"
++    },
++    "VLCS": {
++      "fixed_args": {
++        "steps": 5001,
++        "checkpoint_freq": 300,
++        "trial_seed": 1,
++        "hparams_seed": 0,
++        "holdout_fraction": 0.2,
++        "aug": 0,
++        "evalmode": "all",
++        "num_workers": 8,
++        "eval_num_workers": 0,
++        "source_sampling": "domain_balanced"
++      },
++      "lr": 2e-05,
++      "lr_schedule": "cosine",
++      "eta_min": 0,
++      "optimizer": "adam",
++      "weight_decay": 0,
++      "e": 1,
++      "s": 2,
++      "condcov": 4,
++      "gradient_steps": [],
++      "fold_seeds": [
++        1141299501,
++        592449405,
++        374236774,
++        733132323
++      ],
++      "reference": "/media/hooasia/data/outputs/vlcs_joint_s_condcov_weight_search_20261201/VLCS/trials/V02"
++    },
++    "OfficeHome": {
++      "fixed_args": {
++        "steps": 5001,
++        "checkpoint_freq": 300,
++        "trial_seed": 1,
++        "hparams_seed": 0,
++        "holdout_fraction": 0.2,
++        "aug": 0.0,
++        "evalmode": "all",
++        "num_workers": 8,
++        "eval_num_workers": 0,
++        "source_sampling": "domain_balanced"
++      },
++      "lr": 2e-05,
++      "lr_schedule": "cosine",
++      "eta_min": 0.0,
++      "optimizer": "adam",
++      "weight_decay": 0.0,
++      "e": 1.0,
++      "s": 0.5,
++      "condcov": 5.0,
++      "gradient_steps": [],
++      "fold_seeds": [
++        1892989228,
++        846366325,
++        1343141770,
++        728627790
++      ],
++      "reference": "/root/autodl-tmp/outputs/oh_stagewise_grid_crossdomain_cosine2e5_prompt4_20261128/OfficeHome/trials/trial_004"
++    },
++    "TerraIncognita": {
++      "fixed_args": {
++        "steps": 5000,
++        "checkpoint_freq": 100,
++        "trial_seed": 1,
++        "hparams_seed": 0,
++        "holdout_fraction": 0.2,
++        "aug": 0,
++        "evalmode": "all",
++        "num_workers": 8,
++        "eval_num_workers": 0,
++        "source_sampling": "domain_balanced"
++      },
++      "lr": 2e-05,
++      "lr_schedule": "cosine",
++      "eta_min": 0,
++      "optimizer": "adam",
++      "weight_decay": 0,
++      "e": 1,
++      "s": 0.5,
++      "condcov": 1,
++      "gradient_steps": [
++        0,
++        100,
++        200,
++        300,
++        400,
++        500,
++        600,
++        700,
++        800,
++        900,
++        1000,
++        1100,
++        1200,
++        1300,
++        1400,
++        1500,
++        1600,
++        1700,
++        1800,
++        1900,
++        2000,
++        2100,
++        2200,
++        2300,
++        2400,
++        2500,
++        2600,
++        2700,
++        2800,
++        2900,
++        3000,
++        3100,
++        3200,
++        3300,
++        3400,
++        3500,
++        3600,
++        3700,
++        3800,
++        3900,
++        4000,
++        4100,
++        4200,
++        4300,
++        4400,
++        4500,
++        4600,
++        4700,
++        4800,
++        4900,
++        4999
++      ],
++      "fold_seeds": [
++        1699798815,
++        542344157,
++        692289322,
++        180733564
++      ],
++      "reference": "/media/hooasia/data/outputs/terra_causal_weight_search_20261201/TerraIncognita/trials/T0"
++    }
++  },
++  "disabled_module_switches": {
++    "cipt_use_contrastive": false,
++    "cipt_use_tda": false,
++    "cipt_use_ind": false,
++    "RD": 0,
++    "MCC": 0,
++    "CL": 0
++  }
++}
+diff --git a/DCCL/DCCL/scripts/random_linear/audit/reference_OfficeHome.json b/DCCL/DCCL/scripts/random_linear/audit/reference_OfficeHome.json
+new file mode 100644
+index 0000000..38727ed
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/audit/reference_OfficeHome.json
+@@ -0,0 +1,273 @@
++{
++  "config": {
++    "optimizer": "adam",
++    "weight_decay": 0.0,
++    "batch_size": 32,
++    "class_balanced": false,
++    "swad": null,
++    "indomain_test": false,
++    "cipt_enabled": true,
++    "cipt_objective": "env_anchor",
++    "cipt_env_kl_weight": 0.0,
++    "cipt_fused_cls_weight": 0.0,
++    "cipt_clip_backbone": "ViT-B/16",
++    "cipt_class_text_mode": "learnable",
++    "cipt_template_mode": "b5b",
++    "cipt_selector_mode": "random",
++    "cipt_env_selection": "all",
++    "cipt_env_topk": 80,
++    "cipt_rd_anchor_mode": "full",
++    "cipt_env_inference": "e_only",
++    "cipt_pure": false,
++    "cipt_use_de": true,
++    "cipt_use_ind": false,
++    "cipt_use_tda": false,
++    "cipt_use_aug_view": false,
++    "cipt_use_contrastive": true,
++    "cipt_e_cls_weight": 1.0,
++    "cipt_s_uniform_weight": 0.5,
++    "cipt_gamma": 0.0,
++    "cipt_env_constraint": "relative_distance",
++    "cipt_contrastive_type": "clip_guided_cross_domain",
++    "cipt_contrastive_temperature": 0.07,
++    "cipt_contrastive_warmup_steps": 0,
++    "cipt_clip_teacher_temperature": 0.2,
++    "cipt_clip_teacher_topk": 0,
++    "cipt_lr_schedule": "cosine",
++    "ind_mode": "condcov",
++    "cipt_prompt_init": "a photo of a",
++    "test_batchsize": 64,
++    "label_ratio": 1.0,
++    "data_augmentation": true,
++    "val_augment": false,
++    "cipt_neighbor_diagnostics": false,
++    "cipt_lr_min": 0.0,
++    "lr": 2e-05,
++    "cipt_prompt_length": 4,
++    "cipt_clip_teacher_mix": 0.25,
++    "cipt_condcov_weight": 5.0,
++    "cipt_env_loss_weight": 0.0,
++    "cipt_causal_contrastive_weight": 0.0,
++    "cipt_contrastive_weight": 0.0
++  },
++  "result": {
++    "source_val": 0.8933617021981757,
++    "iid": 0.8478652152657393,
++    "test_in": 0.8478652152657393,
++    "test_out": 0.8577756094051464,
++    "folds": [
++      {
++        "source_val": 0.8833978493431782,
++        "iid": 0.8341915550978373,
++        "test_in": 0.8341915550978373,
++        "test_out": 0.8927835051546392,
++        "selected_step": 3900,
++        "seed": 1892989228,
++        "fold": 0,
++        "domain": "Art"
++      },
++      {
++        "source_val": 0.926752584236235,
++        "iid": 0.7107674684994273,
++        "test_in": 0.7107674684994273,
++        "test_out": 0.720504009163803,
++        "selected_step": 3900,
++        "seed": 846366325,
++        "fold": 1,
++        "domain": "Clipart"
++      },
++      {
++        "source_val": 0.8748457027576892,
++        "iid": 0.9256756756756757,
++        "test_in": 0.9256756756756757,
++        "test_out": 0.9177001127395716,
++        "selected_step": 1800,
++        "seed": 1343141770,
++        "fold": 2,
++        "domain": "Product"
++      },
++      {
++        "source_val": 0.8884506724556005,
++        "iid": 0.9208261617900172,
++        "test_in": 0.9208261617900172,
++        "test_out": 0.9001148105625718,
++        "selected_step": 2700,
++        "seed": 728627790,
++        "fold": 3,
++        "domain": "Real World"
++      }
++    ]
++  },
++  "hparams": {
++    "TN": false,
++    "aug": 0.0,
++    "batch_size": 32,
++    "cipt_beta": 4.0,
++    "cipt_causal_contrastive_weight": 0.0,
++    "cipt_class_names": [
++      "Alarm_Clock",
++      "Backpack",
++      "Batteries",
++      "Bed",
++      "Bike",
++      "Bottle",
++      "Bucket",
++      "Calculator",
++      "Calendar",
++      "Candles",
++      "Chair",
++      "Clipboards",
++      "Computer",
++      "Couch",
++      "Curtains",
++      "Desk_Lamp",
++      "Drill",
++      "Eraser",
++      "Exit_Sign",
++      "Fan",
++      "File_Cabinet",
++      "Flipflops",
++      "Flowers",
++      "Folder",
++      "Fork",
++      "Glasses",
++      "Hammer",
++      "Helmet",
++      "Kettle",
++      "Keyboard",
++      "Knives",
++      "Lamp_Shade",
++      "Laptop",
++      "Marker",
++      "Monitor",
++      "Mop",
++      "Mouse",
++      "Mug",
++      "Notebook",
++      "Oven",
++      "Pan",
++      "Paper_Clip",
++      "Pen",
++      "Pencil",
++      "Postit_Notes",
++      "Printer",
++      "Push_Pin",
++      "Radio",
++      "Refrigerator",
++      "Ruler",
++      "Scissors",
++      "Screwdriver",
++      "Shelf",
++      "Sink",
++      "Sneakers",
++      "Soda",
++      "Speaker",
++      "Spoon",
++      "TV",
++      "Table",
++      "Telephone",
++      "ToothBrush",
++      "Toys",
++      "Trash_Can",
++      "Webcam"
++    ],
++    "cipt_class_text_mode": "learnable",
++    "cipt_clip_backbone": "ViT-B/16",
++    "cipt_clip_path": "/root/autodl-tmp/weights/ViT-B-16.pt",
++    "cipt_clip_teacher_mix": 0.25,
++    "cipt_clip_teacher_temperature": 0.2,
++    "cipt_clip_teacher_topk": 0,
++    "cipt_condcov_weight": 5.0,
++    "cipt_contrastive_temperature": 0.07,
++    "cipt_contrastive_type": "clip_guided_cross_domain",
++    "cipt_contrastive_warmup_steps": 0,
++    "cipt_contrastive_weight": 0.0,
++    "cipt_coopood_weight": null,
++    "cipt_debug_shapes": false,
++    "cipt_e_cls_weight": 1.0,
++    "cipt_enabled": true,
++    "cipt_env_constraint": "relative_distance",
++    "cipt_env_inference": "e_only",
++    "cipt_env_kl_weight": 0.0,
++    "cipt_env_loss_weight": 0.0,
++    "cipt_env_selection": "all",
++    "cipt_env_topk": 80,
++    "cipt_fused_cls_weight": 0.0,
++    "cipt_gamma": 0.0,
++    "cipt_k": 4,
++    "cipt_lr_min": 0.0,
++    "cipt_lr_schedule": "cosine",
++    "cipt_neighbor_alpha": 0.5,
++    "cipt_neighbor_diagnostics": false,
++    "cipt_neighbor_k": 5,
++    "cipt_neutral_subject": "subject",
++    "cipt_objective": "env_anchor",
++    "cipt_prompt_init": "a photo of a",
++    "cipt_prompt_length": 4,
++    "cipt_pure": false,
++    "cipt_rd_anchor_mode": "full",
++    "cipt_s_uniform_weight": 0.5,
++    "cipt_selector_candidates": 8,
++    "cipt_selector_mode": "random",
++    "cipt_tda_heads": 1,
++    "cipt_template_mode": "b5b",
++    "cipt_use_aug_view": false,
++    "cipt_use_contrastive": true,
++    "cipt_use_de": true,
++    "cipt_use_ind": false,
++    "cipt_use_tda": false,
++    "class_balanced": false,
++    "data_augmentation": true,
++    "freeze_bn": true,
++    "ind_grad_steps": [],
++    "ind_mode": "condcov",
++    "indomain_test": false,
++    "l": 1,
++    "l_d": 0.05,
++    "l_layer": 5,
++    "label_ratio": 1.0,
++    "lamda": 5,
++    "log": false,
++    "lr": 2e-05,
++    "mix": 0,
++    "model": "resnet50",
++    "n_layer": 1,
++    "optimizer": "adam",
++    "pos_mask": false,
++    "pretrained": true,
++    "re_w": false,
++    "resnet18": false,
++    "resnet_dropout": 0.0,
++    "sample_d": false,
++    "start_epoch": 1000,
++    "sup": true,
++    "swad": null,
++    "swad_kwargs": {
++      "n_converge": 3,
++      "n_tolerance": 6,
++      "tolerance_ratio": 0.3
++    },
++    "t": 0.1,
++    "t_pre": 0.3,
++    "test_batchsize": 64,
++    "total_num_domains": 4,
++    "two_ce": false,
++    "val_augment": false,
++    "weight_decay": 0.0,
++    "classifier_mode": "random_linear",
++    "detach_s_classifier": true
++  },
++  "fixed_args": {
++    "steps": 5001,
++    "checkpoint_freq": 300,
++    "trial_seed": 1,
++    "hparams_seed": 0,
++    "holdout_fraction": 0.2,
++    "aug": 0.0,
++    "evalmode": "all",
++    "num_workers": 8,
++    "eval_num_workers": 0,
++    "source_sampling": "domain_balanced"
++  },
++  "source": "/root/autodl-tmp/outputs/oh_stagewise_grid_crossdomain_cosine2e5_prompt4_20261128/OfficeHome/trials/trial_004"
++}
+diff --git a/DCCL/DCCL/scripts/random_linear/audit/reference_PACS.json b/DCCL/DCCL/scripts/random_linear/audit/reference_PACS.json
+new file mode 100644
+index 0000000..2fa668c
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/audit/reference_PACS.json
+@@ -0,0 +1,216 @@
++{
++  "config": {
++    "optimizer": "adam",
++    "weight_decay": 0,
++    "batch_size": 32,
++    "class_balanced": false,
++    "swad": null,
++    "indomain_test": false,
++    "cipt_enabled": true,
++    "cipt_objective": "env_anchor",
++    "cipt_env_kl_weight": 0,
++    "cipt_fused_cls_weight": 0,
++    "cipt_clip_backbone": "ViT-B/16",
++    "cipt_class_text_mode": "learnable",
++    "cipt_template_mode": "b5b",
++    "cipt_selector_mode": "random",
++    "cipt_env_selection": "all",
++    "cipt_env_topk": 80,
++    "cipt_rd_anchor_mode": "full",
++    "cipt_env_inference": "e_only",
++    "cipt_pure": false,
++    "cipt_use_de": true,
++    "cipt_use_ind": false,
++    "cipt_use_tda": false,
++    "cipt_use_aug_view": false,
++    "cipt_use_contrastive": false,
++    "cipt_e_cls_weight": 1,
++    "cipt_s_uniform_weight": 2,
++    "cipt_gamma": 0,
++    "cipt_env_constraint": "none",
++    "cipt_contrastive_type": "clip_guided_cross_domain",
++    "cipt_contrastive_temperature": 0.07,
++    "cipt_contrastive_warmup_steps": 0,
++    "cipt_clip_teacher_temperature": 0.2,
++    "cipt_clip_teacher_topk": 0,
++    "cipt_lr_schedule": "cosine",
++    "ind_mode": "condcov",
++    "cipt_prompt_init": "a photo of a",
++    "test_batchsize": 64,
++    "label_ratio": 1,
++    "data_augmentation": true,
++    "val_augment": false,
++    "cipt_neighbor_diagnostics": false,
++    "cipt_lr_min": 0,
++    "lr": 2e-05,
++    "cipt_prompt_length": 4,
++    "cipt_clip_teacher_mix": 0.25,
++    "cipt_condcov_weight": 5,
++    "cipt_env_loss_weight": 0,
++    "cipt_causal_contrastive_weight": 0,
++    "cipt_contrastive_weight": 0,
++    "ind_grad_steps": []
++  },
++  "result": {
++    "source_val": 0.9867920873696573,
++    "iid": 0.9691232274624775,
++    "test_in": 0.9691232274624775,
++    "test_out": 0.9705930123583091,
++    "folds": [
++      {
++        "source_val": 0.9854120166222076,
++        "iid": 0.9786455155582673,
++        "test_in": 0.9786455155582673,
++        "test_out": 0.9779951100244498,
++        "selected_step": 2700,
++        "seed": 280998037,
++        "fold": 0,
++        "domain": "Art Painting"
++      },
++      {
++        "source_val": 0.9827615384216073,
++        "iid": 0.9914712153518124,
++        "test_in": 0.9914712153518124,
++        "test_out": 0.9871794871794872,
++        "selected_step": 2700,
++        "seed": 1975502969,
++        "fold": 1,
++        "domain": "Cartoon"
++      },
++      {
++        "source_val": 0.982152032922126,
++        "iid": 0.999251497005988,
++        "test_in": 0.999251497005988,
++        "test_out": 1,
++        "selected_step": 2700,
++        "seed": 683537036,
++        "fold": 2,
++        "domain": "Photo"
++      },
++      {
++        "source_val": 0.9968427615126882,
++        "iid": 0.9071246819338422,
++        "test_in": 0.9071246819338422,
++        "test_out": 0.9171974522292994,
++        "selected_step": 900,
++        "seed": 990940125,
++        "fold": 3,
++        "domain": "Sketch"
++      }
++    ]
++  },
++  "hparams": {
++    "TN": false,
++    "aug": 0,
++    "batch_size": 32,
++    "cipt_beta": 4,
++    "cipt_causal_contrastive_weight": 0,
++    "cipt_class_names": [
++      "dog",
++      "elephant",
++      "giraffe",
++      "guitar",
++      "horse",
++      "house",
++      "person"
++    ],
++    "cipt_class_text_mode": "learnable",
++    "cipt_clip_backbone": "ViT-B/16",
++    "cipt_clip_path": "/root/autodl-tmp/weights/ViT-B-16.pt",
++    "cipt_clip_teacher_mix": 0.25,
++    "cipt_clip_teacher_temperature": 0.2,
++    "cipt_clip_teacher_topk": 0,
++    "cipt_condcov_weight": 5,
++    "cipt_contrastive_temperature": 0.07,
++    "cipt_contrastive_type": "clip_guided_cross_domain",
++    "cipt_contrastive_warmup_steps": 0,
++    "cipt_contrastive_weight": 0,
++    "cipt_coopood_weight": null,
++    "cipt_debug_shapes": false,
++    "cipt_e_cls_weight": 1,
++    "cipt_enabled": true,
++    "cipt_env_constraint": "none",
++    "cipt_env_inference": "e_only",
++    "cipt_env_kl_weight": 0,
++    "cipt_env_loss_weight": 0,
++    "cipt_env_selection": "all",
++    "cipt_env_topk": 80,
++    "cipt_fused_cls_weight": 0,
++    "cipt_gamma": 0,
++    "cipt_k": 4,
++    "cipt_lr_min": 0,
++    "cipt_lr_schedule": "cosine",
++    "cipt_neighbor_alpha": 0.5,
++    "cipt_neighbor_diagnostics": false,
++    "cipt_neighbor_k": 5,
++    "cipt_neutral_subject": "subject",
++    "cipt_objective": "env_anchor",
++    "cipt_prompt_init": "a photo of a",
++    "cipt_prompt_length": 4,
++    "cipt_pure": false,
++    "cipt_rd_anchor_mode": "full",
++    "cipt_s_uniform_weight": 2,
++    "cipt_selector_candidates": 8,
++    "cipt_selector_mode": "random",
++    "cipt_tda_heads": 1,
++    "cipt_template_mode": "b5b",
++    "cipt_use_aug_view": false,
++    "cipt_use_contrastive": false,
++    "cipt_use_de": true,
++    "cipt_use_ind": false,
++    "cipt_use_tda": false,
++    "class_balanced": false,
++    "data_augmentation": true,
++    "freeze_bn": true,
++    "ind_grad_steps": [],
++    "ind_mode": "condcov",
++    "indomain_test": false,
++    "l": 1,
++    "l_d": 0.01,
++    "l_layer": 1,
++    "label_ratio": 1,
++    "lamda": 5,
++    "log": false,
++    "lr": 2e-05,
++    "mix": 0,
++    "model": "resnet50",
++    "n_layer": 1,
++    "optimizer": "adam",
++    "pos_mask": false,
++    "pretrained": true,
++    "re_w": false,
++    "resnet18": false,
++    "resnet_dropout": 0,
++    "sample_d": false,
++    "start_epoch": 1000,
++    "sup": true,
++    "swad": null,
++    "swad_kwargs": {
++      "n_converge": 3,
++      "n_tolerance": 6,
++      "tolerance_ratio": 0.3
++    },
++    "t": 0.1,
++    "t_pre": 0.2,
++    "test_batchsize": 64,
++    "total_num_domains": 4,
++    "two_ce": false,
++    "val_augment": false,
++    "weight_decay": 0,
++    "classifier_mode": "random_linear",
++    "detach_s_classifier": true
++  },
++  "fixed_args": {
++    "steps": 5001,
++    "checkpoint_freq": 300,
++    "trial_seed": 1,
++    "hparams_seed": 0,
++    "holdout_fraction": 0.2,
++    "aug": 0,
++    "evalmode": "all",
++    "num_workers": 8,
++    "eval_num_workers": 0,
++    "source_sampling": "domain_balanced"
++  },
++  "source": "/media/hooasia/data/outputs/causal_decomposition_s_weight_search_20261130/PACS/trials/A01"
++}
+diff --git a/DCCL/DCCL/scripts/random_linear/audit/reference_TerraIncognita.json b/DCCL/DCCL/scripts/random_linear/audit/reference_TerraIncognita.json
+new file mode 100644
+index 0000000..8d67ed8
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/audit/reference_TerraIncognita.json
+@@ -0,0 +1,323 @@
++{
++  "config": {
++    "optimizer": "adam",
++    "weight_decay": 0,
++    "batch_size": 32,
++    "class_balanced": false,
++    "swad": null,
++    "indomain_test": false,
++    "cipt_enabled": true,
++    "cipt_objective": "env_anchor",
++    "cipt_env_kl_weight": 0,
++    "cipt_fused_cls_weight": 0,
++    "cipt_clip_backbone": "ViT-B/16",
++    "cipt_class_text_mode": "learnable",
++    "cipt_template_mode": "b5b",
++    "cipt_selector_mode": "random",
++    "cipt_env_selection": "all",
++    "cipt_env_topk": 80,
++    "cipt_rd_anchor_mode": "full",
++    "cipt_env_inference": "e_only",
++    "cipt_pure": false,
++    "cipt_use_de": true,
++    "cipt_use_ind": false,
++    "cipt_use_tda": false,
++    "cipt_use_aug_view": false,
++    "cipt_use_contrastive": false,
++    "cipt_e_cls_weight": 1,
++    "cipt_s_uniform_weight": 0.5,
++    "cipt_gamma": 0,
++    "cipt_env_constraint": "none",
++    "cipt_contrastive_type": "clip_guided_cross_domain",
++    "cipt_contrastive_temperature": 0.07,
++    "cipt_contrastive_warmup_steps": 0,
++    "cipt_clip_teacher_temperature": 0.2,
++    "cipt_clip_teacher_topk": 0,
++    "cipt_lr_schedule": "cosine",
++    "ind_mode": "condcov",
++    "cipt_prompt_init": "a photo of a",
++    "test_batchsize": 64,
++    "label_ratio": 1,
++    "data_augmentation": true,
++    "val_augment": false,
++    "cipt_neighbor_diagnostics": false,
++    "cipt_lr_min": 0,
++    "lr": 2e-05,
++    "cipt_prompt_length": 4,
++    "cipt_clip_teacher_mix": 0.25,
++    "cipt_condcov_weight": 1,
++    "cipt_env_loss_weight": 0,
++    "cipt_causal_contrastive_weight": 0,
++    "cipt_contrastive_weight": 0,
++    "ind_grad_steps": [
++      0,
++      100,
++      200,
++      300,
++      400,
++      500,
++      600,
++      700,
++      800,
++      900,
++      1000,
++      1100,
++      1200,
++      1300,
++      1400,
++      1500,
++      1600,
++      1700,
++      1800,
++      1900,
++      2000,
++      2100,
++      2200,
++      2300,
++      2400,
++      2500,
++      2600,
++      2700,
++      2800,
++      2900,
++      3000,
++      3100,
++      3200,
++      3300,
++      3400,
++      3500,
++      3600,
++      3700,
++      3800,
++      3900,
++      4000,
++      4100,
++      4200,
++      4300,
++      4400,
++      4500,
++      4600,
++      4700,
++      4800,
++      4900,
++      4999
++    ]
++  },
++  "result": {
++    "source_val": 0.745466870712665,
++    "iid": 0.5007473328205867,
++    "test_in": 0.5007473328205867,
++    "test_out": 0.4981893656997384,
++    "folds": [
++      {
++        "source_val": 0.7106265793109091,
++        "iid": 0.5204918032786885,
++        "test_in": 0.5204918032786885,
++        "test_out": 0.52,
++        "selected_step": 4000,
++        "seed": 1699798815,
++        "fold": 0,
++        "domain": "L100"
++      },
++      {
++        "source_val": 0.7368005122702225,
++        "iid": 0.5079344765804965,
++        "test_in": 0.5079344765804965,
++        "test_out": 0.5058883768561188,
++        "selected_step": 4600,
++        "seed": 542344157,
++        "fold": 1,
++        "domain": "L38"
++      },
++      {
++        "source_val": 0.7655214740983243,
++        "iid": 0.5258084577114428,
++        "test_in": 0.5258084577114428,
++        "test_out": 0.5248756218905473,
++        "selected_step": 4400,
++        "seed": 692289322,
++        "fold": 2,
++        "domain": "L43"
++      },
++      {
++        "source_val": 0.7689189171712041,
++        "iid": 0.44875459371171905,
++        "test_in": 0.44875459371171905,
++        "test_out": 0.44199346405228757,
++        "selected_step": 3900,
++        "seed": 180733564,
++        "fold": 3,
++        "domain": "L46"
++      }
++    ]
++  },
++  "hparams": {
++    "TN": false,
++    "aug": 0,
++    "batch_size": 32,
++    "cipt_beta": 4,
++    "cipt_causal_contrastive_weight": 0,
++    "cipt_class_names": [
++      "bird",
++      "bobcat",
++      "cat",
++      "coyote",
++      "dog",
++      "empty",
++      "opossum",
++      "rabbit",
++      "raccoon",
++      "squirrel"
++    ],
++    "cipt_class_text_mode": "learnable",
++    "cipt_clip_backbone": "ViT-B/16",
++    "cipt_clip_path": "/root/autodl-tmp/weights/ViT-B-16.pt",
++    "cipt_clip_teacher_mix": 0.25,
++    "cipt_clip_teacher_temperature": 0.2,
++    "cipt_clip_teacher_topk": 0,
++    "cipt_condcov_weight": 1,
++    "cipt_contrastive_temperature": 0.07,
++    "cipt_contrastive_type": "clip_guided_cross_domain",
++    "cipt_contrastive_warmup_steps": 0,
++    "cipt_contrastive_weight": 0,
++    "cipt_coopood_weight": null,
++    "cipt_debug_shapes": false,
++    "cipt_e_cls_weight": 1,
++    "cipt_enabled": true,
++    "cipt_env_constraint": "none",
++    "cipt_env_inference": "e_only",
++    "cipt_env_kl_weight": 0,
++    "cipt_env_loss_weight": 0,
++    "cipt_env_selection": "all",
++    "cipt_env_topk": 80,
++    "cipt_fused_cls_weight": 0,
++    "cipt_gamma": 0,
++    "cipt_k": 4,
++    "cipt_lr_min": 0,
++    "cipt_lr_schedule": "cosine",
++    "cipt_neighbor_alpha": 0.5,
++    "cipt_neighbor_diagnostics": false,
++    "cipt_neighbor_k": 5,
++    "cipt_neutral_subject": "subject",
++    "cipt_objective": "env_anchor",
++    "cipt_prompt_init": "a photo of a",
++    "cipt_prompt_length": 4,
++    "cipt_pure": false,
++    "cipt_rd_anchor_mode": "full",
++    "cipt_s_uniform_weight": 0.5,
++    "cipt_selector_candidates": 8,
++    "cipt_selector_mode": "random",
++    "cipt_tda_heads": 1,
++    "cipt_template_mode": "b5b",
++    "cipt_use_aug_view": false,
++    "cipt_use_contrastive": false,
++    "cipt_use_de": true,
++    "cipt_use_ind": false,
++    "cipt_use_tda": false,
++    "class_balanced": false,
++    "data_augmentation": true,
++    "freeze_bn": true,
++    "ind_grad_steps": [
++      0,
++      100,
++      200,
++      300,
++      400,
++      500,
++      600,
++      700,
++      800,
++      900,
++      1000,
++      1100,
++      1200,
++      1300,
++      1400,
++      1500,
++      1600,
++      1700,
++      1800,
++      1900,
++      2000,
++      2100,
++      2200,
++      2300,
++      2400,
++      2500,
++      2600,
++      2700,
++      2800,
++      2900,
++      3000,
++      3100,
++      3200,
++      3300,
++      3400,
++      3500,
++      3600,
++      3700,
++      3800,
++      3900,
++      4000,
++      4100,
++      4200,
++      4300,
++      4400,
++      4500,
++      4600,
++      4700,
++      4800,
++      4900,
++      4999
++    ],
++    "ind_mode": "condcov",
++    "indomain_test": false,
++    "l": 1,
++    "l_d": 0.05,
++    "l_layer": 0.1,
++    "label_ratio": 1,
++    "lamda": 5,
++    "log": false,
++    "lr": 2e-05,
++    "mix": 0,
++    "model": "resnet50",
++    "n_layer": 2,
++    "optimizer": "adam",
++    "pos_mask": false,
++    "pretrained": true,
++    "re_w": false,
++    "resnet18": false,
++    "resnet_dropout": 0,
++    "sample_d": false,
++    "start_epoch": 1000,
++    "sup": true,
++    "swad": null,
++    "swad_kwargs": {
++      "n_converge": 3,
++      "n_tolerance": 6,
++      "tolerance_ratio": 0.3
++    },
++    "t": 0.1,
++    "t_pre": 0.1,
++    "test_batchsize": 64,
++    "total_num_domains": 4,
++    "two_ce": false,
++    "val_augment": false,
++    "weight_decay": 0,
++    "classifier_mode": "random_linear",
++    "detach_s_classifier": true
++  },
++  "fixed_args": {
++    "steps": 5000,
++    "checkpoint_freq": 100,
++    "trial_seed": 1,
++    "hparams_seed": 0,
++    "holdout_fraction": 0.2,
++    "aug": 0,
++    "evalmode": "all",
++    "num_workers": 8,
++    "eval_num_workers": 0,
++    "source_sampling": "domain_balanced"
++  },
++  "source": "/media/hooasia/data/outputs/terra_causal_weight_search_20261201/TerraIncognita/trials/T0"
++}
+diff --git a/DCCL/DCCL/scripts/random_linear/audit/reference_VLCS.json b/DCCL/DCCL/scripts/random_linear/audit/reference_VLCS.json
+new file mode 100644
+index 0000000..3b9cebb
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/audit/reference_VLCS.json
+@@ -0,0 +1,214 @@
++{
++  "config": {
++    "optimizer": "adam",
++    "weight_decay": 0,
++    "batch_size": 32,
++    "class_balanced": false,
++    "swad": null,
++    "indomain_test": false,
++    "cipt_enabled": true,
++    "cipt_objective": "env_anchor",
++    "cipt_env_kl_weight": 0,
++    "cipt_fused_cls_weight": 0,
++    "cipt_clip_backbone": "ViT-B/16",
++    "cipt_class_text_mode": "learnable",
++    "cipt_template_mode": "b5b",
++    "cipt_selector_mode": "random",
++    "cipt_env_selection": "all",
++    "cipt_env_topk": 80,
++    "cipt_rd_anchor_mode": "full",
++    "cipt_env_inference": "e_only",
++    "cipt_pure": false,
++    "cipt_use_de": true,
++    "cipt_use_ind": false,
++    "cipt_use_tda": false,
++    "cipt_use_aug_view": false,
++    "cipt_use_contrastive": false,
++    "cipt_e_cls_weight": 1,
++    "cipt_s_uniform_weight": 2,
++    "cipt_gamma": 0,
++    "cipt_env_constraint": "none",
++    "cipt_contrastive_type": "clip_guided_cross_domain",
++    "cipt_contrastive_temperature": 0.07,
++    "cipt_contrastive_warmup_steps": 0,
++    "cipt_clip_teacher_temperature": 0.2,
++    "cipt_clip_teacher_topk": 0,
++    "cipt_lr_schedule": "cosine",
++    "ind_mode": "condcov",
++    "cipt_prompt_init": "a photo of a",
++    "test_batchsize": 64,
++    "label_ratio": 1,
++    "data_augmentation": true,
++    "val_augment": false,
++    "cipt_neighbor_diagnostics": false,
++    "cipt_lr_min": 0,
++    "lr": 2e-05,
++    "cipt_prompt_length": 4,
++    "cipt_clip_teacher_mix": 0.25,
++    "cipt_condcov_weight": 4,
++    "cipt_env_loss_weight": 0,
++    "cipt_causal_contrastive_weight": 0,
++    "cipt_contrastive_weight": 0,
++    "ind_grad_steps": []
++  },
++  "result": {
++    "source_val": 0.8874650816070307,
++    "iid": 0.8306992046284265,
++    "test_in": 0.8306992046284265,
++    "test_out": 0.8198402978733177,
++    "folds": [
++      {
++        "source_val": 0.8480647293290258,
++        "iid": 0.9964664310954063,
++        "test_in": 0.9964664310954063,
++        "test_out": 1,
++        "selected_step": 4200,
++        "seed": 1141299501,
++        "fold": 0,
++        "domain": "Caltech"
++      },
++      {
++        "source_val": 0.922634748569708,
++        "iid": 0.6564705882352941,
++        "test_in": 0.6564705882352941,
++        "test_out": 0.6271186440677966,
++        "selected_step": 2700,
++        "seed": 592449405,
++        "fold": 1,
++        "domain": "LabelMe"
++      },
++      {
++        "source_val": 0.8810315327729549,
++        "iid": 0.8659755646057016,
++        "test_in": 0.8659755646057016,
++        "test_out": 0.8488888888888889,
++        "selected_step": 2100,
++        "seed": 374236774,
++        "fold": 2,
++        "domain": "Pascal"
++      },
++      {
++        "source_val": 0.8981293157564345,
++        "iid": 0.8038842345773038,
++        "test_in": 0.8038842345773038,
++        "test_out": 0.8033536585365854,
++        "selected_step": 1500,
++        "seed": 733132323,
++        "fold": 3,
++        "domain": "SUN"
++      }
++    ]
++  },
++  "hparams": {
++    "TN": false,
++    "aug": 0,
++    "batch_size": 32,
++    "cipt_beta": 4,
++    "cipt_causal_contrastive_weight": 0,
++    "cipt_class_names": [
++      "bird",
++      "car",
++      "chair",
++      "dog",
++      "person"
++    ],
++    "cipt_class_text_mode": "learnable",
++    "cipt_clip_backbone": "ViT-B/16",
++    "cipt_clip_path": "/root/autodl-tmp/weights/ViT-B-16.pt",
++    "cipt_clip_teacher_mix": 0.25,
++    "cipt_clip_teacher_temperature": 0.2,
++    "cipt_clip_teacher_topk": 0,
++    "cipt_condcov_weight": 4,
++    "cipt_contrastive_temperature": 0.07,
++    "cipt_contrastive_type": "clip_guided_cross_domain",
++    "cipt_contrastive_warmup_steps": 0,
++    "cipt_contrastive_weight": 0,
++    "cipt_coopood_weight": null,
++    "cipt_debug_shapes": false,
++    "cipt_e_cls_weight": 1,
++    "cipt_enabled": true,
++    "cipt_env_constraint": "none",
++    "cipt_env_inference": "e_only",
++    "cipt_env_kl_weight": 0,
++    "cipt_env_loss_weight": 0,
++    "cipt_env_selection": "all",
++    "cipt_env_topk": 80,
++    "cipt_fused_cls_weight": 0,
++    "cipt_gamma": 0,
++    "cipt_k": 4,
++    "cipt_lr_min": 0,
++    "cipt_lr_schedule": "cosine",
++    "cipt_neighbor_alpha": 0.5,
++    "cipt_neighbor_diagnostics": false,
++    "cipt_neighbor_k": 5,
++    "cipt_neutral_subject": "subject",
++    "cipt_objective": "env_anchor",
++    "cipt_prompt_init": "a photo of a",
++    "cipt_prompt_length": 4,
++    "cipt_pure": false,
++    "cipt_rd_anchor_mode": "full",
++    "cipt_s_uniform_weight": 2,
++    "cipt_selector_candidates": 8,
++    "cipt_selector_mode": "random",
++    "cipt_tda_heads": 1,
++    "cipt_template_mode": "b5b",
++    "cipt_use_aug_view": false,
++    "cipt_use_contrastive": false,
++    "cipt_use_de": true,
++    "cipt_use_ind": false,
++    "cipt_use_tda": false,
++    "class_balanced": false,
++    "data_augmentation": true,
++    "freeze_bn": true,
++    "ind_grad_steps": [],
++    "ind_mode": "condcov",
++    "indomain_test": false,
++    "l": 1,
++    "l_d": 0.05,
++    "l_layer": 1,
++    "label_ratio": 1,
++    "lamda": 5,
++    "log": false,
++    "lr": 2e-05,
++    "mix": 0,
++    "model": "resnet50",
++    "n_layer": 1,
++    "optimizer": "adam",
++    "pos_mask": false,
++    "pretrained": true,
++    "re_w": false,
++    "resnet18": false,
++    "resnet_dropout": 0,
++    "sample_d": false,
++    "start_epoch": 1000,
++    "sup": true,
++    "swad": null,
++    "swad_kwargs": {
++      "n_converge": 3,
++      "n_tolerance": 6,
++      "tolerance_ratio": 0.3
++    },
++    "t": 0.1,
++    "t_pre": 0.2,
++    "test_batchsize": 64,
++    "total_num_domains": 4,
++    "two_ce": false,
++    "val_augment": false,
++    "weight_decay": 0,
++    "classifier_mode": "random_linear",
++    "detach_s_classifier": true
++  },
++  "fixed_args": {
++    "steps": 5001,
++    "checkpoint_freq": 300,
++    "trial_seed": 1,
++    "hparams_seed": 0,
++    "holdout_fraction": 0.2,
++    "aug": 0,
++    "evalmode": "all",
++    "num_workers": 8,
++    "eval_num_workers": 0,
++    "source_sampling": "domain_balanced"
++  },
++  "source": "/media/hooasia/data/outputs/vlcs_joint_s_condcov_weight_search_20261201/VLCS/trials/V02"
++}
+diff --git a/DCCL/DCCL/scripts/random_linear/audit/seed_manifest_audit.json b/DCCL/DCCL/scripts/random_linear/audit/seed_manifest_audit.json
+new file mode 100644
+index 0000000..3ecbf86
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/audit/seed_manifest_audit.json
+@@ -0,0 +1,594 @@
++[
++  {
++    "dataset": "PACS",
++    "fold": 0,
++    "training_seed": 280998037,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/PACS_env0.json",
++    "domains": [
++      {
++        "name": "art_painting",
++        "samples": 2048,
++        "sample_sha256": "40cb96fc50adbc139576a1a1f674bb5ffe3ebf74a19bcbfab50fa71309c79318",
++        "in_index_sha256": "628646e2b715b24b5b16f26a1a38829afb22a80dd85a31371c1936f666ac7194",
++        "out_index_sha256": "2c49432a5470ec3d752269446e868831bd4758159b907e895af239f7a3a7ae36"
++      },
++      {
++        "name": "cartoon",
++        "samples": 2344,
++        "sample_sha256": "40ebacbdd17fe59f228344b750570fd5135a367061225f265d174a934b1873c2",
++        "in_index_sha256": "72ed4c7e1fc1e575bdff6659a7118c6caf41f1747167f55cc793fd415e9cfffd",
++        "out_index_sha256": "b3520546cacc74a9fa15585869e89d3b619ed74fa4a35fc14c4df96722a2bf8d"
++      },
++      {
++        "name": "photo",
++        "samples": 1670,
++        "sample_sha256": "c821e185701905102e322f2aabfb067027679d97a79b684f3585421f8cdffc60",
++        "in_index_sha256": "fe164fe71871333dc35ae06b8f1ec1f22357a10905eaedc8d6fbdeada3c93ce4",
++        "out_index_sha256": "919a923bb3733f1d05d3106db00c13aba81a0735a03cea819545259009c58448"
++      },
++      {
++        "name": "sketch",
++        "samples": 3929,
++        "sample_sha256": "7b0003b34ff7ec397621ef80d08a276ebc32e7c170eb0fb9bbebd9309c70a012",
++        "in_index_sha256": "fa60640c41a76c4b3dff8f324480e44405b7290730bc5044e3de86ed909156a4",
++        "out_index_sha256": "f2b51b96221ecf622ccdbf33d796ad585ca11a45301bc070a5d360ef59fc62a5"
++      }
++    ]
++  },
++  {
++    "dataset": "PACS",
++    "fold": 1,
++    "training_seed": 1975502969,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/PACS_env1.json",
++    "domains": [
++      {
++        "name": "art_painting",
++        "samples": 2048,
++        "sample_sha256": "40cb96fc50adbc139576a1a1f674bb5ffe3ebf74a19bcbfab50fa71309c79318",
++        "in_index_sha256": "2686dacb1a265cbca05fa02f5be370fdcf1e0035edbe7c30de642e9ead7209e2",
++        "out_index_sha256": "2c49432a5470ec3d752269446e868831bd4758159b907e895af239f7a3a7ae36"
++      },
++      {
++        "name": "cartoon",
++        "samples": 2344,
++        "sample_sha256": "40ebacbdd17fe59f228344b750570fd5135a367061225f265d174a934b1873c2",
++        "in_index_sha256": "86447e1d439b2bc98bdf931d4101c1b9f2f33b1d523965287d1352fea11a4125",
++        "out_index_sha256": "b3520546cacc74a9fa15585869e89d3b619ed74fa4a35fc14c4df96722a2bf8d"
++      },
++      {
++        "name": "photo",
++        "samples": 1670,
++        "sample_sha256": "c821e185701905102e322f2aabfb067027679d97a79b684f3585421f8cdffc60",
++        "in_index_sha256": "fe164fe71871333dc35ae06b8f1ec1f22357a10905eaedc8d6fbdeada3c93ce4",
++        "out_index_sha256": "919a923bb3733f1d05d3106db00c13aba81a0735a03cea819545259009c58448"
++      },
++      {
++        "name": "sketch",
++        "samples": 3929,
++        "sample_sha256": "7b0003b34ff7ec397621ef80d08a276ebc32e7c170eb0fb9bbebd9309c70a012",
++        "in_index_sha256": "fa60640c41a76c4b3dff8f324480e44405b7290730bc5044e3de86ed909156a4",
++        "out_index_sha256": "f2b51b96221ecf622ccdbf33d796ad585ca11a45301bc070a5d360ef59fc62a5"
++      }
++    ]
++  },
++  {
++    "dataset": "PACS",
++    "fold": 2,
++    "training_seed": 683537036,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/PACS_env2.json",
++    "domains": [
++      {
++        "name": "art_painting",
++        "samples": 2048,
++        "sample_sha256": "40cb96fc50adbc139576a1a1f674bb5ffe3ebf74a19bcbfab50fa71309c79318",
++        "in_index_sha256": "2686dacb1a265cbca05fa02f5be370fdcf1e0035edbe7c30de642e9ead7209e2",
++        "out_index_sha256": "2c49432a5470ec3d752269446e868831bd4758159b907e895af239f7a3a7ae36"
++      },
++      {
++        "name": "cartoon",
++        "samples": 2344,
++        "sample_sha256": "40ebacbdd17fe59f228344b750570fd5135a367061225f265d174a934b1873c2",
++        "in_index_sha256": "72ed4c7e1fc1e575bdff6659a7118c6caf41f1747167f55cc793fd415e9cfffd",
++        "out_index_sha256": "b3520546cacc74a9fa15585869e89d3b619ed74fa4a35fc14c4df96722a2bf8d"
++      },
++      {
++        "name": "photo",
++        "samples": 1670,
++        "sample_sha256": "c821e185701905102e322f2aabfb067027679d97a79b684f3585421f8cdffc60",
++        "in_index_sha256": "8f8ccf97c33682c65a898cc23d7155a32fd9914f2cdd128c7654267d6c897502",
++        "out_index_sha256": "919a923bb3733f1d05d3106db00c13aba81a0735a03cea819545259009c58448"
++      },
++      {
++        "name": "sketch",
++        "samples": 3929,
++        "sample_sha256": "7b0003b34ff7ec397621ef80d08a276ebc32e7c170eb0fb9bbebd9309c70a012",
++        "in_index_sha256": "fa60640c41a76c4b3dff8f324480e44405b7290730bc5044e3de86ed909156a4",
++        "out_index_sha256": "f2b51b96221ecf622ccdbf33d796ad585ca11a45301bc070a5d360ef59fc62a5"
++      }
++    ]
++  },
++  {
++    "dataset": "PACS",
++    "fold": 3,
++    "training_seed": 990940125,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/PACS_env3.json",
++    "domains": [
++      {
++        "name": "art_painting",
++        "samples": 2048,
++        "sample_sha256": "40cb96fc50adbc139576a1a1f674bb5ffe3ebf74a19bcbfab50fa71309c79318",
++        "in_index_sha256": "2686dacb1a265cbca05fa02f5be370fdcf1e0035edbe7c30de642e9ead7209e2",
++        "out_index_sha256": "2c49432a5470ec3d752269446e868831bd4758159b907e895af239f7a3a7ae36"
++      },
++      {
++        "name": "cartoon",
++        "samples": 2344,
++        "sample_sha256": "40ebacbdd17fe59f228344b750570fd5135a367061225f265d174a934b1873c2",
++        "in_index_sha256": "72ed4c7e1fc1e575bdff6659a7118c6caf41f1747167f55cc793fd415e9cfffd",
++        "out_index_sha256": "b3520546cacc74a9fa15585869e89d3b619ed74fa4a35fc14c4df96722a2bf8d"
++      },
++      {
++        "name": "photo",
++        "samples": 1670,
++        "sample_sha256": "c821e185701905102e322f2aabfb067027679d97a79b684f3585421f8cdffc60",
++        "in_index_sha256": "fe164fe71871333dc35ae06b8f1ec1f22357a10905eaedc8d6fbdeada3c93ce4",
++        "out_index_sha256": "919a923bb3733f1d05d3106db00c13aba81a0735a03cea819545259009c58448"
++      },
++      {
++        "name": "sketch",
++        "samples": 3929,
++        "sample_sha256": "7b0003b34ff7ec397621ef80d08a276ebc32e7c170eb0fb9bbebd9309c70a012",
++        "in_index_sha256": "5e1e8400498859695083949e16c2932ad9d3aaa5fb1ff34b315e18f8b0eca8b9",
++        "out_index_sha256": "f2b51b96221ecf622ccdbf33d796ad585ca11a45301bc070a5d360ef59fc62a5"
++      }
++    ]
++  },
++  {
++    "dataset": "VLCS",
++    "fold": 0,
++    "training_seed": 1141299501,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/VLCS_env0.json",
++    "domains": [
++      {
++        "name": "CALTECH",
++        "samples": 1415,
++        "sample_sha256": "b8aeff62cfb23a4a8e40a05f34577993a89ca9325f0156c70f1cc8432371f2c4",
++        "in_index_sha256": "f4a66fc9d83424ad236a656354454669e1e2b4a18f80fae4b0adc6822e49019d",
++        "out_index_sha256": "31d57c4d3860c18f6637a8160669a85aa70f662e95c004a35f801d63e98527ed"
++      },
++      {
++        "name": "LABELME",
++        "samples": 2656,
++        "sample_sha256": "70dd8b9336664ff742df270e13d33cf7237105fba37b06e28fb3bd35478f7a35",
++        "in_index_sha256": "cc311f71a6ce03d7a82cdaffa11cd473c664b0d15a9131ce5b7dd31b572eded1",
++        "out_index_sha256": "95b876e2e1c66d4a5fe6c275c81466fb0bc0de49b57fb8688f1b8a1ea6d5a070"
++      },
++      {
++        "name": "PASCAL",
++        "samples": 3376,
++        "sample_sha256": "b4b6c5ca46ddada82512e510caf3e3f5fcbc04a7d2e00ff4ebb7673117c05c87",
++        "in_index_sha256": "6d103a6c9c85e0aec0ef6b64b19b75d513255ebf72ca126f00dc1a656b341e8d",
++        "out_index_sha256": "bee30d04059c45bba8a88b7bc70782669769500742ef1cc886497eb81e0a9e2d"
++      },
++      {
++        "name": "SUN",
++        "samples": 3282,
++        "sample_sha256": "36e08102358faf57dc697b0efc37d315e03afc21bbf9052bf882af3e9102e7f1",
++        "in_index_sha256": "a8cdf53906cabf4e6e6aa7cf62acad0b63d4510efd8575b9c1e5561afdd783e3",
++        "out_index_sha256": "125469bf44ec1e0d93104792ac39690121edf8773156204f5ff55182601f2b83"
++      }
++    ]
++  },
++  {
++    "dataset": "VLCS",
++    "fold": 1,
++    "training_seed": 592449405,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/VLCS_env1.json",
++    "domains": [
++      {
++        "name": "CALTECH",
++        "samples": 1415,
++        "sample_sha256": "b8aeff62cfb23a4a8e40a05f34577993a89ca9325f0156c70f1cc8432371f2c4",
++        "in_index_sha256": "e3d51e133bd9cfc8e6719f9ed9ffddf0fb4db11930db9cad637d2c65c4f7d454",
++        "out_index_sha256": "31d57c4d3860c18f6637a8160669a85aa70f662e95c004a35f801d63e98527ed"
++      },
++      {
++        "name": "LABELME",
++        "samples": 2656,
++        "sample_sha256": "70dd8b9336664ff742df270e13d33cf7237105fba37b06e28fb3bd35478f7a35",
++        "in_index_sha256": "b3309de003abf10c6062ccfa1c0f09635d4496410782108318ee02e4b5cf4bfc",
++        "out_index_sha256": "95b876e2e1c66d4a5fe6c275c81466fb0bc0de49b57fb8688f1b8a1ea6d5a070"
++      },
++      {
++        "name": "PASCAL",
++        "samples": 3376,
++        "sample_sha256": "b4b6c5ca46ddada82512e510caf3e3f5fcbc04a7d2e00ff4ebb7673117c05c87",
++        "in_index_sha256": "6d103a6c9c85e0aec0ef6b64b19b75d513255ebf72ca126f00dc1a656b341e8d",
++        "out_index_sha256": "bee30d04059c45bba8a88b7bc70782669769500742ef1cc886497eb81e0a9e2d"
++      },
++      {
++        "name": "SUN",
++        "samples": 3282,
++        "sample_sha256": "36e08102358faf57dc697b0efc37d315e03afc21bbf9052bf882af3e9102e7f1",
++        "in_index_sha256": "a8cdf53906cabf4e6e6aa7cf62acad0b63d4510efd8575b9c1e5561afdd783e3",
++        "out_index_sha256": "125469bf44ec1e0d93104792ac39690121edf8773156204f5ff55182601f2b83"
++      }
++    ]
++  },
++  {
++    "dataset": "VLCS",
++    "fold": 2,
++    "training_seed": 374236774,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/VLCS_env2.json",
++    "domains": [
++      {
++        "name": "CALTECH",
++        "samples": 1415,
++        "sample_sha256": "b8aeff62cfb23a4a8e40a05f34577993a89ca9325f0156c70f1cc8432371f2c4",
++        "in_index_sha256": "e3d51e133bd9cfc8e6719f9ed9ffddf0fb4db11930db9cad637d2c65c4f7d454",
++        "out_index_sha256": "31d57c4d3860c18f6637a8160669a85aa70f662e95c004a35f801d63e98527ed"
++      },
++      {
++        "name": "LABELME",
++        "samples": 2656,
++        "sample_sha256": "70dd8b9336664ff742df270e13d33cf7237105fba37b06e28fb3bd35478f7a35",
++        "in_index_sha256": "cc311f71a6ce03d7a82cdaffa11cd473c664b0d15a9131ce5b7dd31b572eded1",
++        "out_index_sha256": "95b876e2e1c66d4a5fe6c275c81466fb0bc0de49b57fb8688f1b8a1ea6d5a070"
++      },
++      {
++        "name": "PASCAL",
++        "samples": 3376,
++        "sample_sha256": "b4b6c5ca46ddada82512e510caf3e3f5fcbc04a7d2e00ff4ebb7673117c05c87",
++        "in_index_sha256": "cb6f382b98aac3658c809e7a051cc2d890d27389d8c8ce64cf0ac16a53ef8ef1",
++        "out_index_sha256": "bee30d04059c45bba8a88b7bc70782669769500742ef1cc886497eb81e0a9e2d"
++      },
++      {
++        "name": "SUN",
++        "samples": 3282,
++        "sample_sha256": "36e08102358faf57dc697b0efc37d315e03afc21bbf9052bf882af3e9102e7f1",
++        "in_index_sha256": "a8cdf53906cabf4e6e6aa7cf62acad0b63d4510efd8575b9c1e5561afdd783e3",
++        "out_index_sha256": "125469bf44ec1e0d93104792ac39690121edf8773156204f5ff55182601f2b83"
++      }
++    ]
++  },
++  {
++    "dataset": "VLCS",
++    "fold": 3,
++    "training_seed": 733132323,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/VLCS_env3.json",
++    "domains": [
++      {
++        "name": "CALTECH",
++        "samples": 1415,
++        "sample_sha256": "b8aeff62cfb23a4a8e40a05f34577993a89ca9325f0156c70f1cc8432371f2c4",
++        "in_index_sha256": "e3d51e133bd9cfc8e6719f9ed9ffddf0fb4db11930db9cad637d2c65c4f7d454",
++        "out_index_sha256": "31d57c4d3860c18f6637a8160669a85aa70f662e95c004a35f801d63e98527ed"
++      },
++      {
++        "name": "LABELME",
++        "samples": 2656,
++        "sample_sha256": "70dd8b9336664ff742df270e13d33cf7237105fba37b06e28fb3bd35478f7a35",
++        "in_index_sha256": "cc311f71a6ce03d7a82cdaffa11cd473c664b0d15a9131ce5b7dd31b572eded1",
++        "out_index_sha256": "95b876e2e1c66d4a5fe6c275c81466fb0bc0de49b57fb8688f1b8a1ea6d5a070"
++      },
++      {
++        "name": "PASCAL",
++        "samples": 3376,
++        "sample_sha256": "b4b6c5ca46ddada82512e510caf3e3f5fcbc04a7d2e00ff4ebb7673117c05c87",
++        "in_index_sha256": "6d103a6c9c85e0aec0ef6b64b19b75d513255ebf72ca126f00dc1a656b341e8d",
++        "out_index_sha256": "bee30d04059c45bba8a88b7bc70782669769500742ef1cc886497eb81e0a9e2d"
++      },
++      {
++        "name": "SUN",
++        "samples": 3282,
++        "sample_sha256": "36e08102358faf57dc697b0efc37d315e03afc21bbf9052bf882af3e9102e7f1",
++        "in_index_sha256": "62abd39a7da3e46c785fe08bac5540542c16ffde951c36d7587b072a2c755ec4",
++        "out_index_sha256": "125469bf44ec1e0d93104792ac39690121edf8773156204f5ff55182601f2b83"
++      }
++    ]
++  },
++  {
++    "dataset": "OfficeHome",
++    "fold": 0,
++    "training_seed": 1892989228,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/OfficeHome_env0.json",
++    "domains": [
++      {
++        "name": "Art",
++        "samples": 2427,
++        "sample_sha256": "ece6fd46fe2645ba16de42894ec5a3b22a24ae6d09fb5ed58b475ae3f79cfa7c",
++        "in_index_sha256": "1fb395cbcfabd97322414a4c9d34fd5169762161f1caa46bb9d3fec75ab4d462",
++        "out_index_sha256": "dd872febcb3bffc4e6af086dfa1ecc0da19f1f489ba513eb96d90131a3901242"
++      },
++      {
++        "name": "Clipart",
++        "samples": 4365,
++        "sample_sha256": "513b94a857757944e0555851e3019be938514c0c9c1d7bc878e1b191a58c38b8",
++        "in_index_sha256": "0887562992c3122835a535a07d56ac29658cf2ae3499ad0087d84ba5013b0de4",
++        "out_index_sha256": "136712f0239a631d6e3f4816cea97baef521082a308e17d3a8065e3ff353d655"
++      },
++      {
++        "name": "Product",
++        "samples": 4439,
++        "sample_sha256": "854b99c71347404c342450fc790a4c9fb9766d9e81e2b961481814a524024b11",
++        "in_index_sha256": "8c2a9f13be5c924c37803c27d9a3f8c00f145ac049daf71d88cac8066cc4ff8e",
++        "out_index_sha256": "de4f799a69ec3d00efc1e471d94fa9ad52d4816dad593429c252b4e1375c9503"
++      },
++      {
++        "name": "RealWorld",
++        "samples": 4357,
++        "sample_sha256": "c7826a1ab25bad14b26e2029b8f9eea4375b12e8d506c038f66bb497e175db97",
++        "in_index_sha256": "445d7f0727f1ae22baa7418d5e2fc58ce120a4c84b822f165d80dae175cce0fe",
++        "out_index_sha256": "29c0889875f34f47331c2ec7dac9929fcf390454f4df69bbad02635de955d4c9"
++      }
++    ]
++  },
++  {
++    "dataset": "OfficeHome",
++    "fold": 1,
++    "training_seed": 846366325,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/OfficeHome_env1.json",
++    "domains": [
++      {
++        "name": "Art",
++        "samples": 2427,
++        "sample_sha256": "ece6fd46fe2645ba16de42894ec5a3b22a24ae6d09fb5ed58b475ae3f79cfa7c",
++        "in_index_sha256": "e455415cb192983267309ed2f3f150414453a935dfe5d2abe8179352c5940c33",
++        "out_index_sha256": "dd872febcb3bffc4e6af086dfa1ecc0da19f1f489ba513eb96d90131a3901242"
++      },
++      {
++        "name": "Clipart",
++        "samples": 4365,
++        "sample_sha256": "513b94a857757944e0555851e3019be938514c0c9c1d7bc878e1b191a58c38b8",
++        "in_index_sha256": "b9ea59d066d96d4e82953f45bc64413286471ddf94534851916e6222745647d0",
++        "out_index_sha256": "136712f0239a631d6e3f4816cea97baef521082a308e17d3a8065e3ff353d655"
++      },
++      {
++        "name": "Product",
++        "samples": 4439,
++        "sample_sha256": "854b99c71347404c342450fc790a4c9fb9766d9e81e2b961481814a524024b11",
++        "in_index_sha256": "8c2a9f13be5c924c37803c27d9a3f8c00f145ac049daf71d88cac8066cc4ff8e",
++        "out_index_sha256": "de4f799a69ec3d00efc1e471d94fa9ad52d4816dad593429c252b4e1375c9503"
++      },
++      {
++        "name": "RealWorld",
++        "samples": 4357,
++        "sample_sha256": "c7826a1ab25bad14b26e2029b8f9eea4375b12e8d506c038f66bb497e175db97",
++        "in_index_sha256": "445d7f0727f1ae22baa7418d5e2fc58ce120a4c84b822f165d80dae175cce0fe",
++        "out_index_sha256": "29c0889875f34f47331c2ec7dac9929fcf390454f4df69bbad02635de955d4c9"
++      }
++    ]
++  },
++  {
++    "dataset": "OfficeHome",
++    "fold": 2,
++    "training_seed": 1343141770,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/OfficeHome_env2.json",
++    "domains": [
++      {
++        "name": "Art",
++        "samples": 2427,
++        "sample_sha256": "ece6fd46fe2645ba16de42894ec5a3b22a24ae6d09fb5ed58b475ae3f79cfa7c",
++        "in_index_sha256": "e455415cb192983267309ed2f3f150414453a935dfe5d2abe8179352c5940c33",
++        "out_index_sha256": "dd872febcb3bffc4e6af086dfa1ecc0da19f1f489ba513eb96d90131a3901242"
++      },
++      {
++        "name": "Clipart",
++        "samples": 4365,
++        "sample_sha256": "513b94a857757944e0555851e3019be938514c0c9c1d7bc878e1b191a58c38b8",
++        "in_index_sha256": "0887562992c3122835a535a07d56ac29658cf2ae3499ad0087d84ba5013b0de4",
++        "out_index_sha256": "136712f0239a631d6e3f4816cea97baef521082a308e17d3a8065e3ff353d655"
++      },
++      {
++        "name": "Product",
++        "samples": 4439,
++        "sample_sha256": "854b99c71347404c342450fc790a4c9fb9766d9e81e2b961481814a524024b11",
++        "in_index_sha256": "73c1742bb5f810de03d55f24fea61bedf5ab714dfc9bc8a986e0208135b594e4",
++        "out_index_sha256": "de4f799a69ec3d00efc1e471d94fa9ad52d4816dad593429c252b4e1375c9503"
++      },
++      {
++        "name": "RealWorld",
++        "samples": 4357,
++        "sample_sha256": "c7826a1ab25bad14b26e2029b8f9eea4375b12e8d506c038f66bb497e175db97",
++        "in_index_sha256": "445d7f0727f1ae22baa7418d5e2fc58ce120a4c84b822f165d80dae175cce0fe",
++        "out_index_sha256": "29c0889875f34f47331c2ec7dac9929fcf390454f4df69bbad02635de955d4c9"
++      }
++    ]
++  },
++  {
++    "dataset": "OfficeHome",
++    "fold": 3,
++    "training_seed": 728627790,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/OfficeHome_env3.json",
++    "domains": [
++      {
++        "name": "Art",
++        "samples": 2427,
++        "sample_sha256": "ece6fd46fe2645ba16de42894ec5a3b22a24ae6d09fb5ed58b475ae3f79cfa7c",
++        "in_index_sha256": "e455415cb192983267309ed2f3f150414453a935dfe5d2abe8179352c5940c33",
++        "out_index_sha256": "dd872febcb3bffc4e6af086dfa1ecc0da19f1f489ba513eb96d90131a3901242"
++      },
++      {
++        "name": "Clipart",
++        "samples": 4365,
++        "sample_sha256": "513b94a857757944e0555851e3019be938514c0c9c1d7bc878e1b191a58c38b8",
++        "in_index_sha256": "0887562992c3122835a535a07d56ac29658cf2ae3499ad0087d84ba5013b0de4",
++        "out_index_sha256": "136712f0239a631d6e3f4816cea97baef521082a308e17d3a8065e3ff353d655"
++      },
++      {
++        "name": "Product",
++        "samples": 4439,
++        "sample_sha256": "854b99c71347404c342450fc790a4c9fb9766d9e81e2b961481814a524024b11",
++        "in_index_sha256": "8c2a9f13be5c924c37803c27d9a3f8c00f145ac049daf71d88cac8066cc4ff8e",
++        "out_index_sha256": "de4f799a69ec3d00efc1e471d94fa9ad52d4816dad593429c252b4e1375c9503"
++      },
++      {
++        "name": "RealWorld",
++        "samples": 4357,
++        "sample_sha256": "c7826a1ab25bad14b26e2029b8f9eea4375b12e8d506c038f66bb497e175db97",
++        "in_index_sha256": "1869f1071d560a88d224127cf000a6d37c529ecfb1ffd9cb4d98946dd56fcc0b",
++        "out_index_sha256": "29c0889875f34f47331c2ec7dac9929fcf390454f4df69bbad02635de955d4c9"
++      }
++    ]
++  },
++  {
++    "dataset": "TerraIncognita",
++    "fold": 0,
++    "training_seed": 1699798815,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/TerraIncognita_env0.json",
++    "domains": [
++      {
++        "name": "L100",
++        "samples": 4879,
++        "sample_sha256": "d32bb1acebd8dc06bab91e6bbb5ff74929adbfbfb9158751122e04e9246c3cb3",
++        "in_index_sha256": "be9757643c326ab9ce1a5f9c7660aed04d5feae7b3ec64c49dc0d9840e541a66",
++        "out_index_sha256": "c74b400f626df1f3ac956c950fe22de7b6942b8258ce1ab6309131397c019925"
++      },
++      {
++        "name": "L38",
++        "samples": 9767,
++        "sample_sha256": "e5317476124339fa14a34845858c51fb17413d7be35ead624680b03f9a12383d",
++        "in_index_sha256": "021da8ab89d816c6c39da9a3a5072464ad0c3d27abf690160d08aeb22587cbf7",
++        "out_index_sha256": "2355847539e86203c1e658ae53d7feac94481c207bec008ce5c5720f3a58ac80"
++      },
++      {
++        "name": "L43",
++        "samples": 4020,
++        "sample_sha256": "0a88eba42f18c8742a8cb48d7306b2b98c26d755c2d26dad64d984998ca25532",
++        "in_index_sha256": "9b2acf69e660a621c4c095187d8a59c1c7f5aad14a42b5baa86890b634f3e72f",
++        "out_index_sha256": "7e5c2d887dd9a729afb65ae6b4d66a4afeff0330f410d3148d7de698b47aaa1d"
++      },
++      {
++        "name": "L46",
++        "samples": 6122,
++        "sample_sha256": "83295ff5f3796b33fe44cdfaa74c4bb996c9be712a7ea5a3461bd7fad8e1cedb",
++        "in_index_sha256": "fdec043aac564eb8f079ea4fb58908df4bc38fdadae39905d272ffbf62b69d78",
++        "out_index_sha256": "9c523e15a0aca20b43dd2d646b1df5065e3a6310aa2cc8669206df480109c6fa"
++      }
++    ]
++  },
++  {
++    "dataset": "TerraIncognita",
++    "fold": 1,
++    "training_seed": 542344157,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/TerraIncognita_env1.json",
++    "domains": [
++      {
++        "name": "L100",
++        "samples": 4879,
++        "sample_sha256": "d32bb1acebd8dc06bab91e6bbb5ff74929adbfbfb9158751122e04e9246c3cb3",
++        "in_index_sha256": "0d00a0d341d1ea67a69c47c33d9ff3233ae7ad0cfe0563085ae9a2f42a566a49",
++        "out_index_sha256": "c74b400f626df1f3ac956c950fe22de7b6942b8258ce1ab6309131397c019925"
++      },
++      {
++        "name": "L38",
++        "samples": 9767,
++        "sample_sha256": "e5317476124339fa14a34845858c51fb17413d7be35ead624680b03f9a12383d",
++        "in_index_sha256": "9806533a74bdd65dfb89dfe5fff448088bf6b4f840c05a4eca5f374913c73af7",
++        "out_index_sha256": "2355847539e86203c1e658ae53d7feac94481c207bec008ce5c5720f3a58ac80"
++      },
++      {
++        "name": "L43",
++        "samples": 4020,
++        "sample_sha256": "0a88eba42f18c8742a8cb48d7306b2b98c26d755c2d26dad64d984998ca25532",
++        "in_index_sha256": "9b2acf69e660a621c4c095187d8a59c1c7f5aad14a42b5baa86890b634f3e72f",
++        "out_index_sha256": "7e5c2d887dd9a729afb65ae6b4d66a4afeff0330f410d3148d7de698b47aaa1d"
++      },
++      {
++        "name": "L46",
++        "samples": 6122,
++        "sample_sha256": "83295ff5f3796b33fe44cdfaa74c4bb996c9be712a7ea5a3461bd7fad8e1cedb",
++        "in_index_sha256": "fdec043aac564eb8f079ea4fb58908df4bc38fdadae39905d272ffbf62b69d78",
++        "out_index_sha256": "9c523e15a0aca20b43dd2d646b1df5065e3a6310aa2cc8669206df480109c6fa"
++      }
++    ]
++  },
++  {
++    "dataset": "TerraIncognita",
++    "fold": 2,
++    "training_seed": 692289322,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/TerraIncognita_env2.json",
++    "domains": [
++      {
++        "name": "L100",
++        "samples": 4879,
++        "sample_sha256": "d32bb1acebd8dc06bab91e6bbb5ff74929adbfbfb9158751122e04e9246c3cb3",
++        "in_index_sha256": "0d00a0d341d1ea67a69c47c33d9ff3233ae7ad0cfe0563085ae9a2f42a566a49",
++        "out_index_sha256": "c74b400f626df1f3ac956c950fe22de7b6942b8258ce1ab6309131397c019925"
++      },
++      {
++        "name": "L38",
++        "samples": 9767,
++        "sample_sha256": "e5317476124339fa14a34845858c51fb17413d7be35ead624680b03f9a12383d",
++        "in_index_sha256": "021da8ab89d816c6c39da9a3a5072464ad0c3d27abf690160d08aeb22587cbf7",
++        "out_index_sha256": "2355847539e86203c1e658ae53d7feac94481c207bec008ce5c5720f3a58ac80"
++      },
++      {
++        "name": "L43",
++        "samples": 4020,
++        "sample_sha256": "0a88eba42f18c8742a8cb48d7306b2b98c26d755c2d26dad64d984998ca25532",
++        "in_index_sha256": "7983860a66ef63b23fa7c832f6c9a9e57f1c15ae7488c73bb14ec918647ce8f5",
++        "out_index_sha256": "7e5c2d887dd9a729afb65ae6b4d66a4afeff0330f410d3148d7de698b47aaa1d"
++      },
++      {
++        "name": "L46",
++        "samples": 6122,
++        "sample_sha256": "83295ff5f3796b33fe44cdfaa74c4bb996c9be712a7ea5a3461bd7fad8e1cedb",
++        "in_index_sha256": "fdec043aac564eb8f079ea4fb58908df4bc38fdadae39905d272ffbf62b69d78",
++        "out_index_sha256": "9c523e15a0aca20b43dd2d646b1df5065e3a6310aa2cc8669206df480109c6fa"
++      }
++    ]
++  },
++  {
++    "dataset": "TerraIncognita",
++    "fold": 3,
++    "training_seed": 180733564,
++    "baseline_seed_equal": true,
++    "manifest": "/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests/TerraIncognita_env3.json",
++    "domains": [
++      {
++        "name": "L100",
++        "samples": 4879,
++        "sample_sha256": "d32bb1acebd8dc06bab91e6bbb5ff74929adbfbfb9158751122e04e9246c3cb3",
++        "in_index_sha256": "0d00a0d341d1ea67a69c47c33d9ff3233ae7ad0cfe0563085ae9a2f42a566a49",
++        "out_index_sha256": "c74b400f626df1f3ac956c950fe22de7b6942b8258ce1ab6309131397c019925"
++      },
++      {
++        "name": "L38",
++        "samples": 9767,
++        "sample_sha256": "e5317476124339fa14a34845858c51fb17413d7be35ead624680b03f9a12383d",
++        "in_index_sha256": "021da8ab89d816c6c39da9a3a5072464ad0c3d27abf690160d08aeb22587cbf7",
++        "out_index_sha256": "2355847539e86203c1e658ae53d7feac94481c207bec008ce5c5720f3a58ac80"
++      },
++      {
++        "name": "L43",
++        "samples": 4020,
++        "sample_sha256": "0a88eba42f18c8742a8cb48d7306b2b98c26d755c2d26dad64d984998ca25532",
++        "in_index_sha256": "9b2acf69e660a621c4c095187d8a59c1c7f5aad14a42b5baa86890b634f3e72f",
++        "out_index_sha256": "7e5c2d887dd9a729afb65ae6b4d66a4afeff0330f410d3148d7de698b47aaa1d"
++      },
++      {
++        "name": "L46",
++        "samples": 6122,
++        "sample_sha256": "83295ff5f3796b33fe44cdfaa74c4bb996c9be712a7ea5a3461bd7fad8e1cedb",
++        "in_index_sha256": "97a93e73d2d9db8809c6647ce9f78edf13788d1ae3930a8f504f5999eef1c832",
++        "out_index_sha256": "9c523e15a0aca20b43dd2d646b1df5065e3a6310aa2cc8669206df480109c6fa"
++      }
++    ]
++  }
++]
+diff --git a/DCCL/DCCL/scripts/random_linear/entry.py b/DCCL/DCCL/scripts/random_linear/entry.py
+new file mode 100644
+index 0000000..32f8531
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/entry.py
+@@ -0,0 +1,144 @@
++"""Run the existing trainer with the text-free algorithm and audit hooks."""
++import argparse
++import hashlib
++import json
++import math
++import runpy
++import sys
++from pathlib import Path
++
++CODE=Path(__file__).resolve().parents[2]
++sys.path.insert(0,str(CODE))
++import torch
++from domainbed import algorithms,datasets
++from domainbed.algorithms.causal_random_linear import CausalRandomLinear
++from domainbed.lib import misc
++from domainbed.evaluator import Evaluator
++
++parser=argparse.ArgumentParser()
++parser.add_argument('dataset')
++parser.add_argument('fold',type=int)
++parser.add_argument('folder',type=Path)
++parser.add_argument('--smoke',action='store_true')
++opts=parser.parse_args()
++root=Path('/root/autodl-tmp/outputs/causal_random_linear_trial1_20261202')
++ref=json.loads((root/'reference'/f'{opts.dataset}.json').read_text())
++manifest=json.loads((Path('/root/autodl-tmp/outputs/pego_official_trial1_20261202/manifests')/f'{opts.dataset}_env{opts.fold}.json').read_text())
++hp=dict(ref['hparams'])
++# Explicitly disable even dormant zero-weight CL in the text-free experiment.
++assert hp['cipt_env_loss_weight']==hp['cipt_causal_contrastive_weight']==hp['cipt_contrastive_weight']==0
++hp['cipt_use_contrastive']=False
++hp['cipt_env_constraint']='none'
++# Persist requested effective hparams, with text-related keys retained only as
++# inactive reference metadata.
++steps,check=(3,1) if opts.smoke else (ref['fixed_args']['steps'],ref['fixed_args']['checkpoint_freq'])
++folder=opts.folder
++folder.mkdir(parents=True,exist_ok=True)
++config=folder/'config.json'
++config.write_text(json.dumps(hp,indent=2)+'\n')
++original_get=datasets.get_dataset
++def get_dataset(*a,**kw):
++    result=original_get(*a,**kw)
++    dataset,ins,outs=result
++    report=[]
++    for i,domain in enumerate(manifest['domains']):
++        env=dataset.datasets[i]
++        digest=hashlib.sha256()
++        for path,label in env.samples:
++            digest.update(f"{Path(path).relative_to(env.root).as_posix()}\t{label}\n".encode())
++        assert digest.hexdigest()==domain['sample_sha256']
++        assert env.classes==domain['classes']
++        assert ins[i][0].keys==domain['in_keys'],(opts.dataset,i,'in order')
++        assert outs[i][0].keys==domain['out_keys'],(opts.dataset,i,'out order')
++        report.append(dict(domain=domain['name'],sample_sha256=digest.hexdigest(),sample_indices_equal=True))
++    (folder/'split_audit.json').write_text(json.dumps(report,indent=2)+'\n')
++    return result
++datasets.get_dataset=get_dataset
++# train_all imports trainer after this replacement, so both paths use the audit.
++import domainbed.trainer as trainer
++trainer.get_dataset=get_dataset
++# Existing dataset dispatch selects the baseline CLIP transform by class name.
++# Keep that dispatch identity while recording the implementation module below.
++CausalRandomLinear.__name__='CIPTDCCL'
++algorithms.CIPTDCCL=CausalRandomLinear
++holder={}
++original_init=CausalRandomLinear.__init__
++def model_init(self,*a,**kw):
++    original_init(self,*a,**kw)
++    holder['model']=self
++    self.audit_first_update=True
++    assert not hasattr(self.clip_model,'transformer')
++    assert not hasattr(self,'text_features') and not hasattr(self,'tda')
++    names=[n for n,p in self.named_parameters() if p.requires_grad]
++    assert all(n.startswith(('causal_decomposition.','classifier.')) for n in names)
++    (folder/'model_audit.json').write_text(json.dumps(dict(text_modules=0,tda_modules=0,
++       trainable_names=names,head='nn.Linear(512,C), random default initialization, raw E, bias enabled',
++       s_head='F.linear(S, W.detach(), b.detach())'),indent=2)+'\n')
++CausalRandomLinear.__init__=model_init
++count=0
++trace=(folder/'learning_rates.jsonl').open('x',buffering=1)
++loss_trace=(folder/'step_losses.jsonl').open('x',buffering=1)
++orig_update=CausalRandomLinear.update
++def update(self,*a,**kw):
++    global count
++    lr=self.optimizer.param_groups[0]['lr']
++    expected=ref['hparams']['lr']*(1+math.cos(math.pi*count/steps))/2
++    assert math.isclose(lr,expected,rel_tol=1e-7,abs_tol=1e-16)
++    values=orig_update(self,*a,**kw)
++    assert all(math.isfinite(v) for v in values.values())
++    assert all(p.grad is None for p in self.clip_model.parameters())
++    for name in ('e_cls','s_uniform','condcov'):
++        values[f'share_{name}']=values[f'weighted_{name}']/values['loss_total'] if values['loss_total'] else 0.
++    loss_trace.write(json.dumps(dict(step=count,**values),allow_nan=False)+'\n')
++    trace.write(json.dumps(dict(step=count,optimizer_updates=count+1,lr_used=lr),allow_nan=False)+'\n')
++    if count==0:
++        (folder/'first_update_audit.json').write_text(json.dumps(self.last_audit,indent=2)+'\n')
++    count+=1
++    return values
++CausalRandomLinear.update=update
++if opts.smoke:
++    original_evaluate=Evaluator.evaluate
++    def evaluate(self,*a,**kw):
++        self.debug=True
++        for _,loader,_ in self.eval_meta:
++            loader['batch_size']=8
++            if len(loader['dataset'])>8:
++                loader['dataset']=torch.utils.data.Subset(loader['dataset'],range(8))
++        return original_evaluate(self,*a,**kw)
++    Evaluator.evaluate=evaluate
++args=[str(CODE/'train_all.py'),f'{opts.dataset}_random_linear_env{opts.fold}',str(config),
++      '--dataset',opts.dataset,'--test_envs',str(opts.fold),'--algorithm','CIPTDCCL',
++      '--data_dir','/root/autodl-tmp/datasets','--cipt_clip_path','/root/autodl-tmp/weights/ViT-B-16.pt',
++      '--output_root',str(folder/'raw'),'--source_only_selection','--deterministic',
++      '--steps',str(steps),'--checkpoint_freq',str(check),'--model_save','0',
++      '--cipt_cache_eval_visual']
++for key in ('trial_seed','hparams_seed','holdout_fraction','aug','evalmode','num_workers','eval_num_workers','source_sampling'):
++    args.extend([f'--{key}',str(ref['fixed_args'][key])])
++sys.argv=args
++try:
++    runpy.run_path(args[0],run_name='__main__')
++finally:
++    trace.close();loss_trace.close()
++assert count==steps
++model=holder['model']
++assert model.optimizer.param_groups[0]['lr']==0
++assert not list(folder.rglob('*.pth'))
++log,=list((folder/'raw').glob(f'{opts.dataset}/*/results.jsonl'))
++rows=[json.loads(l) for l in log.read_text().splitlines()]
++expected=sorted(set(range(0,steps,check))|{steps-1})
++assert [r['step'] for r in rows]==expected
++seed=misc.seed_hash(opts.dataset,'CIPTDCCL',[opts.fold],0,1)
++assert rows[0]['args']['seed']==seed==ref['result']['folds'][opts.fold]['seed']
++best=max(rows,key=lambda row:row['train_out'])
++diag=[int(k) for row in rows for k in row.get('ind_grad_by_step',{})]
++assert diag==[k for k in hp['ind_grad_steps'] if k<steps]
++summary=dict(dataset=opts.dataset,fold=opts.fold,domain=manifest['domains'][opts.fold]['name'],
++ seed=seed,updates=count,checkpoint_freq=check,evaluations=len(rows),diagnostic_steps=diag,
++ selected_step=best['step'],source_val=best['train_out'],iid=best['test_in'],
++ test_in=best['test_in'],test_out=best['test_out'],log=str(log),smoke=opts.smoke,
++ original_reference=ref['source'],final_lr=model.optimizer.param_groups[0]['lr'],
++ peak_vram_bytes=torch.cuda.max_memory_allocated())
++temp=folder/'summary.tmp'
++temp.write_text(json.dumps(summary,indent=2)+'\n')
++temp.replace(folder/'summary.json')
++print('COMPLETE',json.dumps(summary),flush=True)
+diff --git a/DCCL/DCCL/scripts/random_linear/preflight.py b/DCCL/DCCL/scripts/random_linear/preflight.py
+new file mode 100644
+index 0000000..5529475
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/preflight.py
+@@ -0,0 +1,46 @@
++"""CPU checks of the new head, original decomposition, and diagnostic neutrality."""
++import sys
++from pathlib import Path
++sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
++import copy,json
++import torch
++from torch import nn
++from domainbed.algorithms.causal_random_linear import CausalRandomLinear
++from domainbed.algorithms.cipt_modules import CausalDecomposition
++from domainbed.algorithms.cipt_ind import conditional_covariance_loss
++
++torch.set_num_threads(1)
++torch.manual_seed(17)
++model=CausalRandomLinear.__new__(CausalRandomLinear)
++nn.Module.__init__(model)
++model.num_classes=7
++model.causal_decomposition=CausalDecomposition(512)
++model.classifier=nn.Linear(512,7)
++model.e_weight=1.;model.s_weight=2.;model.ind_weight=5.
++x=torch.nn.functional.normalize(torch.randn(96,512),dim=-1)
++y=torch.arange(96)%7
++e,s,logits,le,ls,lcc,valid=model.loss_terms(x,y)
++head=tuple(model.classifier.parameters())
++grads=torch.autograd.grad(ls,(*head,s),allow_unused=True,retain_graph=True)
++assert grads[0] is grads[1] is None and grads[2].norm()>0
++total=le+2*ls+5*lcc
++g1=torch.autograd.grad(total,head,retain_graph=True)
++g2=torch.autograd.grad(le,head,retain_graph=True)
++assert all(torch.equal(a,b) for a,b in zip(g1,g2))
++assert torch.equal(lcc,conditional_covariance_loss(e,s,y,7)[0])
++assert torch.isfinite(total) and logits.abs().max()<1
++from domainbed.algorithms.cipt_ind import ind_gradient_diagnostics
++params=tuple(model.parameters())
++before=torch.autograd.grad(total,params,retain_graph=True)
++state=torch.random.get_rng_state()
++diag=ind_gradient_diagnostics(e,s,le,ls,e.new_zeros(()),lcc,5.)
++after=torch.autograd.grad(total,params,retain_graph=True)
++assert all(torch.equal(a,b) for a,b in zip(before,after))
++assert torch.equal(torch.random.get_rng_state(),state)
++out=Path('/root/autodl-tmp/outputs/causal_random_linear_trial1_20261202')
++(out/'preflight.json').write_text(json.dumps(dict(passed=True,
++ s_updates_classifier=False,s_feature_gradient_norm=float(grads[2].norm()),
++ classifier_total_gradient_equals_e_ce=True,condcov_original=True,
++ diagnostics_preserve_gradients_and_rng=True,linear_input='raw E, no cosine normalization or CLIP scale',
++ initial_logits_std=float(logits.std()),initial_cross_entropy=float(le)),indent=2)+'\n')
++print('CPU gradient and loss tests passed')
+diff --git a/DCCL/DCCL/scripts/random_linear/queue_run.py b/DCCL/DCCL/scripts/random_linear/queue_run.py
+new file mode 100644
+index 0000000..4e1f55e
+--- /dev/null
++++ b/DCCL/DCCL/scripts/random_linear/queue_run.py
+@@ -0,0 +1,109 @@
++import csv
++import fcntl
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import time
++
++CODE=Path(__file__).resolve().parents[2]
++ROOT=Path('/root/autodl-tmp/outputs/causal_random_linear_trial1_20261202')
++ORDER=('PACS','VLCS','OfficeHome','TerraIncognita')
++
++def atomic(path,obj):
++    tmp=path.with_suffix('.tmp')
++    tmp.write_text(json.dumps(obj,indent=2,allow_nan=False)+'\n')
++    tmp.replace(path)
++
++def status(state,**extra):
++    atomic(ROOT/'status.json',dict(state=state,controller_pid=os.getpid(),gpu=0,order=ORDER,**extra))
++
++def wait_ram():
++    while True:
++        available=next(int(l.split()[1])*1024 for l in Path('/proc/meminfo').read_text().splitlines() if l.startswith('MemAvailable:'))
++        limit=Path('/sys/fs/cgroup/memory.max').read_text().strip()
++        if limit!='max':
++            available=min(available,int(limit)-int(Path('/sys/fs/cgroup/memory.current').read_text()))
++        if available>10_000_000_000:return
++        status('waiting_for_ram',available_ram_bytes=available)
++        time.sleep(30)
++
++def launch(ds,fold,folder,smoke=False):
++    wait_ram()
++    env=dict(os.environ,CUDA_VISIBLE_DEVICES='0',OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',PYTHONDONTWRITEBYTECODE='1')
++    env.pop('PYTHONPATH',None)
++    args=[sys.executable,'-B','-u',str(CODE/'scripts/random_linear/entry.py'),ds,str(fold),str(folder)]
++    if smoke:args.append('--smoke')
++    folder.mkdir(parents=True,exist_ok=True)
++    with folder.with_suffix('.console.log').open('ab') as stream:
++        child=subprocess.Popen(args,cwd=CODE,env=env,stdout=stream,stderr=subprocess.STDOUT,pass_fds=(LOCK.fileno(),))
++        status('smoke_running' if smoke else 'running',dataset=ds,fold=fold,training_pid=child.pid,output=str(folder))
++        rc=child.wait()
++    (folder/'exit_code').write_text(str(rc)+'\n')
++    return rc
++
++def report():
++    folds=[];means=[]
++    for ds in ORDER:
++        ref=json.loads((ROOT/'reference'/f'{ds}.json').read_text())
++        current=[]
++        for i in range(4):
++            paths=sorted((ROOT/'formal'/ds/f'env{i}').glob('attempt_*/summary.json'))
++            completed=[p for p in paths if (p.parent/'exit_code').is_file() and (p.parent/'exit_code').read_text().strip()=='0']
++            if not completed:continue
++            row=json.loads(completed[-1].read_text())
++            assert row['updates']==ref['fixed_args']['steps']
++            old=ref['result']['folds'][i]
++            fields=dict(dataset=ds,domain=row['domain'],seed=row['seed'],selected_step=row['selected_step'])
++            for k in ('source_val','iid','test_in','test_out'):
++                fields[k]=row[k];fields['original_'+k]=old[k];fields[k+'_delta_pp']=100*(row[k]-old[k])
++            folds.append(fields);current.append(row)
++        if len(current)==4:
++            fields=dict(dataset=ds,completed_folds=4)
++            for k in ('source_val','iid','test_in','test_out'):
++                fields[k]=sum(r[k] for r in current)/4
++                fields['original_'+k]=ref['result'][k]
++                fields[k+'_delta_pp']=100*(fields[k]-fields['original_'+k])
++            means.append(fields)
++    for name,rows in (('folds_summary.csv',folds),('dataset_comparison.csv',means)):
++        if rows:
++            with (ROOT/name).open('w',newline='') as f:
++                writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
++    return len(folds)
++
++def main():
++    assert json.loads((ROOT/'preflight.json').read_text())['passed']
++    for ds in ORDER:
++        folder=ROOT/'smoke'/ds
++        if (folder/'summary.json').is_file():continue
++        if folder.exists():folder.rename(folder.with_name(ds+f'.failed_{int(time.time())}'))
++        if launch(ds,0,folder,True):
++            raise RuntimeError(f'{ds} smoke failed; see {folder}.console.log')
++    atomic(ROOT/'smoke_passed.json',dict(passed=True,datasets=ORDER,steps_per_dataset=3))
++    for ds in ORDER:
++        for fold in range(4):
++            parent=ROOT/'formal'/ds/f'env{fold}'
++            previous=list(parent.glob('attempt_*/summary.json'))
++            if any((p.parent/'exit_code').is_file() and (p.parent/'exit_code').read_text().strip()=='0' for p in previous):
++                continue
++            for retry in range(3):
++                attempts=list(parent.glob('attempt_*'))
++                folder=parent/f'attempt_{len(attempts)+1:03d}'
++                rc=launch(ds,fold,folder)
++                if rc==0:break
++                console=folder.with_suffix('.console.log').read_text(errors='replace')
++                if 'out of memory' not in console.lower() or retry==2:
++                    raise RuntimeError(f'{ds}/{fold} failed, see {folder}.console.log')
++                status('retry_after_oom',dataset=ds,fold=fold,retry=retry+1);time.sleep(30)
++            report()
++    assert report()==16
++    status('stopped_complete',completed_folds=16)
++
++if __name__=='__main__':
++    with (ROOT/'queue.lock').open('a') as LOCK:
++        fcntl.flock(LOCK,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        try:main()
++        except Exception as exc:
++            status('paused_error',error=f'{type(exc).__name__}: {exc}')
++            raise

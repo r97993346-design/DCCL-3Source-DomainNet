@@ -1,0 +1,37 @@
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    SPG_VLCS
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  7,452
+# val      1,862
+# test     283
+---------  ---------------
+Building SPG_CGAN
+Loading evaluator: Classification
+
+Evaluate on the *test* set
+=> result
+* total: 283
+* correct: 244
+* accuracy: 86.2%
+* error: 13.8%
+* macro_f1: 82.9%
+
+Evaluate on the *test* set
+=> result
+* total: 1,132
+* correct: 995
+* accuracy: 87.9%
+* error: 12.1%
+* macro_f1: 85.3%

@@ -1,0 +1,153 @@
+--- a/spg_unified.py
++++ b/spg_unified.py
+@@ -71,6 +71,8 @@
+                              ('b32_ep50.yaml' if stage == 1 else 'spg.yaml')))
+     # Effective official train.py CLI defaults override the YAML in reset_cfg.
+     cfg.OPTIM.LR = .002
++    if stage == 2 and name == 'OfficeHome':
++        cfg.OPTIM.LR = .0002
+     cfg.OPTIM.WEIGHT_DECAY = 1e-4
+     cfg.OPTIM.WARMUP_EPOCH = 4
+     cfg.G_MAX_NORM_WEIGHT, cfg.G_MAX_NORM_BIAS, cfg.G_MAX_NORM_BIAS_LAST = .005, 5e-8, 1
+@@ -97,7 +99,8 @@
+     return cfg
+ 
+ 
+-def run(name, target, trial, stage, source=None, smoke=False, build_only=False):
++def run(name, target, trial, stage, source=None, smoke=False, build_only=False,
++        evaluate_only=False):
+     from dassl.data.datasets import Datum, DatasetBase
+     from dassl.data.data_manager import DataManager, build_data_loader
+     import dassl.data.data_manager as dm_module
+@@ -110,13 +113,16 @@
+     assert stage in (1, 2) and (stage != 1 or source in sources)
+     fold = ROOT / ('smoke' if smoke else 'formal') / name / f'trial{trial}' / f'env{target}'
+     folder = fold / ('stage1/domain' + str(source) if stage == 1 else 'stage2')
+-    assert not (folder / 'complete.json').exists(), 'Refusing to overwrite completed run'
++    if evaluate_only:
++        assert stage == 2 and (folder / 'complete.json').exists()
++    else:
++        assert not (folder / 'complete.json').exists(), 'Refusing to overwrite completed run'
+     folder.mkdir(parents=True, exist_ok=True)
+     cfg = config(stage, name, target, trial, folder)
+     set_random_seed(cfg.SEED)
+     torch.set_num_threads(2)
+     torch.backends.cudnn.benchmark = True
+-    setup_logger(str(folder))
++    setup_logger(str(folder / 'target_metrics_eval' if evaluate_only else folder))
+     groups = {}
+     def items(i, keys):
+         f = entries[i][0]
+@@ -168,6 +174,15 @@
+     cls.build_model = original_build
+     if smoke:
+         trainer.max_epoch = 1
++    optimizer_audit = {}
++    if stage == 2:
++        for key, optimizer in [('G', trainer.optimizer_G), ('D', trainer.optimizer_D)]:
++            assert optimizer.defaults['lr'] == cfg.OPTIM.LR
++            optimizer_audit[key] = dict(
++                optimizer=type(optimizer).__name__, base_lr=optimizer.defaults['lr'],
++                first_update_lr=[group['lr'] for group in optimizer.param_groups],
++                weight_decay=optimizer.defaults['weight_decay'],
++                betas=list(optimizer.defaults['betas']))
+     assert trainer.train_loader_x.batch_size == 32
+     assert trainer.train_loader_x.num_workers == 8
+     assert isinstance(trainer.train_loader_x.sampler, torch.utils.data.RandomSampler)
+@@ -180,6 +195,52 @@
+     for i in active:
+         groups[i] = build_data_loader(cfg, data_source=items(i, entries[i][2]),
+                     batch_size=cfg.DATALOADER.TEST.BATCH_SIZE, tfm=tfm, is_train=False)
++    def target_metrics(source_val, best_epoch):
++        checkpoint = folder / 'generator/model-best.pth.tar'
++        ckpt = torch.load(checkpoint, map_location='cpu', weights_only=False)
++        assert ckpt['epoch'] == best_epoch
++        trainer.gmodel.load_state_dict(ckpt['state_dict'])
++        trainer.set_model_mode('eval')
++        trainer.gmodel.eval()
++        state = dict(python=random.getstate(), numpy=np.random.get_state(),
++                     cpu=torch.get_rng_state(), cuda=torch.cuda.get_rng_state_all())
++        def restore_rng():
++            random.setstate(state['python'])
++            np.random.set_state(state['numpy'])
++            torch.set_rng_state(state['cpu'])
++            torch.cuda.set_rng_state_all(state['cuda'])
++        original_loader = trainer.test_loader
++        scores = {}
++        counts = {}
++        checkpoint_hash = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
++        try:
++            for split, key_index in [('test_out', 2), ('test_in', 1)]:
++                restore_rng()
++                target_items = items(target, entries[target][key_index])
++                trainer.test_loader = build_data_loader(
++                    cfg, data_source=target_items,
++                    batch_size=cfg.DATALOADER.TEST.BATCH_SIZE, tfm=tfm, is_train=False)
++                scores[split] = float(trainer.test('test'))
++                counts[split] = len(target_items)
++        finally:
++            trainer.test_loader = original_loader
++            restore_rng()
++        assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == checkpoint_hash
++        result = dict(dataset=name, target=target, trial_seed=trial,
++            training_seed=cfg.SEED, IID=scores['test_in'], **scores,
++            source_val=source_val, best_epoch=best_epoch,
++            units='percent', selection='earliest maximum source validation macro accuracy',
++            target_used_for_selection=False, target_used_for_training=False,
++            target_sample_counts=counts, checkpoint=str(checkpoint),
++            checkpoint_sha256=checkpoint_hash,
++            evaluation_rng='same entry RNG state per split; restored after evaluation')
++        write(folder / 'target_metrics.json', result)
++        return result
++    if evaluate_only:
++        selected = json.loads((folder / 'complete.json').read_text())
++        target_metrics(selected['source_val'], selected['best_epoch'])
++        trainer.close_writer()
++        return
+     allowed = {v.impath: (v.label, v.domain) for v in train_items}
+     forbidden = {p for p, y in entries[target][0].samples}
+     assert not set(allowed) & forbidden
+@@ -256,14 +317,16 @@
+                 trainable_models_changed=True, finite_nonzero_gradients=True))
+         # Only after all source-only model selection has finished is test_out read.
+         test_out = None
++        target_result = {}
+         if stage == 2:
+-            ckpt = torch.load(folder / 'generator/model-best.pth.tar', map_location='cpu', weights_only=False)
+-            self.gmodel.load_state_dict(ckpt['state_dict'])
+-            test_out = float(original_test('test'))
++            target_result = target_metrics(self.best_result, self.best_epoch+1)
++            test_out = target_result['test_out']
+         write(folder / 'complete.json', dict(dataset=name, target=target, trial_seed=trial,
+             domain=source, stage=stage, training_seed=cfg.SEED, epochs=self.max_epoch,
+             batches_per_epoch=len(self.train_loader_x), counters=calls, best_epoch=self.best_epoch+1,
+             source_val=self.best_result, test_out=test_out, target_used_for_selection=False,
++            **({key: target_result[key] for key in
++                ('test_in', 'IID', 'checkpoint_sha256')} if stage == 2 else {}),
+             manifest_sha256=hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()))
+         self.close_writer()
+     trainer.after_train = types.MethodType(after_train, trainer)
+@@ -275,6 +338,13 @@
+         batches_per_epoch=len(trainer.train_loader_x), expected_epochs=trainer.max_epoch,
+         sampler='RandomSampler(replacement=False)', drop_last=True,
+         official_cli_overrides=True, source_val_aggregation='unweighted mean of domain accuracies'))
++    if stage == 2:
++        protocol_path = folder / 'protocol.json'
++        protocol = json.loads(protocol_path.read_text())
++        protocol.update(stage2_base_lr=cfg.OPTIM.LR, optimizer_audit=optimizer_audit,
++            learning_rate_source='SPG paper section 5.1; OfficeHome Stage2 override',
++            target_reporting='test_in, test_out and IID after restoring source-selected generator')
++        write(protocol_path, protocol)
+     if build_only:
+         assert stage == 1 and list(trainer.model.prompt_learner.ctx.shape) == [4,512]
+         write(folder / 'build_only_passed.json', dict(model_built=True, optimizer=str(type(trainer.optim)),
+@@ -293,6 +363,8 @@
+     p.add_argument('--source', type=int)
+     p.add_argument('--smoke', action='store_true')
+     p.add_argument('--build-only', action='store_true')
++    p.add_argument('--evaluate-only', action='store_true')
+     a = p.parse_args()
+     os.chdir(ROOT)
+-    run(a.dataset, a.target, a.trial, a.stage, a.source, a.smoke, a.build_only)
++    run(a.dataset, a.target, a.trial, a.stage, a.source, a.smoke, a.build_only,
++        a.evaluate_only)

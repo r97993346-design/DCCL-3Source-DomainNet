@@ -1,0 +1,32 @@
+{
+  "allowed_changes": [
+    "random shared Linear replaces the learned text cosine classifier",
+    "detach S-to-classifier gradients",
+    "num_workers to 8",
+    "text, Prompt and TDA construction removed"
+  ],
+  "inherited": {
+    "transform": "CLIP fixed single-view preprocessing",
+    "optimizer": "Adam",
+    "lr": 2e-05,
+    "source_sampling": "domain_balanced",
+    "trial_seed": 1,
+    "eval_workers": 0,
+    "model_save": 0
+  },
+  "terra_reference_note": "T0 uses 5000 updates/check100/51 diagnostics, inherited verbatim. Other datasets use 5001/check300/no extra gradients.",
+  "baseline_runtime_dispatch": "CIPTDCCL registry/class name retained solely to preserve original preprocessing, scheduler and hash seeds.",
+  "no_text_initialization": true,
+  "officehome_inactive_switch_correction": {
+    "reference_cipt_use_contrastive": true,
+    "reference_weights": [
+      0,
+      0
+    ],
+    "effective_cipt_use_contrastive": false,
+    "reason": "User requires no contrastive calculation; both original weights were already zero.",
+    "reference_cipt_env_constraint": "relative_distance",
+    "reference_rd_weight": 0,
+    "effective_cipt_env_constraint": "none"
+  }
+}

@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/pego_official_trial1_20261202/reproduction/queue.py", line 11, in <module>
+    from audit_data import OUT, DATASETS, MANIFESTS, atomic
+  File "/root/autodl-tmp/pego_official_trial1_20261202/reproduction/audit_data.py", line 5, in <module>
+    from torchvision.datasets import ImageFolder
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torchvision/__init__.py", line 5, in <module>
+    import torch
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/__init__.py", line 2016, in <module>
+    from torch import _VF as _VF, functional as functional  # usort: skip
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/functional.py", line 7, in <module>
+    import torch.nn.functional as F
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/__init__.py", line 8, in <module>
+    from torch.nn.modules import *  # usort: skip # noqa: F403
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/__init__.py", line 1, in <module>
+    from .module import Module  # usort: skip
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 29, in <module>
+    from torch.utils._python_dispatch import is_traceable_wrapper_subclass
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/utils/__init__.py", line 8, in <module>
+    from torch.utils import (
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/utils/data/__init__.py", line 1, in <module>
+    from torch.utils.data.dataloader import (
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 14, in <module>
+    import queue
+  File "/root/autodl-tmp/pego_official_trial1_20261202/reproduction/queue.py", line 11, in <module>
+    from audit_data import OUT, DATASETS, MANIFESTS, atomic
+ImportError: cannot import name 'OUT' from partially initialized module 'audit_data' (most likely due to a circular import) (/root/autodl-tmp/pego_official_trial1_20261202/reproduction/audit_data.py)

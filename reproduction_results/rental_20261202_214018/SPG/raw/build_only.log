@@ -1,0 +1,28 @@
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    VLCS_CoOp
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  2,125
+# val      531
+# test     531
+---------  ---------------
+Loading CLIP (backbone: ViT-B/16)...
+Building custom CLIP...
+Initial context: "a photo of a"
+Number of context words (tokens): 4
+Turning off gradients in both the image and the text encoder...
+Parameters to be updated: ['prompt_learner.ctx']
+/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(
+Loading evaluator: Classification

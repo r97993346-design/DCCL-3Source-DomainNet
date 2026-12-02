@@ -1,0 +1,15 @@
+diff --git a/DCCL/DCCL/scripts/random_linear/entry.py b/DCCL/DCCL/scripts/random_linear/entry.py
+index 32f8531..ef0f424 100644
+--- a/DCCL/DCCL/scripts/random_linear/entry.py
++++ b/DCCL/DCCL/scripts/random_linear/entry.py
+@@ -38,6 +38,10 @@ config=folder/'config.json'
+ config.write_text(json.dumps(hp,indent=2)+'\n')
+ original_get=datasets.get_dataset
+ def get_dataset(*a,**kw):
++    # train_all's metadata-only call uses [0]. Audit it with this fold's
++    # real target so source/target-specific index ordering is comparable.
++    assert a and a[0] in ([0], [opts.fold]), a
++    a = ([opts.fold], *a[1:])
+     result=original_get(*a,**kw)
+     dataset,ins,outs=result
+     report=[]

@@ -1,0 +1,374 @@
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    SPG_VLCS
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  7,452
+# val      1,862
+# test     283
+---------  ---------------
+Building SPG_CGAN
+Loading evaluator: Classification
+Initialize tensorboard (log_dir=/root/autodl-tmp/spg-unified-20261202/formal/VLCS/trial1/env0/stage2/tensorboard)
+epoch [1/70] batch [10/232] time 18.329 (14.247) data 0.001 (0.138) g_loss 1.1404 (1.4588) d_loss 1.7550 (1.7089) loss 2.8954 (3.1678) lr 1.0000e-05 eta 2 days, 16:13:51
+epoch [1/70] batch [20/232] time 4.404 (14.091) data 0.001 (0.070) g_loss 0.9460 (1.1998) d_loss 1.9954 (1.7264) loss 2.9414 (2.9262) lr 1.0000e-05 eta 2 days, 15:29:16
+epoch [1/70] batch [30/232] time 4.769 (13.219) data 0.001 (0.047) g_loss 0.8888 (1.0701) d_loss 1.5646 (1.6880) loss 2.4534 (2.7581) lr 1.0000e-05 eta 2 days, 11:31:26
+epoch [1/70] batch [40/232] time 13.331 (12.845) data 0.001 (0.035) g_loss 0.9112 (1.0480) d_loss 1.6875 (1.6412) loss 2.5987 (2.6892) lr 1.0000e-05 eta 2 days, 9:48:06
+epoch [1/70] batch [50/232] time 14.185 (13.042) data 0.001 (0.028) g_loss 0.8724 (1.0154) d_loss 1.5114 (1.6009) loss 2.3839 (2.6164) lr 1.0000e-05 eta 2 days, 10:39:15
+epoch [1/70] batch [60/232] time 5.966 (12.923) data 0.000 (0.024) g_loss 0.8507 (0.9893) d_loss 1.4141 (1.5506) loss 2.2648 (2.5399) lr 1.0000e-05 eta 2 days, 10:04:54
+epoch [1/70] batch [70/232] time 2.882 (12.996) data 0.000 (0.020) g_loss 0.8383 (0.9832) d_loss 1.0852 (1.5058) loss 1.9235 (2.4890) lr 1.0000e-05 eta 2 days, 10:22:30
+epoch [1/70] batch [80/232] time 22.978 (13.325) data 0.001 (0.018) g_loss 0.8497 (0.9714) d_loss 1.0861 (1.4706) loss 1.9358 (2.4421) lr 1.0000e-05 eta 2 days, 11:48:46
+epoch [1/70] batch [90/232] time 3.081 (13.117) data 0.001 (0.016) g_loss 1.0292 (0.9710) d_loss 1.1373 (1.4283) loss 2.1665 (2.3992) lr 1.0000e-05 eta 2 days, 10:50:45
+epoch [1/70] batch [100/232] time 14.325 (13.314) data 0.001 (0.014) g_loss 1.0192 (0.9595) d_loss 1.2830 (1.3985) loss 2.3023 (2.3580) lr 1.0000e-05 eta 2 days, 11:41:21
+epoch [1/70] batch [110/232] time 23.458 (13.535) data 0.001 (0.013) g_loss 1.0250 (0.9674) d_loss 1.2249 (1.3603) loss 2.2500 (2.3276) lr 1.0000e-05 eta 2 days, 12:38:40
+epoch [1/70] batch [120/232] time 6.520 (13.565) data 0.000 (0.012) g_loss 0.8560 (0.9505) d_loss 0.8000 (1.3266) loss 1.6561 (2.2771) lr 1.0000e-05 eta 2 days, 12:44:32
+epoch [1/70] batch [130/232] time 4.702 (13.371) data 0.001 (0.011) g_loss 1.1549 (0.9558) d_loss 0.8917 (1.2986) loss 2.0466 (2.2544) lr 1.0000e-05 eta 2 days, 11:50:08
+epoch [1/70] batch [140/232] time 15.102 (13.216) data 0.001 (0.010) g_loss 0.8762 (0.9533) d_loss 1.1964 (1.2661) loss 2.0726 (2.2195) lr 1.0000e-05 eta 2 days, 11:06:25
+epoch [1/70] batch [150/232] time 9.205 (13.138) data 0.000 (0.010) g_loss 0.9223 (0.9505) d_loss 0.8170 (1.2364) loss 1.7393 (2.1869) lr 1.0000e-05 eta 2 days, 10:43:14
+epoch [1/70] batch [160/232] time 14.386 (13.069) data 0.001 (0.009) g_loss 0.9032 (0.9484) d_loss 0.8139 (1.2111) loss 1.7172 (2.1595) lr 1.0000e-05 eta 2 days, 10:22:26
+epoch [1/70] batch [170/232] time 22.651 (13.146) data 0.001 (0.009) g_loss 1.3803 (0.9455) d_loss 0.7913 (1.1859) loss 2.1716 (2.1313) lr 1.0000e-05 eta 2 days, 10:40:57
+epoch [1/70] batch [180/232] time 18.332 (13.247) data 0.001 (0.008) g_loss 0.7978 (0.9412) d_loss 0.9298 (1.1615) loss 1.7275 (2.1027) lr 1.0000e-05 eta 2 days, 11:05:53
+epoch [1/70] batch [190/232] time 22.019 (13.284) data 0.001 (0.008) g_loss 0.9385 (0.9409) d_loss 0.6795 (1.1346) loss 1.6180 (2.0756) lr 1.0000e-05 eta 2 days, 11:13:20
+epoch [1/70] batch [200/232] time 6.919 (13.244) data 0.001 (0.008) g_loss 1.1724 (0.9440) d_loss 0.7316 (1.1107) loss 1.9040 (2.0547) lr 1.0000e-05 eta 2 days, 11:00:26
+epoch [1/70] batch [210/232] time 21.262 (13.312) data 0.000 (0.007) g_loss 0.8083 (0.9359) d_loss 0.5724 (1.0883) loss 1.3807 (2.0242) lr 1.0000e-05 eta 2 days, 11:16:36
+epoch [1/70] batch [220/232] time 17.359 (13.270) data 0.000 (0.007) g_loss 0.8610 (0.9376) d_loss 0.6425 (1.0689) loss 1.5035 (2.0065) lr 1.0000e-05 eta 2 days, 11:03:09
+epoch [1/70] batch [230/232] time 8.456 (13.261) data 0.001 (0.007) g_loss 1.0329 (0.9365) d_loss 0.6768 (1.0497) loss 1.7097 (1.9862) lr 1.0000e-05 eta 2 days, 10:58:22
+
+Evaluate on the *val* set
+=> result
+* total: 531
+* correct: 291
+* accuracy: 54.8%
+* error: 45.2%
+* macro_f1: 42.2%
+
+Evaluate on the *val* set
+=> result
+* total: 675
+* correct: 448
+* accuracy: 66.4%
+* error: 33.6%
+* macro_f1: 68.0%
+
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 369
+* accuracy: 56.2%
+* error: 43.8%
+* macro_f1: 44.0%
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/formal/VLCS/trial1/env0/stage2/generator/model-best.pth.tar
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/formal/VLCS/trial1/env0/stage2/discriminator/model-best.pth.tar
+epoch [2/70] batch [10/232] time 5.074 (12.406) data 0.000 (0.134) g_loss 5.0644 (4.0220) d_loss 0.4283 (0.4951) loss 5.4928 (4.5170) lr 5.0000e-04 eta 2 days, 7:07:50
+epoch [2/70] batch [20/232] time 7.494 (12.200) data 0.001 (0.067) g_loss 2.2836 (3.7244) d_loss 0.6482 (0.6082) loss 2.9318 (4.3326) lr 5.0000e-04 eta 2 days, 6:10:48
+epoch [2/70] batch [30/232] time 20.056 (13.058) data 0.001 (0.045) g_loss 3.8648 (3.4502) d_loss 0.4646 (0.5984) loss 4.3294 (4.0486) lr 5.0000e-04 eta 2 days, 9:57:25
+epoch [2/70] batch [40/232] time 6.209 (12.800) data 0.001 (0.034) g_loss 3.9914 (3.2914) d_loss 0.3116 (0.6103) loss 4.3030 (3.9017) lr 5.0000e-04 eta 2 days, 8:46:26
+epoch [2/70] batch [50/232] time 12.796 (12.465) data 0.000 (0.027) g_loss 1.5962 (3.0393) d_loss 0.1689 (0.5603) loss 1.7651 (3.5996) lr 5.0000e-04 eta 2 days, 7:15:14
+epoch [2/70] batch [60/232] time 10.133 (12.699) data 0.001 (0.023) g_loss 1.2717 (2.8720) d_loss 0.2184 (0.5277) loss 1.4902 (3.3997) lr 5.0000e-04 eta 2 days, 8:15:16
+epoch [2/70] batch [70/232] time 15.661 (12.960) data 0.000 (0.020) g_loss 2.2870 (2.7202) d_loss 0.2986 (0.4945) loss 2.5856 (3.2146) lr 5.0000e-04 eta 2 days, 9:22:39
+epoch [2/70] batch [80/232] time 9.345 (12.816) data 0.001 (0.017) g_loss 1.2598 (2.5500) d_loss 0.2230 (0.4581) loss 1.4829 (3.0081) lr 5.0000e-04 eta 2 days, 8:42:12
+epoch [2/70] batch [90/232] time 7.058 (12.810) data 0.001 (0.015) g_loss 1.4405 (2.4407) d_loss 0.1687 (0.4241) loss 1.6092 (2.8648) lr 5.0000e-04 eta 2 days, 8:38:22
+epoch [2/70] batch [100/232] time 15.450 (12.745) data 0.000 (0.014) g_loss 1.2471 (2.3275) d_loss 0.0781 (0.3940) loss 1.3252 (2.7215) lr 5.0000e-04 eta 2 days, 8:18:59
+epoch [2/70] batch [110/232] time 18.675 (13.036) data 0.001 (0.013) g_loss 1.5957 (2.2329) d_loss 0.0568 (0.3676) loss 1.6525 (2.6005) lr 5.0000e-04 eta 2 days, 9:34:09
+epoch [2/70] batch [120/232] time 15.277 (13.301) data 0.001 (0.012) g_loss 1.0198 (2.1426) d_loss 0.0860 (0.3445) loss 1.1057 (2.4871) lr 5.0000e-04 eta 2 days, 10:42:10
+epoch [2/70] batch [130/232] time 24.267 (13.482) data 0.001 (0.011) g_loss 1.1494 (2.0681) d_loss 0.0971 (0.3260) loss 1.2465 (2.3940) lr 5.0000e-04 eta 2 days, 11:27:46
+epoch [2/70] batch [140/232] time 11.506 (13.557) data 0.001 (0.010) g_loss 1.4933 (2.0055) d_loss 0.1353 (0.3107) loss 1.6286 (2.3162) lr 5.0000e-04 eta 2 days, 11:45:17
+epoch [2/70] batch [150/232] time 2.246 (13.744) data 0.001 (0.010) g_loss 1.3027 (1.9457) d_loss 0.0743 (0.2967) loss 1.3769 (2.2424) lr 5.0000e-04 eta 2 days, 12:32:24
+epoch [2/70] batch [160/232] time 25.506 (14.043) data 0.000 (0.009) g_loss 1.0661 (1.8958) d_loss 0.0649 (0.2825) loss 1.1310 (2.1783) lr 5.0000e-04 eta 2 days, 13:49:06
+epoch [2/70] batch [170/232] time 27.111 (14.136) data 0.001 (0.009) g_loss 1.3394 (1.8480) d_loss 0.0718 (0.2694) loss 1.4112 (2.1174) lr 5.0000e-04 eta 2 days, 14:11:26
+epoch [2/70] batch [180/232] time 2.370 (14.109) data 0.001 (0.008) g_loss 0.8545 (1.8050) d_loss 0.0662 (0.2608) loss 0.9207 (2.0658) lr 5.0000e-04 eta 2 days, 14:01:52
+epoch [2/70] batch [190/232] time 29.605 (14.103) data 0.000 (0.008) g_loss 1.3237 (1.7707) d_loss 0.0507 (0.2513) loss 1.3744 (2.0220) lr 5.0000e-04 eta 2 days, 13:58:05
+epoch [2/70] batch [200/232] time 6.579 (14.097) data 0.001 (0.007) g_loss 1.7461 (1.7382) d_loss 0.1383 (0.2440) loss 1.8843 (1.9822) lr 5.0000e-04 eta 2 days, 13:53:59
+epoch [2/70] batch [210/232] time 21.559 (14.283) data 0.001 (0.007) g_loss 1.2737 (1.7119) d_loss 0.0883 (0.2366) loss 1.3620 (1.9485) lr 5.0000e-04 eta 2 days, 14:40:44
+epoch [2/70] batch [220/232] time 5.188 (14.343) data 0.001 (0.007) g_loss 1.2177 (1.6850) d_loss 0.0587 (0.2292) loss 1.2764 (1.9143) lr 5.0000e-04 eta 2 days, 14:54:11
+epoch [2/70] batch [230/232] time 20.969 (14.289) data 0.001 (0.006) g_loss 0.8882 (1.6617) d_loss 0.0649 (0.2225) loss 0.9531 (1.8842) lr 5.0000e-04 eta 2 days, 14:37:27
+
+Evaluate on the *val* set
+=> result
+* total: 531
+* correct: 385
+* accuracy: 72.5%
+* error: 27.5%
+* macro_f1: 65.7%
+
+Evaluate on the *val* set
+=> result
+* total: 675
+* correct: 582
+* accuracy: 86.2%
+* error: 13.8%
+* macro_f1: 85.9%
+
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 473
+* accuracy: 72.1%
+* error: 27.9%
+* macro_f1: 63.4%
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/formal/VLCS/trial1/env0/stage2/generator/model-best.pth.tar
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/formal/VLCS/trial1/env0/stage2/discriminator/model-best.pth.tar
+epoch [3/70] batch [10/232] time 20.069 (12.739) data 0.000 (0.175) g_loss 1.0619 (1.3036) d_loss 0.1201 (0.1069) loss 1.1820 (1.4105) lr 1.0000e-03 eta 2 days, 7:47:20
+epoch [3/70] batch [20/232] time 22.701 (13.508) data 0.001 (0.088) g_loss 1.2885 (1.1687) d_loss 0.0895 (0.0929) loss 1.3780 (1.2616) lr 1.0000e-03 eta 2 days, 11:07:12
+epoch [3/70] batch [30/232] time 28.681 (12.872) data 0.001 (0.059) g_loss 1.6117 (1.1638) d_loss 0.0753 (0.0854) loss 1.6870 (1.2492) lr 1.0000e-03 eta 2 days, 8:18:01
+epoch [3/70] batch [40/232] time 15.986 (12.962) data 0.001 (0.044) g_loss 0.9611 (1.1604) d_loss 0.0688 (0.0848) loss 1.0299 (1.2452) lr 1.0000e-03 eta 2 days, 8:39:29
+epoch [3/70] batch [50/232] time 8.840 (13.091) data 0.000 (0.035) g_loss 1.0411 (1.1457) d_loss 0.0624 (0.0848) loss 1.1035 (1.2305) lr 1.0000e-03 eta 2 days, 9:11:12
+epoch [3/70] batch [60/232] time 22.945 (13.389) data 0.001 (0.030) g_loss 1.3365 (1.1389) d_loss 0.0441 (0.0806) loss 1.3805 (1.2195) lr 1.0000e-03 eta 2 days, 10:26:59
+epoch [3/70] batch [70/232] time 14.992 (13.340) data 0.001 (0.025) g_loss 0.8994 (1.1360) d_loss 0.0444 (0.0768) loss 0.9439 (1.2128) lr 1.0000e-03 eta 2 days, 10:11:57
+epoch [3/70] batch [80/232] time 10.703 (13.814) data 0.001 (0.022) g_loss 1.1094 (1.1363) d_loss 0.0793 (0.0796) loss 1.1886 (1.2159) lr 1.0000e-03 eta 2 days, 12:13:49
+epoch [3/70] batch [90/232] time 10.678 (13.968) data 0.001 (0.020) g_loss 1.1291 (1.1393) d_loss 0.0773 (0.0781) loss 1.2064 (1.2174) lr 1.0000e-03 eta 2 days, 12:51:38
+epoch [3/70] batch [100/232] time 30.789 (14.395) data 0.001 (0.018) g_loss 1.1099 (1.1335) d_loss 0.0420 (0.0763) loss 1.1519 (1.2098) lr 1.0000e-03 eta 2 days, 14:41:02
+epoch [3/70] batch [110/232] time 12.862 (14.631) data 0.001 (0.016) g_loss 1.0434 (1.1289) d_loss 0.0593 (0.0735) loss 1.1027 (1.2024) lr 1.0000e-03 eta 2 days, 15:40:13
+epoch [3/70] batch [120/232] time 22.757 (14.711) data 0.000 (0.015) g_loss 1.4976 (1.1238) d_loss 0.0432 (0.0712) loss 1.5408 (1.1950) lr 1.0000e-03 eta 2 days, 15:58:32
+epoch [3/70] batch [130/232] time 14.861 (14.464) data 0.000 (0.014) g_loss 1.0220 (1.1202) d_loss 0.0324 (0.0696) loss 1.0544 (1.1898) lr 1.0000e-03 eta 2 days, 14:51:42
+epoch [3/70] batch [140/232] time 18.308 (14.427) data 0.001 (0.013) g_loss 1.2584 (1.1183) d_loss 0.0259 (0.0670) loss 1.2843 (1.1853) lr 1.0000e-03 eta 2 days, 14:39:48
+epoch [3/70] batch [150/232] time 19.641 (14.666) data 0.001 (0.012) g_loss 1.0642 (1.1162) d_loss 0.0547 (0.0657) loss 1.1189 (1.1818) lr 1.0000e-03 eta 2 days, 15:39:35
+epoch [3/70] batch [160/232] time 21.015 (14.483) data 0.000 (0.011) g_loss 1.0946 (1.1117) d_loss 0.0390 (0.0641) loss 1.1337 (1.1758) lr 1.0000e-03 eta 2 days, 14:49:22
+epoch [3/70] batch [170/232] time 15.752 (14.616) data 0.000 (0.011) g_loss 0.8954 (1.1097) d_loss 0.0347 (0.0624) loss 0.9301 (1.1721) lr 1.0000e-03 eta 2 days, 15:21:30
+epoch [3/70] batch [180/232] time 17.265 (14.570) data 0.001 (0.010) g_loss 0.9579 (1.1078) d_loss 0.0227 (0.0608) loss 0.9806 (1.1685) lr 1.0000e-03 eta 2 days, 15:07:08
+epoch [3/70] batch [190/232] time 12.065 (14.423) data 0.001 (0.010) g_loss 0.9683 (1.1035) d_loss 0.0375 (0.0591) loss 1.0058 (1.1626) lr 1.0000e-03 eta 2 days, 14:26:32
+epoch [3/70] batch [200/232] time 11.312 (14.328) data 0.001 (0.009) g_loss 0.9665 (1.1014) d_loss 0.0320 (0.0576) loss 0.9985 (1.1590) lr 1.0000e-03 eta 2 days, 13:59:37
+epoch [3/70] batch [210/232] time 19.734 (14.349) data 0.000 (0.009) g_loss 1.2876 (1.0973) d_loss 0.0269 (0.0563) loss 1.3145 (1.1536) lr 1.0000e-03 eta 2 days, 14:02:41
+epoch [3/70] batch [220/232] time 19.373 (14.330) data 0.001 (0.008) g_loss 1.6216 (1.0970) d_loss 0.1000 (0.0558) loss 1.7216 (1.1528) lr 1.0000e-03 eta 2 days, 13:55:21
+epoch [3/70] batch [230/232] time 15.804 (14.206) data 0.000 (0.008) g_loss 1.0911 (1.0986) d_loss 0.0628 (0.0585) loss 1.1540 (1.1570) lr 1.0000e-03 eta 2 days, 13:20:43
+
+Evaluate on the *val* set
+=> result
+* total: 531
+* correct: 357
+* accuracy: 67.2%
+* error: 32.8%
+* macro_f1: 58.8%
+
+Evaluate on the *val* set
+=> result
+* total: 675
+* correct: 577
+* accuracy: 85.5%
+* error: 14.5%
+* macro_f1: 85.2%
+
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 459
+* accuracy: 70.0%
+* error: 30.0%
+* macro_f1: 61.4%
+epoch [4/70] batch [10/232] time 15.144 (13.959) data 0.001 (0.181) g_loss 1.1896 (1.2120) d_loss 0.4113 (0.1292) loss 1.6009 (1.3412) lr 1.5000e-03 eta 2 days, 12:14:04
+epoch [4/70] batch [20/232] time 14.381 (16.657) data 0.001 (0.091) g_loss 1.0180 (1.8783) d_loss 0.2637 (0.6748) loss 1.2816 (2.5531) lr 1.5000e-03 eta 2 days, 23:49:40
+epoch [4/70] batch [30/232] time 8.204 (15.220) data 0.001 (0.061) g_loss 2.4543 (1.7871) d_loss 0.8972 (0.5811) loss 3.3515 (2.3682) lr 1.5000e-03 eta 2 days, 17:35:20
+epoch [4/70] batch [40/232] time 22.116 (14.792) data 0.000 (0.046) g_loss 0.3968 (1.6823) d_loss 0.2211 (0.5357) loss 0.6179 (2.2180) lr 1.5000e-03 eta 2 days, 15:42:17
+epoch [4/70] batch [50/232] time 13.844 (14.094) data 0.000 (0.037) g_loss 5.3429 (3.0296) d_loss 4.0991 (0.7867) loss 9.4421 (3.8163) lr 1.5000e-03 eta 2 days, 12:39:26
+epoch [4/70] batch [60/232] time 4.297 (14.241) data 0.001 (0.031) g_loss 2.1475 (2.8999) d_loss 0.5837 (0.9634) loss 2.7312 (3.8633) lr 1.5000e-03 eta 2 days, 13:15:06
+epoch [4/70] batch [70/232] time 16.965 (14.420) data 0.001 (0.026) g_loss 2.1280 (2.6980) d_loss 0.2049 (0.8951) loss 2.3329 (3.5931) lr 1.5000e-03 eta 2 days, 13:59:02
+epoch [4/70] batch [80/232] time 6.484 (14.071) data 0.001 (0.023) g_loss 2.2148 (2.5692) d_loss 2.0536 (0.9134) loss 4.2684 (3.4826) lr 1.5000e-03 eta 2 days, 12:26:30
+epoch [4/70] batch [90/232] time 13.411 (14.044) data 0.001 (0.021) g_loss 1.1390 (2.4262) d_loss 0.2255 (0.8499) loss 1.3645 (3.2761) lr 1.5000e-03 eta 2 days, 12:17:20
+epoch [4/70] batch [100/232] time 16.025 (14.218) data 0.000 (0.019) g_loss 1.7147 (2.3020) d_loss 0.2463 (0.7815) loss 1.9610 (3.0835) lr 1.5000e-03 eta 2 days, 12:59:49
+epoch [4/70] batch [110/232] time 13.192 (13.822) data 0.000 (0.017) g_loss 1.1109 (2.1888) d_loss 0.0907 (0.7220) loss 1.2016 (2.9109) lr 1.5000e-03 eta 2 days, 11:15:35
+epoch [4/70] batch [120/232] time 21.926 (13.778) data 0.001 (0.016) g_loss 1.5685 (2.1223) d_loss 0.3244 (0.6760) loss 1.8930 (2.7983) lr 1.5000e-03 eta 2 days, 11:01:50
+epoch [4/70] batch [130/232] time 24.506 (13.616) data 0.001 (0.014) g_loss 2.1295 (2.0674) d_loss 0.3261 (0.6385) loss 2.4556 (2.7059) lr 1.5000e-03 eta 2 days, 10:18:02
+epoch [4/70] batch [140/232] time 10.024 (13.555) data 0.001 (0.013) g_loss 2.4482 (2.0050) d_loss 1.4424 (0.6153) loss 3.8905 (2.6203) lr 1.5000e-03 eta 2 days, 10:00:04
+epoch [4/70] batch [150/232] time 19.008 (13.583) data 0.001 (0.013) g_loss 1.2873 (1.9851) d_loss 0.1382 (0.6177) loss 1.4256 (2.6027) lr 1.5000e-03 eta 2 days, 10:04:54
+epoch [4/70] batch [160/232] time 7.819 (13.669) data 0.000 (0.012) g_loss 1.3814 (1.9326) d_loss 0.0810 (0.5855) loss 1.4624 (2.5181) lr 1.5000e-03 eta 2 days, 10:24:44
+epoch [4/70] batch [170/232] time 22.651 (13.689) data 0.000 (0.011) g_loss 1.2751 (1.8841) d_loss 0.0510 (0.5548) loss 1.3261 (2.4389) lr 1.5000e-03 eta 2 days, 10:27:36
+epoch [4/70] batch [180/232] time 19.590 (13.824) data 0.001 (0.011) g_loss 0.9679 (1.8394) d_loss 0.0746 (0.5333) loss 1.0425 (2.3727) lr 1.5000e-03 eta 2 days, 10:59:53
+epoch [4/70] batch [190/232] time 6.259 (13.837) data 0.001 (0.010) g_loss 1.1710 (1.8011) d_loss 0.1102 (0.5094) loss 1.2811 (2.3104) lr 1.5000e-03 eta 2 days, 11:00:59
+epoch [4/70] batch [200/232] time 2.885 (13.734) data 0.001 (0.010) g_loss 1.0863 (1.7620) d_loss 0.0657 (0.4867) loss 1.1519 (2.2487) lr 1.5000e-03 eta 2 days, 10:32:11
+epoch [4/70] batch [210/232] time 4.314 (13.876) data 0.001 (0.009) g_loss 1.0116 (1.7295) d_loss 0.0327 (0.4660) loss 1.0443 (2.1955) lr 1.5000e-03 eta 2 days, 11:06:16
+epoch [4/70] batch [220/232] time 2.186 (13.919) data 0.000 (0.009) g_loss 4.9194 (1.7175) d_loss 0.1684 (0.4481) loss 5.0878 (2.1656) lr 1.5000e-03 eta 2 days, 11:14:57
+epoch [4/70] batch [230/232] time 5.693 (14.198) data 0.001 (0.008) g_loss 1.5798 (1.6923) d_loss 0.0689 (0.4375) loss 1.6487 (2.1298) lr 1.5000e-03 eta 2 days, 12:23:54
+
+Evaluate on the *val* set
+=> result
+* total: 531
+* correct: 363
+* accuracy: 68.4%
+* error: 31.6%
+* macro_f1: 62.0%
+
+Evaluate on the *val* set
+=> result
+* total: 675
+* correct: 517
+* accuracy: 76.6%
+* error: 23.4%
+* macro_f1: 78.4%
+
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 426
+* accuracy: 64.9%
+* error: 35.1%
+* macro_f1: 57.0%
+epoch [5/70] batch [10/232] time 13.645 (15.086) data 0.000 (0.152) g_loss 0.9825 (1.2102) d_loss 0.0552 (0.1293) loss 1.0377 (1.3394) lr 2.0000e-03 eta 2 days, 16:07:23
+epoch [5/70] batch [20/232] time 22.472 (18.719) data 0.001 (0.076) g_loss 1.2003 (1.2078) d_loss 0.0435 (0.0884) loss 1.2438 (1.2962) lr 2.0000e-03 eta 3 days, 7:30:44
+epoch [5/70] batch [30/232] time 15.481 (17.546) data 0.001 (0.051) g_loss 1.6082 (1.1847) d_loss 0.0382 (0.0834) loss 1.6464 (1.2681) lr 2.0000e-03 eta 3 days, 2:29:02
+epoch [5/70] batch [40/232] time 12.383 (17.364) data 0.001 (0.038) g_loss 1.3214 (1.1841) d_loss 0.1122 (0.0880) loss 1.4336 (1.2721) lr 2.0000e-03 eta 3 days, 1:39:41
+epoch [5/70] batch [50/232] time 15.364 (18.118) data 0.000 (0.031) g_loss 1.1448 (1.1526) d_loss 0.0399 (0.0804) loss 1.1847 (1.2330) lr 2.0000e-03 eta 3 days, 4:48:35
+epoch [5/70] batch [60/232] time 22.302 (18.561) data 0.000 (0.026) g_loss 0.9242 (1.1418) d_loss 0.0361 (0.0753) loss 0.9603 (1.2171) lr 2.0000e-03 eta 3 days, 6:38:18
+epoch [5/70] batch [70/232] time 10.090 (17.637) data 0.000 (0.022) g_loss 1.2138 (1.1286) d_loss 0.0636 (0.0711) loss 1.2775 (1.1997) lr 2.0000e-03 eta 3 days, 2:40:22
+epoch [5/70] batch [80/232] time 11.879 (17.007) data 0.001 (0.019) g_loss 0.9634 (1.1169) d_loss 0.1382 (0.0685) loss 1.1017 (1.1855) lr 2.0000e-03 eta 2 days, 23:57:32
+epoch [5/70] batch [90/232] time 24.356 (16.615) data 0.000 (0.017) g_loss 1.2881 (1.1201) d_loss 0.0523 (0.0656) loss 1.3403 (1.1857) lr 2.0000e-03 eta 2 days, 22:15:19
+epoch [5/70] batch [100/232] time 25.366 (16.633) data 0.001 (0.016) g_loss 1.0204 (1.1119) d_loss 0.0596 (0.0639) loss 1.0800 (1.1758) lr 2.0000e-03 eta 2 days, 22:17:07
+epoch [5/70] batch [110/232] time 5.154 (16.737) data 0.000 (0.014) g_loss 1.1174 (1.1027) d_loss 0.0465 (0.0644) loss 1.1640 (1.1671) lr 2.0000e-03 eta 2 days, 22:40:33
+epoch [5/70] batch [120/232] time 19.572 (16.853) data 0.001 (0.013) g_loss 1.0956 (1.1019) d_loss 0.0264 (0.0615) loss 1.1220 (1.1634) lr 2.0000e-03 eta 2 days, 23:07:18
+epoch [5/70] batch [130/232] time 5.568 (16.592) data 0.000 (0.012) g_loss 0.9258 (1.0992) d_loss 0.0389 (0.0599) loss 0.9647 (1.1590) lr 2.0000e-03 eta 2 days, 21:58:19
+epoch [5/70] batch [140/232] time 25.822 (16.681) data 0.001 (0.011) g_loss 1.1927 (1.1023) d_loss 0.3148 (0.0617) loss 1.5075 (1.1640) lr 2.0000e-03 eta 2 days, 22:18:10
+epoch [5/70] batch [150/232] time 6.755 (16.242) data 0.000 (0.011) g_loss 1.5799 (1.1055) d_loss 0.0724 (0.0613) loss 1.6522 (1.1667) lr 2.0000e-03 eta 2 days, 20:24:25
+epoch [5/70] batch [160/232] time 26.042 (16.372) data 0.001 (0.010) g_loss 0.6864 (1.1098) d_loss 0.1107 (0.0669) loss 0.7970 (1.1767) lr 2.0000e-03 eta 2 days, 20:54:27
+epoch [5/70] batch [170/232] time 8.682 (16.380) data 0.000 (0.009) g_loss 0.9331 (1.1117) d_loss 0.0271 (0.0662) loss 0.9602 (1.1779) lr 2.0000e-03 eta 2 days, 20:53:46
+epoch [5/70] batch [180/232] time 15.126 (16.169) data 0.001 (0.009) g_loss 0.9913 (1.1070) d_loss 0.0193 (0.0644) loss 1.0106 (1.1714) lr 2.0000e-03 eta 2 days, 19:57:56
+epoch [5/70] batch [190/232] time 22.020 (16.075) data 0.000 (0.009) g_loss 1.1412 (1.1058) d_loss 0.0442 (0.0631) loss 1.1853 (1.1689) lr 2.0000e-03 eta 2 days, 19:31:30
+epoch [5/70] batch [200/232] time 18.083 (15.889) data 0.001 (0.008) g_loss 1.0684 (1.1023) d_loss 0.0180 (0.0614) loss 1.0864 (1.1637) lr 2.0000e-03 eta 2 days, 18:41:51
+epoch [5/70] batch [210/232] time 3.001 (15.686) data 0.001 (0.008) g_loss 1.1277 (1.0993) d_loss 0.0186 (0.0594) loss 1.1463 (1.1587) lr 2.0000e-03 eta 2 days, 17:48:10
+epoch [5/70] batch [220/232] time 6.084 (15.522) data 0.000 (0.007) g_loss 0.9682 (1.0984) d_loss 0.0540 (0.0605) loss 1.0222 (1.1589) lr 2.0000e-03 eta 2 days, 17:04:19
+epoch [5/70] batch [230/232] time 11.736 (15.421) data 0.001 (0.007) g_loss 1.8051 (1.1008) d_loss 0.1198 (0.0636) loss 1.9249 (1.1644) lr 2.0000e-03 eta 2 days, 16:36:26
+
+Evaluate on the *val* set
+=> result
+* total: 531
+* correct: 309
+* accuracy: 58.2%
+* error: 41.8%
+* macro_f1: 48.6%
+
+Evaluate on the *val* set
+=> result
+* total: 675
+* correct: 513
+* accuracy: 76.0%
+* error: 24.0%
+* macro_f1: 76.2%
+
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 410
+* accuracy: 62.5%
+* error: 37.5%
+* macro_f1: 58.4%
+epoch [6/70] batch [10/232] time 23.017 (14.036) data 0.001 (0.120) g_loss 1.0140 (0.9863) d_loss 0.1203 (0.2782) loss 1.1342 (1.2645) lr 1.9990e-03 eta 2 days, 10:45:25
+epoch [6/70] batch [20/232] time 21.190 (13.575) data 0.001 (0.060) g_loss 1.2619 (1.1415) d_loss 0.4574 (0.4154) loss 1.7193 (1.5569) lr 1.9990e-03 eta 2 days, 8:47:20
+epoch [6/70] batch [30/232] time 17.653 (14.345) data 0.001 (0.040) g_loss 0.7832 (1.2324) d_loss 0.3868 (0.3722) loss 1.1699 (1.6046) lr 1.9990e-03 eta 2 days, 11:58:14
+epoch [6/70] batch [40/232] time 26.717 (13.993) data 0.000 (0.030) g_loss 1.5937 (1.3114) d_loss 0.4095 (0.4318) loss 2.0032 (1.7433) lr 1.9990e-03 eta 2 days, 10:27:32
+epoch [6/70] batch [50/232] time 17.788 (14.177) data 0.001 (0.024) g_loss 1.2324 (1.3930) d_loss 0.2061 (0.4214) loss 1.4385 (1.8144) lr 1.9990e-03 eta 2 days, 11:11:20
+epoch [6/70] batch [60/232] time 2.839 (14.047) data 0.000 (0.020) g_loss 0.5518 (1.3569) d_loss 0.0958 (0.3925) loss 0.6475 (1.7494) lr 1.9990e-03 eta 2 days, 10:36:26
+epoch [6/70] batch [70/232] time 18.272 (14.625) data 0.000 (0.018) g_loss 1.0819 (1.3589) d_loss 0.3864 (0.3982) loss 1.4683 (1.7571) lr 1.9990e-03 eta 2 days, 12:58:40
+epoch [6/70] batch [80/232] time 16.580 (14.511) data 0.001 (0.015) g_loss 1.5941 (1.3560) d_loss 0.4030 (0.3960) loss 1.9971 (1.7520) lr 1.9990e-03 eta 2 days, 12:27:40
+epoch [6/70] batch [90/232] time 27.978 (14.393) data 0.000 (0.014) g_loss 0.6149 (1.3213) d_loss 0.3176 (0.3822) loss 0.9325 (1.7034) lr 1.9990e-03 eta 2 days, 11:55:54
+epoch [6/70] batch [100/232] time 22.705 (14.571) data 0.001 (0.012) g_loss 1.4775 (1.3271) d_loss 0.1935 (0.3618) loss 1.6710 (1.6889) lr 1.9990e-03 eta 2 days, 12:37:49
+epoch [6/70] batch [110/232] time 10.775 (14.767) data 0.001 (0.011) g_loss 0.8087 (1.3002) d_loss 0.0875 (0.3401) loss 0.8962 (1.6403) lr 1.9990e-03 eta 2 days, 13:24:23
+epoch [6/70] batch [120/232] time 7.475 (14.571) data 0.000 (0.011) g_loss 0.9686 (1.2806) d_loss 0.0724 (0.3219) loss 1.0409 (1.6026) lr 1.9990e-03 eta 2 days, 12:33:06
+epoch [6/70] batch [130/232] time 19.516 (14.866) data 0.002 (0.010) g_loss 1.2048 (1.2678) d_loss 0.0394 (0.3030) loss 1.2442 (1.5708) lr 1.9990e-03 eta 2 days, 13:44:09
+epoch [6/70] batch [140/232] time 5.739 (14.946) data 0.001 (0.009) g_loss 1.1806 (1.2558) d_loss 0.0475 (0.2842) loss 1.2281 (1.5400) lr 1.9990e-03 eta 2 days, 14:01:28
+epoch [6/70] batch [150/232] time 11.334 (15.039) data 0.000 (0.009) g_loss 0.9460 (1.2415) d_loss 0.0321 (0.2680) loss 0.9781 (1.5095) lr 1.9990e-03 eta 2 days, 14:22:19
+epoch [6/70] batch [160/232] time 13.084 (15.037) data 0.000 (0.008) g_loss 1.2637 (1.2321) d_loss 0.0697 (0.2549) loss 1.3334 (1.4870) lr 1.9990e-03 eta 2 days, 14:19:13
+epoch [6/70] batch [170/232] time 3.925 (14.948) data 0.000 (0.008) g_loss 0.9909 (1.2219) d_loss 0.0191 (0.2420) loss 1.0099 (1.4639) lr 1.9990e-03 eta 2 days, 13:54:30
+epoch [6/70] batch [180/232] time 23.727 (14.940) data 0.001 (0.007) g_loss 1.0401 (1.2129) d_loss 0.0245 (0.2306) loss 1.0646 (1.4435) lr 1.9990e-03 eta 2 days, 13:50:10
+epoch [6/70] batch [190/232] time 18.320 (15.084) data 0.000 (0.007) g_loss 0.9565 (1.2067) d_loss 0.0740 (0.2206) loss 1.0304 (1.4273) lr 1.9990e-03 eta 2 days, 14:23:24
+epoch [6/70] batch [200/232] time 17.764 (14.921) data 0.002 (0.007) g_loss 1.1545 (1.1983) d_loss 0.0165 (0.2110) loss 1.1710 (1.4093) lr 1.9990e-03 eta 2 days, 13:40:19
+epoch [6/70] batch [210/232] time 5.441 (14.740) data 0.000 (0.006) g_loss 0.9189 (1.1933) d_loss 0.0263 (0.2025) loss 0.9451 (1.3958) lr 1.9990e-03 eta 2 days, 12:53:09
+epoch [6/70] batch [220/232] time 21.299 (14.664) data 0.000 (0.006) g_loss 0.8479 (1.1855) d_loss 0.0314 (0.1952) loss 0.8793 (1.3807) lr 1.9990e-03 eta 2 days, 12:31:49
+epoch [6/70] batch [230/232] time 16.287 (14.646) data 0.000 (0.006) g_loss 0.9460 (1.1784) d_loss 0.0192 (0.1879) loss 0.9652 (1.3663) lr 1.9990e-03 eta 2 days, 12:24:58
+
+Evaluate on the *val* set
+=> result
+* total: 531
+* correct: 342
+* accuracy: 64.4%
+* error: 35.6%
+* macro_f1: 54.1%
+
+Evaluate on the *val* set
+=> result
+* total: 675
+* correct: 531
+* accuracy: 78.7%
+* error: 21.3%
+* macro_f1: 79.3%
+
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 432
+* accuracy: 65.9%
+* error: 34.1%
+* macro_f1: 52.4%
+epoch [7/70] batch [10/232] time 19.954 (14.171) data 0.000 (0.120) g_loss 1.0546 (1.0274) d_loss 0.0237 (0.0205) loss 1.0784 (1.0479) lr 1.9960e-03 eta 2 days, 10:24:28
+epoch [7/70] batch [20/232] time 9.023 (12.910) data 0.000 (0.060) g_loss 1.0136 (1.0071) d_loss 0.0159 (0.0201) loss 1.0296 (1.0272) lr 1.9960e-03 eta 2 days, 5:10:36
+epoch [7/70] batch [30/232] time 22.950 (12.733) data 0.000 (0.041) g_loss 1.0372 (1.0180) d_loss 0.0149 (0.0204) loss 1.0521 (1.0384) lr 1.9960e-03 eta 2 days, 4:24:42
+epoch [7/70] batch [40/232] time 21.059 (13.268) data 0.000 (0.031) g_loss 1.0527 (1.0242) d_loss 0.0178 (0.0212) loss 1.0705 (1.0453) lr 1.9960e-03 eta 2 days, 6:34:31
+epoch [7/70] batch [50/232] time 8.837 (13.005) data 0.000 (0.025) g_loss 0.9983 (1.0265) d_loss 0.0173 (0.0210) loss 1.0156 (1.0476) lr 1.9960e-03 eta 2 days, 5:27:31
+epoch [7/70] batch [60/232] time 13.283 (12.901) data 0.001 (0.021) g_loss 1.3787 (1.0834) d_loss 0.3126 (0.0454) loss 1.6913 (1.1288) lr 1.9960e-03 eta 2 days, 4:59:37
+epoch [7/70] batch [70/232] time 19.771 (13.124) data 0.001 (0.018) g_loss 1.0550 (1.0766) d_loss 0.0587 (0.0585) loss 1.1137 (1.1351) lr 1.9960e-03 eta 2 days, 5:52:26
+epoch [7/70] batch [80/232] time 20.334 (13.230) data 0.001 (0.016) g_loss 1.1815 (1.0878) d_loss 0.0272 (0.0596) loss 1.2088 (1.1474) lr 1.9960e-03 eta 2 days, 6:16:23
+epoch [7/70] batch [90/232] time 19.892 (13.339) data 0.001 (0.014) g_loss 0.9445 (1.0840) d_loss 0.0338 (0.0573) loss 0.9783 (1.1413) lr 1.9960e-03 eta 2 days, 6:40:51
+epoch [7/70] batch [100/232] time 19.701 (13.111) data 0.001 (0.013) g_loss 1.1437 (1.0808) d_loss 0.0295 (0.0558) loss 1.1732 (1.1366) lr 1.9960e-03 eta 2 days, 5:42:44
+epoch [7/70] batch [110/232] time 10.076 (13.310) data 0.000 (0.012) g_loss 0.8910 (1.0754) d_loss 0.0254 (0.0534) loss 0.9164 (1.1289) lr 1.9960e-03 eta 2 days, 6:29:17
+epoch [7/70] batch [120/232] time 20.803 (13.351) data 0.001 (0.011) g_loss 1.0773 (1.0700) d_loss 0.0224 (0.0516) loss 1.0997 (1.1216) lr 1.9960e-03 eta 2 days, 6:37:12
+epoch [7/70] batch [130/232] time 23.436 (13.196) data 0.001 (0.010) g_loss 1.2454 (1.0700) d_loss 0.0328 (0.0511) loss 1.2782 (1.1210) lr 1.9960e-03 eta 2 days, 5:56:53
+epoch [7/70] batch [140/232] time 14.534 (13.392) data 0.001 (0.009) g_loss 0.7888 (1.0654) d_loss 0.0459 (0.0515) loss 0.8348 (1.1169) lr 1.9960e-03 eta 2 days, 6:42:51
+epoch [7/70] batch [150/232] time 16.428 (13.375) data 0.001 (0.009) g_loss 0.8726 (1.0638) d_loss 0.0717 (0.0517) loss 0.9442 (1.1155) lr 1.9960e-03 eta 2 days, 6:36:24
+epoch [7/70] batch [160/232] time 27.048 (13.518) data 0.001 (0.008) g_loss 1.1499 (1.0680) d_loss 0.0168 (0.0508) loss 1.1666 (1.1188) lr 1.9960e-03 eta 2 days, 7:09:06
+epoch [7/70] batch [170/232] time 22.440 (13.683) data 0.001 (0.008) g_loss 0.9343 (1.0641) d_loss 0.0266 (0.0498) loss 0.9609 (1.1139) lr 1.9960e-03 eta 2 days, 7:47:25
+epoch [7/70] batch [180/232] time 6.720 (13.877) data 0.001 (0.007) g_loss 0.9235 (1.0607) d_loss 0.0173 (0.0482) loss 0.9409 (1.1089) lr 1.9960e-03 eta 2 days, 8:32:32
+epoch [7/70] batch [190/232] time 14.749 (13.915) data 0.002 (0.007) g_loss 0.9639 (1.0586) d_loss 0.0178 (0.0464) loss 0.9817 (1.1050) lr 1.9960e-03 eta 2 days, 8:39:25
+epoch [7/70] batch [200/232] time 4.748 (13.881) data 0.001 (0.007) g_loss 0.9781 (1.0569) d_loss 0.0154 (0.0448) loss 0.9935 (1.1017) lr 1.9960e-03 eta 2 days, 8:28:45
+epoch [7/70] batch [210/232] time 7.295 (13.839) data 0.000 (0.006) g_loss 0.9087 (1.0548) d_loss 0.0145 (0.0434) loss 0.9232 (1.0983) lr 1.9960e-03 eta 2 days, 8:16:13
+epoch [7/70] batch [220/232] time 22.509 (13.916) data 0.001 (0.006) g_loss 1.1332 (1.0545) d_loss 0.0146 (0.0422) loss 1.1478 (1.0966) lr 1.9960e-03 eta 2 days, 8:32:47
+epoch [7/70] batch [230/232] time 11.555 (14.059) data 0.000 (0.006) g_loss 1.0078 (1.0519) d_loss 0.0135 (0.0408) loss 1.0213 (1.0927) lr 1.9960e-03 eta 2 days, 9:05:18
+
+Evaluate on the *val* set
+=> result
+* total: 531
+* correct: 340
+* accuracy: 64.0%
+* error: 36.0%
+* macro_f1: 53.1%
+
+Evaluate on the *val* set
+=> result
+* total: 675
+* correct: 487
+* accuracy: 72.1%
+* error: 27.9%
+* macro_f1: 73.2%
+
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 399
+* accuracy: 60.8%
+* error: 39.2%
+* macro_f1: 48.5%
+epoch [8/70] batch [10/232] time 2.823 (16.540) data 0.001 (0.126) g_loss 1.1188 (1.0213) d_loss 0.0296 (0.0117) loss 1.1484 (1.0330) lr 1.9909e-03 eta 2 days, 19:06:23
+epoch [8/70] batch [20/232] time 9.217 (14.600) data 0.001 (0.063) g_loss 1.0503 (1.0226) d_loss 0.0353 (0.0159) loss 1.0856 (1.0385) lr 1.9909e-03 eta 2 days, 11:11:41
+epoch [8/70] batch [30/232] time 22.614 (15.265) data 0.001 (0.042) g_loss 0.9748 (1.0204) d_loss 0.0137 (0.0150) loss 0.9885 (1.0353) lr 1.9909e-03 eta 2 days, 13:51:02
+epoch [8/70] batch [40/232] time 15.340 (15.064) data 0.001 (0.032) g_loss 0.9806 (1.0170) d_loss 0.0135 (0.0148) loss 0.9941 (1.0319) lr 1.9909e-03 eta 2 days, 12:59:25
+epoch [8/70] batch [50/232] time 13.377 (14.769) data 0.001 (0.026) g_loss 1.0912 (1.0238) d_loss 0.0146 (0.0146) loss 1.1059 (1.0385) lr 1.9909e-03 eta 2 days, 11:45:30
+epoch [8/70] batch [60/232] time 13.788 (14.771) data 0.000 (0.022) g_loss 0.9796 (1.0386) d_loss 0.0116 (0.0170) loss 0.9911 (1.0556) lr 1.9909e-03 eta 2 days, 11:43:25
+epoch [8/70] batch [70/232] time 5.867 (14.311) data 0.001 (0.019) g_loss 0.9288 (1.0332) d_loss 0.0285 (0.0169) loss 0.9573 (1.0501) lr 1.9909e-03 eta 2 days, 9:49:28
+epoch [8/70] batch [80/232] time 12.664 (14.224) data 0.001 (0.016) g_loss 1.0963 (1.0285) d_loss 0.0186 (0.0168) loss 1.1149 (1.0453) lr 1.9909e-03 eta 2 days, 9:25:55
+epoch [8/70] batch [90/232] time 18.009 (14.266) data 0.001 (0.015) g_loss 1.0426 (1.0292) d_loss 0.0221 (0.0169) loss 1.0647 (1.0461) lr 1.9909e-03 eta 2 days, 9:33:42
+epoch [8/70] batch [100/232] time 19.394 (14.552) data 0.000 (0.013) g_loss 0.9292 (1.0270) d_loss 0.0234 (0.0171) loss 0.9526 (1.0441) lr 1.9909e-03 eta 2 days, 10:40:30
+epoch [8/70] batch [110/232] time 13.665 (14.567) data 0.001 (0.012) g_loss 1.0393 (1.0275) d_loss 0.0177 (0.0170) loss 1.0570 (1.0444) lr 1.9909e-03 eta 2 days, 10:41:47
+epoch [8/70] batch [120/232] time 22.880 (14.533) data 0.001 (0.011) g_loss 1.0009 (1.0275) d_loss 0.0100 (0.0165) loss 1.0108 (1.0440) lr 1.9909e-03 eta 2 days, 10:31:10
+epoch [8/70] batch [130/232] time 15.401 (14.516) data 0.000 (0.010) g_loss 0.9413 (1.0254) d_loss 0.0086 (0.0160) loss 0.9499 (1.0414) lr 1.9909e-03 eta 2 days, 10:24:31
+epoch [8/70] batch [140/232] time 20.401 (14.363) data 0.001 (0.010) g_loss 1.1017 (1.0256) d_loss 0.0081 (0.0157) loss 1.1098 (1.0413) lr 1.9909e-03 eta 2 days, 9:45:14
+epoch [8/70] batch [150/232] time 18.712 (14.196) data 0.001 (0.009) g_loss 1.0119 (1.0250) d_loss 0.0101 (0.0153) loss 1.0220 (1.0403) lr 1.9909e-03 eta 2 days, 9:02:44
+epoch [8/70] batch [160/232] time 12.554 (14.208) data 0.000 (0.009) g_loss 1.0517 (1.0240) d_loss 0.0106 (0.0150) loss 1.0623 (1.0390) lr 1.9909e-03 eta 2 days, 9:03:09
+epoch [8/70] batch [170/232] time 12.744 (14.159) data 0.000 (0.008) g_loss 1.0822 (1.0234) d_loss 0.0083 (0.0147) loss 1.0905 (1.0380) lr 1.9909e-03 eta 2 days, 8:49:01
+epoch [8/70] batch [180/232] time 9.203 (14.307) data 0.002 (0.008) g_loss 1.0399 (1.0224) d_loss 0.0076 (0.0143) loss 1.0475 (1.0367) lr 1.9909e-03 eta 2 days, 9:22:13
+epoch [8/70] batch [190/232] time 12.934 (14.371) data 0.001 (0.007) g_loss 0.9886 (1.0217) d_loss 0.0066 (0.0140) loss 0.9952 (1.0357) lr 1.9909e-03 eta 2 days, 9:35:17
