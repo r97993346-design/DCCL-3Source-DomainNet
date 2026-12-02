@@ -61,7 +61,7 @@ def prepare():
         if path.exists():assert p.read_json(path)==cfg
         p.write_json(path,cfg)
     p.write_json(ROOT/'protocol.json',dict(gpu=0,order=list(CASES),cases=CASES,
-         active_losses=['e_cls','s_uniform','condcov'], startup_gate='MemAvailable>10GB and no GPU0 compute processes',evaluation_cache=True,selection='earliest_max_source_val',
+         active_losses=['e_cls','s_uniform','condcov'], startup_gate='system MemAvailable>10GB only; GPU0 sharing explicitly authorized',evaluation_cache=True,selection='earliest_max_source_val',
          num_workers=4,eval_num_workers=0,minimum_available_ram_bytes=10_000_000_000,
          fixed_args={ds:dict(bases[ds][1]['fixed_args'],num_workers=4) for ds in DATASETS},
          seeds={ds:bases[ds][1]['seeds'] for ds in DATASETS}))
