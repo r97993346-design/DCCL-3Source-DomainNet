@@ -1,0 +1,27 @@
+{
+  "control_mapping": {
+    "A0": "causal_only",
+    "A1": "RD2",
+    "A2": "MCC20"
+  },
+  "verified_historical_folds": 12,
+  "requested": {
+    "steps": 5000,
+    "checkpoint_freq": 100
+  },
+  "effective": {
+    "steps": 5001,
+    "checkpoint_freq": 300
+  },
+  "reason": "Use the source-validation selection grid and actual Adam update budget of the completed PACS controls.",
+  "diagnostic_interval": 100,
+  "source_selection": "earliest_max_source_val",
+  "environment_bank": "Frozen CLIP, official B5b 80 templates with identical class and template indices",
+  "rd": "Cosine relationship MSE to a normalized full-bank class anchor; frozen text targets",
+  "mcc": "Mean ordered-pair predictive KL across templates; both E-dependent predictions remain differentiable",
+  "gradients": "RD and MCC both use the same E, with no connection to S, frozen CLIP or learnable classifier prompts",
+  "changes": [
+    "Independent RD and MCC coefficients",
+    "Observation-only diagnostics every 100 updates"
+  ]
+}
