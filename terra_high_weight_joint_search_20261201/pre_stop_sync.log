@@ -1,0 +1,15 @@
+fatal: 无法创建 '/media/hooasia/data/outputs/terra_high_weight_joint_search_20261201/.github-sync/.git/index.lock'：文件已存在。
+
+似乎另外一个 git 进程在这个仓库中运行，例如：'git commit' 命令打
+开了一个编辑器。请确认所有进程都已经关闭然后重试。如果仍然报错，
+可能之前有一个 git 进程在这个仓库中异常退出：
+手动删除这个文件再继续。
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/media/hooasia/data/terra_high_weight_joint_search_20261201-code/DCCL/DCCL/scripts/terra_high_weight_search/sync_results.py", line 51, in publish
+    git("add", "--", NAME)
+  File "/media/hooasia/data/terra_high_weight_joint_search_20261201-code/DCCL/DCCL/scripts/terra_high_weight_search/sync_results.py", line 25, in git
+    return subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "-c", "http.lowSpeedLimit=1024", "-c", "http.lowSpeedTime=20", "-C", str(WORK), *args],
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-c', 'core.hooksPath=/dev/null', '-c', 'http.lowSpeedLimit=1024', '-c', 'http.lowSpeedTime=20', '-C', '/media/hooasia/data/outputs/terra_high_weight_joint_search_20261201/.github-sync', 'add', '--', 'terra_high_weight_joint_search_20261201']' returned non-zero exit status 128.
