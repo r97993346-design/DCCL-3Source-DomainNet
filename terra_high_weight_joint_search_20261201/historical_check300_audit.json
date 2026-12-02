@@ -1,0 +1,33 @@
+{
+  "auxiliary_only": true,
+  "original_logs_untouched": true,
+  "folds": 24,
+  "historical_updates": 5000,
+  "new_updates": 5001,
+  "historical_cosine_t_max": 5000,
+  "new_cosine_t_max": 5001,
+  "historical_final_step": 4999,
+  "new_final_step": 5000,
+  "eligible_historical_steps": [
+    0,
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000,
+    3300,
+    3600,
+    3900,
+    4200,
+    4500,
+    4800,
+    4999
+  ],
+  "selection": "earliest checkpoint maximizing source_val among the eligible historical checkpoints",
+  "limitation": "Changing checkpoint selection cannot reproduce the extra Adam update or the new cosine trajectory."
+}

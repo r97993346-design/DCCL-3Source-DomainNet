@@ -11,28 +11,108 @@
       "TerraIncognita",
       {
         "cipt_s_uniform_weight": 0.5,
-        "cipt_condcov_weight": 20.0
+        "cipt_condcov_weight": 20.0,
+        "ind_grad_steps": [
+          0,
+          300,
+          600,
+          900,
+          1200,
+          1500,
+          1800,
+          2100,
+          2400,
+          2700,
+          3000,
+          3300,
+          3600,
+          3900,
+          4200,
+          4500,
+          4800,
+          5000
+        ]
       }
     ],
     "T7": [
       "TerraIncognita",
       {
         "cipt_s_uniform_weight": 5.0,
-        "cipt_condcov_weight": 5.0
+        "cipt_condcov_weight": 5.0,
+        "ind_grad_steps": [
+          0,
+          300,
+          600,
+          900,
+          1200,
+          1500,
+          1800,
+          2100,
+          2400,
+          2700,
+          3000,
+          3300,
+          3600,
+          3900,
+          4200,
+          4500,
+          4800,
+          5000
+        ]
       }
     ],
     "T8": [
       "TerraIncognita",
       {
         "cipt_s_uniform_weight": 5.0,
-        "cipt_condcov_weight": 10.0
+        "cipt_condcov_weight": 10.0,
+        "ind_grad_steps": [
+          0,
+          300,
+          600,
+          900,
+          1200,
+          1500,
+          1800,
+          2100,
+          2400,
+          2700,
+          3000,
+          3300,
+          3600,
+          3900,
+          4200,
+          4500,
+          4800,
+          5000
+        ]
       }
     ],
     "T9": [
       "TerraIncognita",
       {
         "cipt_s_uniform_weight": 5.0,
-        "cipt_condcov_weight": 20.0
+        "cipt_condcov_weight": 20.0,
+        "ind_grad_steps": [
+          0,
+          300,
+          600,
+          900,
+          1200,
+          1500,
+          1800,
+          2100,
+          2400,
+          2700,
+          3000,
+          3300,
+          3600,
+          3900,
+          4200,
+          4500,
+          4800,
+          5000
+        ]
       }
     ]
   },
@@ -46,8 +126,8 @@
   "fixed_args": {
     "algorithm": "CIPTDCCL",
     "source_sampling": "domain_balanced",
-    "steps": 5000,
-    "checkpoint_freq": 100,
+    "steps": 5001,
+    "checkpoint_freq": 300,
     "trial_seed": 1,
     "hparams_seed": 0,
     "holdout_fraction": 0.2,
@@ -65,56 +145,23 @@
   ],
   "gradient_steps": [
     0,
-    100,
-    200,
     300,
-    400,
-    500,
     600,
-    700,
-    800,
     900,
-    1000,
-    1100,
     1200,
-    1300,
-    1400,
     1500,
-    1600,
-    1700,
     1800,
-    1900,
-    2000,
     2100,
-    2200,
-    2300,
     2400,
-    2500,
-    2600,
     2700,
-    2800,
-    2900,
     3000,
-    3100,
-    3200,
     3300,
-    3400,
-    3500,
     3600,
-    3700,
-    3800,
     3900,
-    4000,
-    4100,
     4200,
-    4300,
-    4400,
     4500,
-    4600,
-    4700,
     4800,
-    4900,
-    4999
+    5000
   ],
   "gradient_space": "E and S feature tensors",
   "gradient_share_definition": "each weighted L2 norm divided by sum of component weighted L2 norms",
@@ -125,12 +172,41 @@
   "original_terra_output": "/media/hooasia/data/outputs/terra_causal_weight_search_20261201",
   "approved_config_changes": [
     "cipt_s_uniform_weight",
-    "cipt_condcov_weight"
+    "cipt_condcov_weight",
+    "ind_grad_steps"
   ],
   "differences": [
     "GPU1 to GPU0",
     "S and CondCov weights",
-    "OfficeHome completion gate"
+    "OfficeHome completion gate",
+    "5001 updates, check300, diagnostics300"
   ],
-  "diagnostic_last_step": 4999
+  "diagnostic_last_step": 5000,
+  "evaluation_steps": [
+    0,
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000,
+    3300,
+    3600,
+    3900,
+    4200,
+    4500,
+    4800,
+    5000
+  ],
+  "evaluations_per_fold": 18,
+  "scheduler": {
+    "initial_lr": 2e-05,
+    "eta_min": 0,
+    "total_updates": 5001
+  },
+  "historical_control_note": "Auxiliary reselection from 5000-update/check100 history. Final old step4999 substituted for unavailable step5000. Cosine horizon differs."
 }
