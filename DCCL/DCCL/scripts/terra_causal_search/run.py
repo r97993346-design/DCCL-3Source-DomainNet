@@ -93,11 +93,31 @@ def report(bases):
     summary={}
     for diagnostic in diagnostic_files:
         records=p.read_rows(diagnostic)
-        summary[str(diagnostic.relative_to(ROOT))]=dict(records=len(records),first_step=records[0]['step'] if records else None,last_step=records[-1]['step'] if records else None)
+        entry=dict(records=len(records),first_step=records[0]['step'] if records else None,last_step=records[-1]['step'] if records else None,cosines={},ratios={})
+        for group in ('E','S','E_path_parameters','trainable_parameters'):
+            entry['cosines'][group]={}
+            for pair in (records[0]['cosines'].get(group,{}) if records else {}):
+                valid=[x['cosines'][group][pair] for x in records if x['cosines'][group][pair] is not None]
+                entry['cosines'][group][pair]=dict(mean=sum(valid)/len(valid) if valid else None,conflict_rate=sum(x<0 for x in valid)/len(valid) if valid else None,valid_records=len(valid))
+            entry['ratios'][group]={}
+            for key in ('S_over_E','CondCov_over_E'):
+                valid=[x['ratios'][group][key] for x in records if x['ratios'][group][key] is not None]
+                entry['ratios'][group][key]=sum(valid)/len(valid) if valid else None
+        summary[str(diagnostic.relative_to(ROOT))]=entry
     p.write_json(ROOT/'gradient_summary.json',summary)
     p.write_text(ROOT/'final_analysis.md','# Terra low-weight causal search\n\nSource Val selects checkpoints and configurations. IID and Test Out are reporting metrics.\n\n'+
         'T0-T5 use Check100 and 5000 updates. Check300 high-weight experiments are archived separately.\n\n'+
         'Completed low-weight cases: '+str(sum((folder_for(c,d)/'result.json').exists() for c,(d,_) in CASES.items()))+'/8.\n')
+    complete=[row for row in rows if row['case'].startswith('B')]
+    text='# Terra low-weight causal search\n\n5000 Adam updates, Check100, source-validation checkpoint selection.\n\n'
+    text+='|Case|S|CondCov|Source Val %|IID %|Test Out %|\n|---|---:|---:|---:|---:|---:|\n'
+    for row in rows:
+        text+=f"|{row['case']}|{row['s_weight']}|{row['condcov_weight']}|{100*row['source_val']:.4f}|{100*row['iid']:.4f}|{100*row['test_out']:.4f}|\n"
+    if complete:
+        best=max(complete,key=lambda row:row['source_val'])
+        text+='\nHighest source-validation configuration among completed B cases: '+best['case']+'.\n'
+    text+='\nCompleted B configurations: '+str(len(complete))+'/8. Check300 T6-T9 remain in their separate archive. Gradient means and conflict rates are in gradient_summary.json. Single trial seed results are descriptive.\n'
+    p.write_text(ROOT/'final_analysis.md',text)
     p.write_csv(ROOT/'comparison.csv',rows,['case','s_weight','condcov_weight',*METRICS,*[k+'_delta_pp_vs_T0' for k in METRICS]])
     p.write_csv(ROOT/'folds_comparison.csv',folds,['case','domain','seed','checkpoint',*METRICS])
 

@@ -28,6 +28,8 @@ def git(*args, capture=False):
 
 
 def publish():
+    from run import report, prepare
+    report(prepare())
     WORK.mkdir(exist_ok=True)
     if not (WORK / ".git").exists():
         ref = git("ls-remote", REMOTE, f"refs/heads/{BRANCH}", capture=True)
