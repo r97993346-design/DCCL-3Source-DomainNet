@@ -1,0 +1,47 @@
+/root/autodl-tmp/outputs/dpl_eq6_vlcs_first_trial1_20261202/deps/requests/__init__.py:92: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+WARNING:root:The WILDS package is out of date. Your version is 1.2.2, while the latest version is 2.0.1.
+[36mINFO[0m 12/02 13:18:46 | 
+[36mINFO[0m 12/02 13:18:46 | Testenv name escaping te_art_painting -> te_art_painting
+[36mINFO[0m 12/02 13:18:46 | Test envs = [0], name = te_art_painting
+[36mINFO[0m 12/02 13:18:46 | Batch sizes for each domain: [0, 32, 32, 32] (total=96)
+[36mINFO[0m 12/02 13:18:46 | steps-per-epoch for each domain: 58.62, 41.75, 98.25 -> min = 41.75
+trainable paras: 294912
+[36mINFO[0m 12/02 13:18:51 | # of params = 86491143
+Traceback (most recent call last):
+  File "/root/autodl-tmp/pego_official_trial1_20261202/reproduction/run_fold.py", line 262, in <module>
+    fold_run(opts.dataset,opts.fold,opts.output,opts.smoke)
+  File "/root/autodl-tmp/pego_official_trial1_20261202/reproduction/run_fold.py", line 225, in fold_run
+    result,records=trainer.train([fold],args,hp,steps,check,logger,writer)
+  File "/root/autodl-tmp/pego_official_trial1_20261202/domainbed/trainer.py", line 154, in train
+    step_vals = algorithm.update(**inputs)
+  File "/root/autodl-tmp/pego_official_trial1_20261202/reproduction/run_fold.py", line 191, in update
+    pristine=namespace['update'](self,x,y,**kw)
+  File "<official PEGO.update>", line 140, in update
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/autodl-tmp/pego_official_trial1_20261202/domainbed/networks/networks.py", line 83, in forward
+    return self.dropout(self.network(x))
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/autodl-tmp/pego_official_trial1_20261202/domainbed/networks/lora.py", line 355, in forward
+    return self.lora_vit(x)
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/autodl-tmp/code/CLIP/clip/model.py", line 224, in forward
+    x = self.conv1(x)  # shape = [*, width, grid, grid]
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/conv.py", line 554, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/nn/modules/conv.py", line 549, in _conv_forward
+    return F.conv2d(
+RuntimeError: Input type (torch.cuda.FloatTensor) and weight type (torch.cuda.HalfTensor) should be the same

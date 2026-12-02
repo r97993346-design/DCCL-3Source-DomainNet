@@ -1,0 +1,50 @@
+Environment:
+	Python: 3.10.8
+	PyTorch: 2.5.1+cu121
+	Torchvision: 0.20.1+cu121
+	CUDA: 12.1
+	CUDNN: 90100
+	NumPy: 2.2.6
+	PIL: 12.0.0
+Args:
+	algorithm: DPLCLIP
+	checkpoint_freq: 300
+	data_dir: /root/autodl-tmp/outputs/dpl_eq6_vlcs_first_trial1_20261202/data_aliases
+	dataset: VLCS
+	holdout_fraction: 0.2
+	hparams: {"backbone": "clip", "clip_backbone": "ViT-B/16"}
+	hparams_seed: 0
+	output_dir: /root/autodl-tmp/outputs/dpl_eq6_vlcs_first_trial1_20261202/smoke/VLCS/env0
+	save_model_every_checkpoint: False
+	seed: 1281145308
+	skip_model_save: False
+	steps: 2
+	task: domain_generalization
+	test_envs: [0]
+	trial_seed: 1
+	uda_holdout_fraction: 0
+HParams:
+	backbone: clip
+	batch_size: 32
+	class_balanced: False
+	clip_backbone: ViT-B/16
+	clip_transform: True
+	data_augmentation: True
+	lr: 0.001
+	mlp_depth: 3
+	mlp_dropout: 0.1
+	mlp_width: 512
+	momentum: 0.1
+	nonlinear_classifier: False
+	num_domain_tokens: 16
+	resnet18: False
+	resnet_dropout: 0.0
+	test_envs: [0]
+	weight_decay: 0.0
+Using clip_transform ViT-B/16
+Set self.clip_model.parameters.reguires_grad = False!
+/root/autodl-tmp/outputs/dpl_eq6_vlcs_first_trial1_20261202/upstream/domainbed/algorithms.py:187: FutureWarning: `nn.init.xavier_uniform` is now deprecated in favor of `nn.init.xavier_uniform_`.
+  torch.nn.init.xavier_uniform(m.weight)
+env0_in_acc   env0_out_acc  env1_in_acc   env1_out_acc  env2_in_acc   env2_out_acc  env3_in_acc   env3_out_acc  epoch         loss          step          step_time    
+0.5697879859  0.5547703180  0.5190588235  0.5197740113  0.6327286190  0.6192592593  0.5750190404  0.5564024390  0.0000000000  1.2762681246  0             3.2130258083 
+0.8215547703  0.7915194346  0.5764705882  0.5856873823  0.7052943354  0.6933333333  0.6702208682  0.6615853659  0.0282685512  1.1239889860  1             2.6125419140 

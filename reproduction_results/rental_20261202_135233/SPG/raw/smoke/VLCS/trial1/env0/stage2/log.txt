@@ -1,0 +1,32 @@
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    SPG_VLCS
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  7,452
+# val      1,862
+# test     283
+---------  ---------------
+Building SPG_CGAN
+Loading evaluator: Classification
+Initialize tensorboard (log_dir=/root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage2/tensorboard)
+epoch [1/1] batch [10/232] time 29.780 (15.501) data 0.000 (0.114) g_loss 1.1555 (1.4697) d_loss 1.6866 (1.6593) loss 2.8421 (3.1290) lr 1.0000e-05 eta 0:57:21
+epoch [1/1] batch [20/232] time 8.189 (22.311) data 0.000 (0.057) g_loss 0.9660 (1.2179) d_loss 1.9822 (1.6936) loss 2.9482 (2.9115) lr 1.0000e-05 eta 1:18:49
+epoch [1/1] batch [30/232] time 9.183 (22.915) data 0.001 (0.038) g_loss 0.9284 (1.0941) d_loss 1.6169 (1.6775) loss 2.5453 (2.7716) lr 1.0000e-05 eta 1:17:08
+epoch [1/1] batch [40/232] time 14.924 (21.680) data 0.001 (0.029) g_loss 0.9614 (1.0770) d_loss 1.7676 (1.6530) loss 2.7290 (2.7300) lr 1.0000e-05 eta 1:09:22
+epoch [1/1] batch [50/232] time 17.867 (20.778) data 0.001 (0.023) g_loss 0.9224 (1.0477) d_loss 1.5945 (1.6283) loss 2.5170 (2.6761) lr 1.0000e-05 eta 1:03:01
+epoch [1/1] batch [60/232] time 7.550 (20.005) data 0.001 (0.020) g_loss 0.8890 (1.0226) d_loss 1.5598 (1.5982) loss 2.4488 (2.6208) lr 1.0000e-05 eta 0:57:20
+epoch [1/1] batch [70/232] time 4.251 (19.772) data 0.001 (0.017) g_loss 0.8640 (1.0166) d_loss 1.2827 (1.5694) loss 2.1467 (2.5860) lr 1.0000e-05 eta 0:53:23
+epoch [1/1] batch [80/232] time 30.054 (19.972) data 0.001 (0.015) g_loss 0.8732 (1.0060) d_loss 1.2921 (1.5501) loss 2.1654 (2.5561) lr 1.0000e-05 eta 0:50:35
+epoch [1/1] batch [90/232] time 4.185 (19.491) data 0.001 (0.013) g_loss 1.0616 (1.0062) d_loss 1.3703 (1.5218) loss 2.4320 (2.5280) lr 1.0000e-05 eta 0:46:07
+epoch [1/1] batch [100/232] time 17.787 (19.571) data 0.000 (0.012) g_loss 1.0667 (0.9947) d_loss 1.5543 (1.5062) loss 2.6210 (2.5009) lr 1.0000e-05 eta 0:43:03

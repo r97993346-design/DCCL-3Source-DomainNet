@@ -1,0 +1,173 @@
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    VLCS_CoOp
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  2,125
+# val      531
+# test     531
+---------  ---------------
+Loading CLIP (backbone: ViT-B/16)...
+Building custom CLIP...
+Initial context: "a photo of a"
+Number of context words (tokens): 4
+Turning off gradients in both the image and the text encoder...
+Parameters to be updated: ['prompt_learner.ctx']
+/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(
+Loading evaluator: Classification
+No checkpoint found, train from scratch
+Initialize tensorboard (log_dir=/root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain1/tensorboard)
+epoch [1/1] batch [10/66] time 0.339 (0.391) data 0.301 (0.201) loss 0.7793 (0.9742) acc 68.7500 (65.9375) lr 1.0000e-05 eta 0:00:21
+epoch [1/1] batch [20/66] time 0.041 (0.294) data 0.000 (0.178) loss 0.3115 (0.8816) acc 87.5000 (69.3750) lr 1.0000e-05 eta 0:00:13
+epoch [1/1] batch [30/66] time 0.036 (0.260) data 0.000 (0.170) loss 0.8916 (0.8306) acc 59.3750 (70.9375) lr 1.0000e-05 eta 0:00:09
+epoch [1/1] batch [40/66] time 0.036 (0.238) data 0.000 (0.162) loss 1.0850 (0.8254) acc 53.1250 (70.7812) lr 1.0000e-05 eta 0:00:06
+epoch [1/1] batch [50/66] time 1.019 (0.247) data 0.982 (0.178) loss 0.8213 (0.8197) acc 59.3750 (70.1875) lr 1.0000e-05 eta 0:00:03
+epoch [1/1] batch [60/66] time 0.039 (0.236) data 0.000 (0.172) loss 0.6836 (0.8076) acc 71.8750 (70.3125) lr 1.0000e-05 eta 0:00:01
+Evaluate on the *val* set
+=> result
+* total: 531
+* correct: 386
+* accuracy: 72.7%
+* error: 27.3%
+* macro_f1: 66.8%
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain1/prompt_learner/model-best.pth.tar
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain1/prompt_learner/model.pth.tar-1
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    VLCS_CoOp
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  2,701
+# val      675
+# test     675
+---------  ---------------
+Loading CLIP (backbone: ViT-B/16)...
+Building custom CLIP...
+Initial context: "a photo of a"
+Number of context words (tokens): 4
+Turning off gradients in both the image and the text encoder...
+Parameters to be updated: ['prompt_learner.ctx']
+/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(
+Loading evaluator: Classification
+No checkpoint found, train from scratch
+Initialize tensorboard (log_dir=/root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain2/tensorboard)
+epoch [1/1] batch [10/84] time 0.034 (0.209) data 0.000 (0.024) loss 0.3728 (0.5882) acc 87.5000 (80.9375) lr 1.0000e-05 eta 0:00:15
+epoch [1/1] batch [20/84] time 0.040 (0.123) data 0.001 (0.012) loss 0.7671 (0.5366) acc 84.3750 (82.6562) lr 1.0000e-05 eta 0:00:07
+epoch [1/1] batch [30/84] time 0.128 (0.097) data 0.001 (0.008) loss 0.4702 (0.5291) acc 81.2500 (82.5000) lr 1.0000e-05 eta 0:00:05
+epoch [1/1] batch [40/84] time 0.045 (0.086) data 0.001 (0.006) loss 0.3938 (0.5164) acc 93.7500 (82.9688) lr 1.0000e-05 eta 0:00:03
+epoch [1/1] batch [50/84] time 0.047 (0.077) data 0.001 (0.005) loss 0.4663 (0.5110) acc 78.1250 (82.8750) lr 1.0000e-05 eta 0:00:02
+epoch [1/1] batch [60/84] time 0.039 (0.072) data 0.000 (0.005) loss 0.2407 (0.5080) acc 87.5000 (82.8125) lr 1.0000e-05 eta 0:00:01
+epoch [1/1] batch [70/84] time 0.043 (0.068) data 0.001 (0.004) loss 0.4126 (0.4968) acc 81.2500 (83.1696) lr 1.0000e-05 eta 0:00:00
+epoch [1/1] batch [80/84] time 0.043 (0.064) data 0.001 (0.004) loss 0.5376 (0.4983) acc 84.3750 (83.3203) lr 1.0000e-05 eta 0:00:00
+Evaluate on the *val* set
+=> result
+* total: 675
+* correct: 583
+* accuracy: 86.4%
+* error: 13.6%
+* macro_f1: 86.5%
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain2/prompt_learner/model-best.pth.tar
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain2/prompt_learner/model.pth.tar-1
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    VLCS_CoOp
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  2,626
+# val      656
+# test     656
+---------  ---------------
+Loading CLIP (backbone: ViT-B/16)...
+Building custom CLIP...
+Initial context: "a photo of a"
+Number of context words (tokens): 4
+Turning off gradients in both the image and the text encoder...
+Parameters to be updated: ['prompt_learner.ctx']
+/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(
+Loading evaluator: Classification
+No checkpoint found, train from scratch
+Initialize tensorboard (log_dir=/root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain3/tensorboard)
+epoch [1/1] batch [10/82] time 0.043 (0.243) data 0.000 (0.047) loss 0.6011 (0.7955) acc 71.8750 (68.4375) lr 1.0000e-05 eta 0:00:17
+epoch [1/1] batch [20/82] time 0.034 (0.139) data 0.000 (0.024) loss 0.8062 (0.7614) acc 62.5000 (69.6875) lr 1.0000e-05 eta 0:00:08
+epoch [1/1] batch [30/82] time 0.033 (0.104) data 0.000 (0.016) loss 0.8213 (0.7609) acc 68.7500 (70.0000) lr 1.0000e-05 eta 0:00:05
+epoch [1/1] batch [40/82] time 0.039 (0.087) data 0.001 (0.012) loss 1.1670 (0.7907) acc 65.6250 (69.9219) lr 1.0000e-05 eta 0:00:03
+epoch [1/1] batch [50/82] time 0.031 (0.077) data 0.001 (0.010) loss 0.7041 (0.7724) acc 75.0000 (71.1250) lr 1.0000e-05 eta 0:00:02
+epoch [1/1] batch [60/82] time 0.039 (0.070) data 0.001 (0.009) loss 1.0469 (0.7687) acc 68.7500 (71.4583) lr 1.0000e-05 eta 0:00:01
+epoch [1/1] batch [70/82] time 0.034 (0.066) data 0.000 (0.008) loss 0.5850 (0.7502) acc 84.3750 (72.4554) lr 1.0000e-05 eta 0:00:00
+epoch [1/1] batch [80/82] time 0.075 (0.066) data 0.000 (0.009) loss 0.7520 (0.7500) acc 68.7500 (72.4219) lr 1.0000e-05 eta 0:00:00
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 523
+* accuracy: 79.7%
+* error: 20.3%
+* macro_f1: 75.0%
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain3/prompt_learner/model-best.pth.tar
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain3/prompt_learner/model.pth.tar-1
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    SPG_VLCS
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  7,452
+# val      1,862
+# test     283
+---------  ---------------
+Building SPG_CGAN
+/root/miniconda3/envs/cipt/lib/python3.10/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(
+Loading evaluator: Classification
+Initialize tensorboard (log_dir=/root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage2/tensorboard)
+epoch [1/1] batch [10/232] time 29.780 (15.501) data 0.000 (0.114) g_loss 1.1555 (1.4697) d_loss 1.6866 (1.6593) loss 2.8421 (3.1290) lr 1.0000e-05 eta 0:57:21
+epoch [1/1] batch [20/232] time 8.189 (22.311) data 0.000 (0.057) g_loss 0.9660 (1.2179) d_loss 1.9822 (1.6936) loss 2.9482 (2.9115) lr 1.0000e-05 eta 1:18:49
+epoch [1/1] batch [30/232] time 9.183 (22.915) data 0.001 (0.038) g_loss 0.9284 (1.0941) d_loss 1.6169 (1.6775) loss 2.5453 (2.7716) lr 1.0000e-05 eta 1:17:08
+epoch [1/1] batch [40/232] time 14.924 (21.680) data 0.001 (0.029) g_loss 0.9614 (1.0770) d_loss 1.7676 (1.6530) loss 2.7290 (2.7300) lr 1.0000e-05 eta 1:09:22
+epoch [1/1] batch [50/232] time 17.867 (20.778) data 0.001 (0.023) g_loss 0.9224 (1.0477) d_loss 1.5945 (1.6283) loss 2.5170 (2.6761) lr 1.0000e-05 eta 1:03:01
+epoch [1/1] batch [60/232] time 7.550 (20.005) data 0.001 (0.020) g_loss 0.8890 (1.0226) d_loss 1.5598 (1.5982) loss 2.4488 (2.6208) lr 1.0000e-05 eta 0:57:20
+epoch [1/1] batch [70/232] time 4.251 (19.772) data 0.001 (0.017) g_loss 0.8640 (1.0166) d_loss 1.2827 (1.5694) loss 2.1467 (2.5860) lr 1.0000e-05 eta 0:53:23
+epoch [1/1] batch [80/232] time 30.054 (19.972) data 0.001 (0.015) g_loss 0.8732 (1.0060) d_loss 1.2921 (1.5501) loss 2.1654 (2.5561) lr 1.0000e-05 eta 0:50:35
+epoch [1/1] batch [90/232] time 4.185 (19.491) data 0.001 (0.013) g_loss 1.0616 (1.0062) d_loss 1.3703 (1.5218) loss 2.4320 (2.5280) lr 1.0000e-05 eta 0:46:07
+epoch [1/1] batch [100/232] time 17.787 (19.571) data 0.000 (0.012) g_loss 1.0667 (0.9947) d_loss 1.5543 (1.5062) loss 2.6210 (2.5009) lr 1.0000e-05 eta 0:43:03

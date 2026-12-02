@@ -1,0 +1,7 @@
+﻿method,scope,status,cause,log_path
+PEGO,smoke_or_startup,historical_failure_later_retry_succeeded,ImportError: cannot import name 'OUT' from partially initialized module 'audit_data' (most likely due to a circular import) (/root/autodl-tmp/pego_official_trial1_20261202/reproduction/audit_data.py),PEGO/raw/controller.import_failure.log
+PEGO,smoke_or_startup,historical_failure_later_retry_succeeded,RuntimeError: Input type (torch.cuda.FloatTensor) and weight type (torch.cuda.HalfTensor) should be the same,PEGO/raw/smoke/PACS_env0.dtype_failure.log
+PEGO,smoke_or_startup,historical_failure_later_retry_succeeded,ImportError: cannot import name 'trainer' from 'domainbed' (/root/autodl-tmp/outputs/dpl_eq6_vlcs_first_trial1_20261202/upstream/domainbed/__init__.py),PEGO/raw/smoke/PACS_env0.import_failure.log
+DPL,protocol,intentional_patch,Official 3K CE replaced by per-domain K-way CE following paper Eq.(6)-(7); this is a modified official implementation.,DPL/raw/paper_eq6_loss.patch
+PEGO,logging,reporting_caveat,Checkpoint optimizer_updates is interval-averaged. Current count and step in this report come from step_metrics.jsonl.,PEGO/raw/formal/PACS/env0/attempt_001/step_metrics.jsonl
+SPG,reporting,missing_metrics,"Runner records target test_out after stage2, but no target test_in or IID. Empty cells mean unavailable.",SPG/raw

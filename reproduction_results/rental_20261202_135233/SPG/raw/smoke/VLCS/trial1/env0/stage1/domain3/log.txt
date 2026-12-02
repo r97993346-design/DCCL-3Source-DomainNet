@@ -1,0 +1,45 @@
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    VLCS_CoOp
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  2,626
+# val      656
+# test     656
+---------  ---------------
+Loading CLIP (backbone: ViT-B/16)...
+Building custom CLIP...
+Initial context: "a photo of a"
+Number of context words (tokens): 4
+Turning off gradients in both the image and the text encoder...
+Parameters to be updated: ['prompt_learner.ctx']
+Loading evaluator: Classification
+No checkpoint found, train from scratch
+Initialize tensorboard (log_dir=/root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain3/tensorboard)
+epoch [1/1] batch [10/82] time 0.043 (0.243) data 0.000 (0.047) loss 0.6011 (0.7955) acc 71.8750 (68.4375) lr 1.0000e-05 eta 0:00:17
+epoch [1/1] batch [20/82] time 0.034 (0.139) data 0.000 (0.024) loss 0.8062 (0.7614) acc 62.5000 (69.6875) lr 1.0000e-05 eta 0:00:08
+epoch [1/1] batch [30/82] time 0.033 (0.104) data 0.000 (0.016) loss 0.8213 (0.7609) acc 68.7500 (70.0000) lr 1.0000e-05 eta 0:00:05
+epoch [1/1] batch [40/82] time 0.039 (0.087) data 0.001 (0.012) loss 1.1670 (0.7907) acc 65.6250 (69.9219) lr 1.0000e-05 eta 0:00:03
+epoch [1/1] batch [50/82] time 0.031 (0.077) data 0.001 (0.010) loss 0.7041 (0.7724) acc 75.0000 (71.1250) lr 1.0000e-05 eta 0:00:02
+epoch [1/1] batch [60/82] time 0.039 (0.070) data 0.001 (0.009) loss 1.0469 (0.7687) acc 68.7500 (71.4583) lr 1.0000e-05 eta 0:00:01
+epoch [1/1] batch [70/82] time 0.034 (0.066) data 0.000 (0.008) loss 0.5850 (0.7502) acc 84.3750 (72.4554) lr 1.0000e-05 eta 0:00:00
+epoch [1/1] batch [80/82] time 0.075 (0.066) data 0.000 (0.009) loss 0.7520 (0.7500) acc 68.7500 (72.4219) lr 1.0000e-05 eta 0:00:00
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 523
+* accuracy: 79.7%
+* error: 20.3%
+* macro_f1: 75.0%
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain3/prompt_learner/model-best.pth.tar
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage1/domain3/prompt_learner/model.pth.tar-1
