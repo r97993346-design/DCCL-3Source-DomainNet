@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.argv[1:2] = ['TerraIncognita']
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'terra_causal_search'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'terra_high_weight_search'))
 import core
 from officehome_gate import check as check_officehome
 
@@ -21,7 +21,7 @@ DATASETS=('TerraIncognita',)
 METRICS=('source_val','iid','test_in','test_out')
 WEIGHTS={f'T{i}':('TerraIncognita',s,cov) for i,(s,cov) in
          enumerate(((.5,20.),(5.,5.),(5.,10.),(5.,20.)),6)}
-CASES={case:(ds,dict(cipt_s_uniform_weight=s,cipt_condcov_weight=cov))
+CASES={case:(ds,dict(cipt_s_uniform_weight=s,cipt_condcov_weight=cov,ind_grad_steps=p.EVAL_STEPS))
        for case,(ds,s,cov) in WEIGHTS.items()}
 core.ROOT=p.OUTPUT=runner.OUTPUT=ROOT
 runner.GPU_FOR_DATASET={DATASETS[0]:GPU}
@@ -38,9 +38,10 @@ def prepare():
     baseline=p.read_json(SOURCE/'config.json')
     protocol=p.read_json(SOURCE/'protocol.json')
     seeds=[p.seed_for(DATASETS[0],i) for i in range(4)]
-    assert protocol['fixed_args']==p.FIXED_ARGS
+    assert dict(protocol['fixed_args'],steps=5001,checkpoint_freq=300)==p.FIXED_ARGS
     assert protocol['fold_seeds']==seeds
-    assert protocol['gradient_steps']==p.EVAL_STEPS==baseline['ind_grad_steps']
+    assert protocol['gradient_steps']==baseline['ind_grad_steps']
+    assert p.EVAL_STEPS==[*range(0,5001,300),5000] and len(p.EVAL_STEPS)==18
     assert protocol['selection']=='earliest_max_source_val' and protocol['eval_cache']
     assert all(baseline[k]==v for k,v in dict(
         cipt_e_cls_weight=1.,cipt_env_constraint='none',cipt_env_loss_weight=0.,
@@ -57,16 +58,19 @@ def prepare():
         assert {k for k in cfg if cfg[k]!=baseline[k]} <= set(overrides)
         path=folder/'config.json'
         if path.exists():
-            assert p.read_json(path)==cfg
-        else:
-            p.write_json(path,cfg)
+            existing=p.read_json(path)
+            assert dict(existing,ind_grad_steps=p.EVAL_STEPS)==cfg
+        p.write_json(path,cfg)
     updated=dict(protocol,gpu=GPU,order=list(CASES),cases=CASES,
                  original_protocol_commit=(SOURCE/'source_commit.txt').read_text().strip(),
                  dependency='GPU0 OfficeHome S0.5 CC7 and S0.5 CC10, four folds each, controller and training exited',
                  original_terra_output=str(ORIGINAL),
-                 approved_config_changes=['cipt_s_uniform_weight','cipt_condcov_weight'],
-                 differences=['GPU1 to GPU0', 'S and CondCov weights', 'OfficeHome completion gate'],
-                 diagnostic_last_step=4999)
+                 approved_config_changes=['cipt_s_uniform_weight','cipt_condcov_weight','ind_grad_steps'],
+                 differences=['GPU1 to GPU0', 'S and CondCov weights', 'OfficeHome completion gate', '5001 updates, check300, diagnostics300'],
+                 diagnostic_last_step=5000,fixed_args=dict(p.FIXED_ARGS),
+                 gradient_steps=p.EVAL_STEPS,evaluation_steps=p.EVAL_STEPS,evaluations_per_fold=18,
+                 scheduler=dict(initial_lr=2e-5,eta_min=0,total_updates=5001),
+                 historical_control_note='Auxiliary reselection from 5000-update/check100 history. Final old step4999 substituted for unavailable step5000. Cosine horizon differs.')
     p.write_json(ROOT/'protocol.json',updated)
     return baseline
 
@@ -75,11 +79,11 @@ def report():
     rows=[]
     folds=[]
     dataset=DATASETS[0]
-    reference=p.read_json(ORIGINAL/dataset/'trials'/'T0'/'result.json')
+    reference=p.read_json(ROOT/'historical_check300/T0/result.json')
     for i in range(10):
         case=f'T{i}'
         trial_root=(ORIGINAL if i<6 else ROOT)/dataset/'trials'/case
-        path=trial_root/'result.json'
+        path=(ROOT/'historical_check300'/case/'result.json') if i<6 else trial_root/'result.json'
         if not path.is_file():
             continue
         result=p.read_json(path)
@@ -87,13 +91,18 @@ def report():
             continue
         cfg=p.read_json(trial_root/'config.json')
         rows.append(dict(case=case,s_weight=cfg['cipt_s_uniform_weight'],
-            condcov_weight=cfg['cipt_condcov_weight'], **{k:result[k] for k in METRICS},
+            condcov_weight=cfg['cipt_condcov_weight'],
+            auxiliary_historical_control=i<6,actual_updates=5000 if i<6 else 5001,
+            cosine_t_max=5000 if i<6 else 5001,selection_check=300,
+            final_available_step=4999 if i<6 else 5000,
+            **{k:result[k] for k in METRICS},
             **{k+'_delta_pp_vs_T0':100*(result[k]-reference[k]) if reference else None for k in METRICS}))
         for f in result['folds']:
             folds.append(dict(case=case,domain=f['domain'],seed=f['seed'],checkpoint=f['selected_step'],
+                              auxiliary_historical_control=i<6,actual_updates=5000 if i<6 else 5001,
                               **{k:f[k] for k in METRICS}))
-    p.write_csv(ROOT/'comparison.csv',rows,['case','s_weight','condcov_weight',*METRICS,*[k+'_delta_pp_vs_T0' for k in METRICS]])
-    p.write_csv(ROOT/'folds_comparison.csv',folds,['case','domain','seed','checkpoint',*METRICS])
+    p.write_csv(ROOT/'comparison.csv',rows,['case','s_weight','condcov_weight','auxiliary_historical_control','actual_updates','cosine_t_max','selection_check','final_available_step',*METRICS,*[k+'_delta_pp_vs_T0' for k in METRICS]])
+    p.write_csv(ROOT/'folds_comparison.csv',folds,['case','domain','seed','checkpoint','auxiliary_historical_control','actual_updates',*METRICS])
     return len(rows)
 
 

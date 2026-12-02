@@ -13,7 +13,7 @@ from run import DATASETS, NAME, ORIGINAL, ROOT, report
 BRANCH = "results/" + NAME
 REMOTE = "git@github.com:r97993346-design/DCCL-3Source-DomainNet.git"
 WORK = ROOT / ".github-sync"
-TOP = {"startup_gate.json","history_audit.json", "comparison.csv","folds_comparison.csv","sampling_audit.json","source_diff.patch","preflight.json", "best_target_iid.json", "validation_error.json", "preflight.json", "recovery_inventory.json", "negative_regression.json", "offline_regression.json", "recovery_records.jsonl", "validation_error.json", "repair_handoff.completed.json", "protocol.json", "snapshot.json", "fixed_trials.json", "search_space.json",
+TOP = {"historical_check300_summary.csv","historical_check300_folds.csv","historical_check300_audit.json","protocol_regression.json","startup_gate.json","history_audit.json", "comparison.csv","folds_comparison.csv","sampling_audit.json","source_diff.patch","preflight.json", "best_target_iid.json", "validation_error.json", "preflight.json", "recovery_inventory.json", "negative_regression.json", "offline_regression.json", "recovery_records.jsonl", "validation_error.json", "repair_handoff.completed.json", "protocol.json", "snapshot.json", "fixed_trials.json", "search_space.json",
        "trials_summary.csv", "folds_summary.csv", "best_source_val.json", "best_iid.json",
        "best_test_out.json", "target_reached.json", "status.json", "controller.log", "pareto_front.csv", "pareto_front.json", "best_worst_fold_source_val.json", "decision_log.md", "parameter_sensitivity.json", "next_stage_analysis.md"}
 TRIAL = {"loss_breakdown.jsonl", "protocol.json","source_commit.txt", "config.json", "result.json", "results.jsonl", "learning_rates.jsonl",
@@ -36,7 +36,7 @@ def publish():
         if ref:
             git("fetch", "origin", BRANCH)
             git("reset", "--hard", "FETCH_HEAD")
-    for src in [*(ROOT / name for name in TOP), *(ROOT / "reference").rglob("*"), *(path for ds in DATASETS for path in (ROOT / ds / "trials").rglob("*"))]:
+    for src in [*(ROOT / name for name in TOP), *(ROOT / "reference").rglob("*"), *(ROOT / "historical_check300").rglob("*"), *(path for ds in DATASETS for path in (ROOT / ds / "trials").rglob("*"))]:
         if not src.is_file() or src.is_symlink():
             continue
         rel = src.relative_to(ROOT)
