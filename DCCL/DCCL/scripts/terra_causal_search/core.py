@@ -19,17 +19,17 @@ WORKERS = 4
 p.DATASETS["TerraIncognita"] = (("L100","L38","L43","L46"), .58, "terra_incognita_fixed")
 p.DATA = Path('/home/hooasia/lgg/data/repro_dccl_data')
 p.CLIP = Path('/home/hooasia/.cache/clip/ViT-B-16.pt')
-p.STEPS=5000
-p.CHECK=100
-p.EVAL_STEPS=[*range(0,5000,100),4999]
-p.FIXED_ARGS.update(num_workers=WORKERS, eval_num_workers=0,steps=5000,checkpoint_freq=100)
+p.STEPS=5001
+p.CHECK=300
+p.EVAL_STEPS=[*range(0,5001,300),5000]
+p.FIXED_ARGS.update(num_workers=WORKERS, eval_num_workers=0,steps=5001,checkpoint_freq=300)
 p.PROTOCOL_ARGS.update(p.FIXED_ARGS,cipt_cache_eval_visual=True)
 p.OUTPUT = runner.OUTPUT = ROOT
 runner.PAUSE = ROOT / "pause.request"
 runner.GPU_FOR_DATASET = {DATASET: GPU}
 runner.ACTIVE_GPU = {GPU: 0}
 LR = 2e-5
-p.LR_POLICY = dict(name="CosineAnnealingLR", initial_lr=LR, eta_min=0, t_max=5000, timing="Adam then scheduler")
+p.LR_POLICY = dict(name="CosineAnnealingLR", initial_lr=LR, eta_min=0, t_max=5001, timing="Adam then scheduler")
 
 def hp(params):
     return dict(p.fixed_hparams(), lr=LR, cipt_lr_schedule="cosine",
@@ -42,7 +42,7 @@ def hp(params):
 p.hparams_for = runner.hparams_for = hp
 original_command = p.command
 def command(*args, **kw):
-    cmd = original_command(*args, updates=5000, **kw)
+    cmd = original_command(*args, updates=5001, **kw)
     cmd[3] = "scripts/terra_causal_search/instrument.py"
     return [*cmd, "--cipt_cache_eval_visual"]
 runner.command = command
@@ -93,8 +93,8 @@ def validate(rows, dataset, fold, params):
     selected = max(rows,key=lambda r:r["train_out"])
     return dict(fold=fold,domain=p.DATASETS[dataset][0][fold],seed=p.seed_for(dataset,fold),
                 selected_step=selected["step"], source_val=selected["train_out"], iid=selected["test_in"],
-                test_in=selected["test_in"],test_out=selected["test_out"],updates=5000,scheduler_updates=5000,
-                actual_lr=p.cosine_lr(selected["step"],LR,5000), initial_lr=LR, final_scheduler_lr=0.,
+                test_in=selected["test_in"],test_out=selected["test_out"],updates=5001,scheduler_updates=5001,
+                actual_lr=p.cosine_lr(selected["step"],LR,5001), initial_lr=LR, final_scheduler_lr=0.,
                 losses={k:v for k,v in selected.items() if k.startswith(("loss_","weighted_","weight_"))},
                 code_commit=p.git("rev-parse","HEAD"))
 
@@ -111,12 +111,12 @@ def read_attempt(attempt,dataset,fold,params,*,updates=p.STEPS):
         expect(f"trace[{index}].step",row.get("step"),index)
         expect(f"trace[{index}].optimizer_updates",row.get("optimizer_updates"),index+1)
         expect(f"trace[{index}].scheduler_updates",row.get("scheduler_updates"),index+1)
-        expect_lr(f"trace[{index}].lr_used",row.get("lr_used"),p.cosine_lr(index,LR,5000))
-        expect_lr(f"trace[{index}].lr_after_scheduler",row.get("lr_after_scheduler"),p.cosine_lr(index+1,LR,5000))
+        expect_lr(f"trace[{index}].lr_used",row.get("lr_used"),p.cosine_lr(index,LR,5001))
+        expect_lr(f"trace[{index}].lr_after_scheduler",row.get("lr_after_scheduler"),p.cosine_lr(index+1,LR,5001))
     expect("final scheduler LR",trace[-1]["lr_after_scheduler"],0.)
     console=(attempt/"console.log").read_text()
     expect("prompt length telemetry","PROMPT_CONTEXT_LENGTH 4" in console,True)
-    expect("scheduler audit completion","ADAM_UPDATES 5000 COSINE_UPDATES 5000 FINAL_LR 0.0" in console,True)
+    expect("scheduler audit completion","ADAM_UPDATES 5001 COSINE_UPDATES 5001 FINAL_LR 0.0" in console,True)
     return dict(result,last_adam_lr=trace[-1]["lr_used"],log=str(logs[0]),learning_rates=str(attempt/"learning_rates.jsonl"),
                 elapsed_seconds=float((attempt/"elapsed_seconds").read_text()))
 runner.read_attempt = read_attempt

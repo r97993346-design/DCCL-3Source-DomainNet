@@ -19,7 +19,7 @@ destination = Path(sys.argv[1])
 args = sys.argv[2:]
 config = json.loads(Path(args[1]).read_text())
 initial = 2e-5
-updates = 5000
+updates = 5001
 adam = scheduled = 0
 optimizer_seen = None
 used_lr = None

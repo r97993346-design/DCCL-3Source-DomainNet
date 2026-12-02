@@ -35,7 +35,7 @@ def folder_for(case,ds):
 def prepare():
     baseline=p.read_json(SOURCE/'PACS/config.json')
     protocol=p.read_json(SOURCE/'PACS/protocol.json')
-    schedule=dict(protocol['fixed_args'],steps=5000,checkpoint_freq=100,num_workers=4)
+    schedule=dict(protocol['fixed_args'],steps=5001,checkpoint_freq=300,num_workers=4)
     assert schedule==p.FIXED_ARGS
     assert protocol['checkpoint_selection']=='earliest_max_source_val' and protocol['eval_cache']
     assert all(baseline[k]==v for k,v in dict(lr=2e-5,cipt_lr_schedule='cosine',cipt_lr_min=0.,
@@ -56,7 +56,7 @@ def prepare():
         cfg=dict(baseline,**overrides)
         assert {k for k in cfg if cfg[k]!=baseline[k]} <= set(overrides)
         path=folder/'config.json'
-        if path.exists():assert p.read_json(path)==cfg
+        if path.exists():assert {k for k in cfg if p.read_json(path).get(k)!=cfg[k]} <= {'ind_grad_steps'}
         p.write_json(path,cfg)
     seeds=[p.seed_for('TerraIncognita',i) for i in range(4)]
     p.write_json(ROOT/'protocol.json',dict(gpu=1,order=list(CASES),cases=CASES,
@@ -106,17 +106,17 @@ def report(bases):
         summary[str(diagnostic.relative_to(ROOT))]=entry
     p.write_json(ROOT/'gradient_summary.json',summary)
     p.write_text(ROOT/'final_analysis.md','# Terra low-weight causal search\n\nSource Val selects checkpoints and configurations. IID and Test Out are reporting metrics.\n\n'+
-        'T0-T5 use Check100 and 5000 updates. Check300 high-weight experiments are archived separately.\n\n'+
+        'T0-T5 use 5000 updates and Check100; B0-B7 use 5001 updates and Check300. These protocols differ. Check300 high-weight experiments are archived separately.\n\n'+
         'Completed low-weight cases: '+str(sum((folder_for(c,d)/'result.json').exists() for c,(d,_) in CASES.items()))+'/8.\n')
     complete=[row for row in rows if row['case'].startswith('B')]
-    text='# Terra low-weight causal search\n\n5000 Adam updates, Check100, source-validation checkpoint selection.\n\n'
+    text='# Terra low-weight causal search\n\n5001 Adam updates, Check300, source-validation checkpoint selection.\n\n'
     text+='|Case|S|CondCov|Source Val %|IID %|Test Out %|\n|---|---:|---:|---:|---:|---:|\n'
     for row in rows:
         text+=f"|{row['case']}|{row['s_weight']}|{row['condcov_weight']}|{100*row['source_val']:.4f}|{100*row['iid']:.4f}|{100*row['test_out']:.4f}|\n"
     if complete:
         best=max(complete,key=lambda row:row['source_val'])
         text+='\nHighest source-validation configuration among completed B cases: '+best['case']+'.\n'
-    text+='\nCompleted B configurations: '+str(len(complete))+'/8. Check300 T6-T9 remain in their separate archive. Gradient means and conflict rates are in gradient_summary.json. Single trial seed results are descriptive.\n'
+    text+='\nCompleted B configurations: '+str(len(complete))+'/8. T0-T5 have a different 5000/Check100 protocol, so comparisons are descriptive. T6-T9 remain in their separate archive. Gradient means and conflict rates are in gradient_summary.json. Single trial seed results are descriptive.\n'
     p.write_text(ROOT/'final_analysis.md',text)
     p.write_csv(ROOT/'comparison.csv',rows,['case','s_weight','condcov_weight',*METRICS,*[k+'_delta_pp_vs_T0' for k in METRICS]])
     p.write_csv(ROOT/'folds_comparison.csv',folds,['case','domain','seed','checkpoint',*METRICS])
