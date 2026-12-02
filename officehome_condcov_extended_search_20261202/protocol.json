@@ -1,0 +1,81 @@
+{
+  "gpu": 0,
+  "order": [
+    "OH-CC8",
+    "OH-CC15",
+    "OH-CC20"
+  ],
+  "cases": {
+    "OH-CC8": [
+      "OfficeHome",
+      {
+        "cipt_s_uniform_weight": 0.5,
+        "cipt_condcov_weight": 8.0,
+        "cipt_env_constraint": "none",
+        "cipt_env_loss_weight": 0.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0
+      }
+    ],
+    "OH-CC15": [
+      "OfficeHome",
+      {
+        "cipt_s_uniform_weight": 0.5,
+        "cipt_condcov_weight": 15.0,
+        "cipt_env_constraint": "none",
+        "cipt_env_loss_weight": 0.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0
+      }
+    ],
+    "OH-CC20": [
+      "OfficeHome",
+      {
+        "cipt_s_uniform_weight": 0.5,
+        "cipt_condcov_weight": 20.0,
+        "cipt_env_constraint": "none",
+        "cipt_env_loss_weight": 0.0,
+        "cipt_use_contrastive": false,
+        "cipt_causal_contrastive_weight": 0.0,
+        "cipt_contrastive_weight": 0.0
+      }
+    ]
+  },
+  "active_losses": [
+    "e_cls",
+    "s_uniform",
+    "condcov"
+  ],
+  "startup_gate": "MemAvailable>10GB and no GPU0 compute processes",
+  "evaluation_cache": true,
+  "selection": "earliest_max_source_val",
+  "num_workers": 4,
+  "eval_num_workers": 0,
+  "minimum_available_ram_bytes": 10000000000,
+  "fixed_args": {
+    "OfficeHome": {
+      "algorithm": "CIPTDCCL",
+      "source_sampling": "domain_balanced",
+      "steps": 5001,
+      "checkpoint_freq": 300,
+      "trial_seed": 1,
+      "hparams_seed": 0,
+      "holdout_fraction": 0.2,
+      "aug": 0.0,
+      "evalmode": "all",
+      "num_workers": 4,
+      "eval_num_workers": 0,
+      "model_save": 0
+    }
+  },
+  "seeds": {
+    "OfficeHome": [
+      1892989228,
+      846366325,
+      1343141770,
+      728627790
+    ]
+  }
+}
