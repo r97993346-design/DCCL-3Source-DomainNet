@@ -98,6 +98,8 @@ if opts.smoke:
         self.debug=True
         for _,loader,_ in self.eval_meta:
             loader['batch_size']=8
+            if len(loader['dataset'])>8:
+                loader['dataset']=torch.utils.data.Subset(loader['dataset'],range(8))
         return original_evaluate(self,*a,**kw)
     Evaluator.evaluate=evaluate
 args=[str(CODE/'train_all.py'),f'{opts.dataset}_random_linear_env{opts.fold}',str(config),
