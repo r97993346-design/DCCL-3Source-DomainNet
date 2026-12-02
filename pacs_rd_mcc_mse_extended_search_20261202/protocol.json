@@ -1,0 +1,139 @@
+{
+  "gpu": 0,
+  "order": [
+    "R06",
+    "R07",
+    "R08",
+    "M07",
+    "M08",
+    "C01"
+  ],
+  "cases": {
+    "R06": [
+      "relative_distance",
+      5.0
+    ],
+    "R07": [
+      "relative_distance",
+      7.0
+    ],
+    "R08": [
+      "relative_distance",
+      10.0
+    ],
+    "M07": [
+      "mcc",
+      22.0
+    ],
+    "M08": [
+      "mcc",
+      18.0
+    ],
+    "C01": [
+      "center_mse",
+      3.0
+    ]
+  },
+  "fixed_args": {
+    "algorithm": "CIPTDCCL",
+    "source_sampling": "domain_balanced",
+    "steps": 5001,
+    "checkpoint_freq": 300,
+    "trial_seed": 1,
+    "hparams_seed": 0,
+    "holdout_fraction": 0.2,
+    "aug": 0.0,
+    "evalmode": "all",
+    "num_workers": 4,
+    "eval_num_workers": 0,
+    "model_save": 0
+  },
+  "cosine_T_max": 5001,
+  "diagnostic_steps": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000,
+    2100,
+    2200,
+    2300,
+    2400,
+    2500,
+    2600,
+    2700,
+    2800,
+    2900,
+    3000,
+    3100,
+    3200,
+    3300,
+    3400,
+    3500,
+    3600,
+    3700,
+    3800,
+    3900,
+    4000,
+    4100,
+    4200,
+    4300,
+    4400,
+    4500,
+    4600,
+    4700,
+    4800,
+    4900,
+    5000
+  ],
+  "eval_steps": [
+    0,
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000,
+    3300,
+    3600,
+    3900,
+    4200,
+    4500,
+    4800,
+    5000
+  ],
+  "training_seeds": [
+    280998037,
+    1975502969,
+    683537036,
+    990940125
+  ],
+  "dependency": "/media/hooasia/data/outputs/officehome_condcov_extended_search_20261202",
+  "minimum_available_ram_bytes": 10000000000,
+  "selection": "earliest_max_source_val",
+  "center_mse": "existing template_alignment_loss(mode=center_mse), unnormalized mean of unit texts",
+  "configuration_changes": [
+    "environment route and weight",
+    "observation-only diagnostics every100"
+  ]
+}
