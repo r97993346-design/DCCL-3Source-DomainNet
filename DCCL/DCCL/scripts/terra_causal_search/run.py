@@ -101,7 +101,7 @@ def report(bases):
                 entry['cosines'][group][pair]=dict(mean=sum(valid)/len(valid) if valid else None,conflict_rate=sum(x<0 for x in valid)/len(valid) if valid else None,valid_records=len(valid))
             entry['ratios'][group]={}
             for key in ('S_over_E','CondCov_over_E'):
-                valid=[x['ratios'][group][key] for x in records if x['ratios'][group][key] is not None]
+                valid=[x.get('ratios',{}).get(group,{}).get(key) for x in records if x.get('ratios',{}).get(group,{}).get(key) is not None]
                 entry['ratios'][group][key]=sum(valid)/len(valid) if valid else None
         summary[str(diagnostic.relative_to(ROOT))]=entry
     p.write_json(ROOT/'gradient_summary.json',summary)
