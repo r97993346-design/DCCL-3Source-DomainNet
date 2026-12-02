@@ -9,14 +9,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'oh_condcov_search'))
 import core
 
 p, runner = core.p, core.runner
-NAME='officehome_high_condcov_search_20261202'
+NAME='officehome_condcov_extended_search_20261202'
 ROOT=Path('/media/hooasia/data/outputs')/NAME
 SOURCE=ROOT/'reference'
 PRIOR=ROOT.parent/'officehome_condcov_weight_search_20261130'
 DATASETS=('OfficeHome',)
 METRICS=('source_val','iid','test_in','test_out')
 BASELINE={'OfficeHome':('Full Trial 5',)}
-WEIGHTS={'OH-S05-CC7':('OfficeHome',.5,7.),'OH-S05-CC10':('OfficeHome',.5,10.)}
+WEIGHTS={'OH-CC8':('OfficeHome',.5,8.),'OH-CC15':('OfficeHome',.5,15.),'OH-CC20':('OfficeHome',.5,20.)}
 CASES={case:(ds,dict(cipt_s_uniform_weight=s,cipt_condcov_weight=cov,
           cipt_env_constraint='none',cipt_env_loss_weight=0.,
           cipt_use_contrastive=False,cipt_causal_contrastive_weight=0.,
@@ -61,11 +61,23 @@ def prepare():
         if path.exists():assert p.read_json(path)==cfg
         p.write_json(path,cfg)
     p.write_json(ROOT/'protocol.json',dict(gpu=0,order=list(CASES),cases=CASES,
-         active_losses=['e_cls','s_uniform','condcov'], startup_gate='system_ram_only',evaluation_cache=True,selection='earliest_max_source_val',
+         active_losses=['e_cls','s_uniform','condcov'], startup_gate='MemAvailable>10GB and no GPU0 compute processes',evaluation_cache=True,selection='earliest_max_source_val',
          num_workers=4,eval_num_workers=0,minimum_available_ram_bytes=10_000_000_000,
          fixed_args={ds:dict(bases[ds][1]['fixed_args'],num_workers=4) for ds in DATASETS},
          seeds={ds:bases[ds][1]['seeds'] for ds in DATASETS}))
     return bases
+
+def history_info(label):
+    if label in CASES:
+        return dict(s_weight=.5,condcov_weight=CASES[label][1]['cipt_condcov_weight'],
+                    protocol_note='Identical CC7/CC10 protocol; only CondCov changed; extra gradient diagnostics disabled in original')
+    if label.startswith('OH-S05-CC'):
+        return dict(s_weight=.5,condcov_weight=float(label.split('CC')[-1]),
+                    protocol_note='Exact protocol reference; extra gradient diagnostics disabled')
+    if label.startswith('OH-CC'):
+        return dict(s_weight=2.,condcov_weight=float(label.split('CC')[-1]),
+                    protocol_note='Historical S=2 differs from this round S=0.5')
+    return dict(s_weight=1.,condcov_weight=5.,protocol_note='Historical Full Trial5: RD=2 and CL=0.05; not a pure CondCov-only control')
 
 def report(bases):
     rows=[]
@@ -73,20 +85,27 @@ def report(bases):
     for ds in DATASETS:
         baseline=bases[ds][2]
         relevant=[(BASELINE[ds][0],baseline)]
+        history=[(PRIOR,('OH-CC2','OH-CC3','OH-CC5')),
+                 (ROOT.parent/'officehome_high_condcov_search_20261202',('OH-S05-CC7','OH-S05-CC10'))]
+        for parent,names in history:
+            for label in names:
+                path=parent/ds/'trials'/label/'result.json'
+                if path.is_file():relevant.append((label,p.read_json(path)))
         for name,(dataset,_) in CASES.items():
             result=folder_for(name,dataset)/'result.json'
             if ds==dataset and result.exists():
                 relevant.append((name,p.read_json(result)))
         for label,result in relevant:
-            rows.append(dict(dataset=ds,case=label,**{k:result[k] for k in METRICS},
+            info=history_info(label)
+            rows.append(dict(dataset=ds,case=label,**info,**{k:result[k] for k in METRICS},
                              **{k+'_delta_pp':100*(result[k]-baseline[k]) for k in METRICS}))
             for f in result['folds']:
                 original=baseline['folds'][f['fold']]
-                folds.append(dict(dataset=ds,case=label,domain=f['domain'],seed=f['seed'],step=f['selected_step'],
+                folds.append(dict(dataset=ds,case=label,**info,domain=f['domain'],seed=f['seed'],step=f['selected_step'],
                     **{k:f[k] for k in METRICS},**{k+'_delta_pp':100*(f[k]-original[k]) for k in METRICS}))
     fields=[*METRICS,*[k+'_delta_pp' for k in METRICS]]
-    p.write_csv(ROOT/'comparison.csv',rows,['dataset','case',*fields])
-    p.write_csv(ROOT/'folds_comparison.csv',folds,['dataset','case','domain','seed','step',*fields])
+    p.write_csv(ROOT/'comparison.csv',rows,['dataset','case','s_weight','condcov_weight','protocol_note',*fields])
+    p.write_csv(ROOT/'folds_comparison.csv',folds,['dataset','case','s_weight','condcov_weight','protocol_note','domain','seed','step',*fields])
 
 def run():
     with (ROOT/'ablation.lock').open('a') as lock:
@@ -138,7 +157,7 @@ def run():
             p.write_json(folder/'result.json',p.summarize(folds))
             report(bases)
             status('case_complete',case=case,dataset=ds)
-        status('stopped',completed_cases=list(CASES),completed_folds=8)
+        status('stopped',completed_cases=list(CASES),completed_folds=12)
 
 if __name__=='__main__':
     if len(sys.argv)>2 and sys.argv[2]=='prepare':

@@ -134,8 +134,24 @@ def start_attempt(attempt, dataset, fold, number, config, gpu, env, lock_fd):
         "mv elapsed_seconds.tmp elapsed_seconds",
         'printf "%s\\n" "$rc" > exit_code.tmp',
         "mv exit_code.tmp exit_code", 'exit "$rc"']) + "\n")
-    while (available_kib := runner.available_ram_kib()) * 1024 <= 10_000_000_000:
-        p.write_json(ROOT/"status.json",dict(state="waiting_for_ram",dataset=dataset,trial=number,fold=fold,gpu=gpu,available_ram_bytes=available_kib*1024))
+    while True:
+        available_kib=runner.available_ram_kib()
+        query=subprocess.run(['nvidia-smi','--query-compute-apps=gpu_uuid,pid','--format=csv,noheader'],
+                             capture_output=True,text=True,timeout=15)
+        if query.returncode:
+            p.write_json(ROOT/'status.json',dict(state='waiting_for_gpu_query',gpu=gpu,
+                         controller_pid=__import__('os').getpid()))
+            time.sleep(15)
+            continue
+        blockers=[]
+        for line in query.stdout.splitlines():
+            parts=[x.strip() for x in line.split(',')]
+            if len(parts)==2 and parts[0]==env['CUDA_VISIBLE_DEVICES']:
+                blockers.append(int(parts[1]))
+        if available_kib*1024>10_000_000_000 and not blockers:break
+        p.write_json(ROOT/'status.json',dict(state='waiting_for_resources',dataset=dataset,
+                     trial=number,fold=fold,gpu=gpu,available_ram_bytes=available_kib*1024,
+                     blocking_gpu_pids=blockers,controller_pid=__import__('os').getpid()))
         time.sleep(15)
     # Run relative training entrypoints from CODE while emitting exit markers in attempt.
     shell = wrapper.read_text().replace(shlex.join(args), "(cd " + shlex.quote(str(CODE)) + " && " + shlex.join(args) + ")")
