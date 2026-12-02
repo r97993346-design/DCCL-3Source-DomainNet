@@ -1,24 +1,22 @@
 import fcntl
 import json
 import os
-import sqlite3
-import time
 import sys
 from pathlib import Path
 
-sys.argv[1:2] = ['PACS']
+sys.argv[1:2] = ['OfficeHome']
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'oh_condcov_search'))
 import core
 
 p, runner = core.p, core.runner
-NAME='officehome_condcov_weight_search_20261130'
+NAME='officehome_high_condcov_search_20261202'
 ROOT=Path('/media/hooasia/data/outputs')/NAME
 SOURCE=ROOT/'reference'
-PACS=ROOT.parent/'condcov_rd_crossdomain_cosine2e5_prompt4_final_motpe_20261128'/'PACS'
+PRIOR=ROOT.parent/'officehome_condcov_weight_search_20261130'
 DATASETS=('OfficeHome',)
 METRICS=('source_val','iid','test_in','test_out')
 BASELINE={'OfficeHome':('Full Trial 5',)}
-WEIGHTS={'OH-CC2':('OfficeHome',2.,2.),'OH-CC3':('OfficeHome',2.,3.),'OH-CC5':('OfficeHome',2.,5.)}
+WEIGHTS={'OH-S05-CC7':('OfficeHome',.5,7.),'OH-S05-CC10':('OfficeHome',.5,10.)}
 CASES={case:(ds,dict(cipt_s_uniform_weight=s,cipt_condcov_weight=cov,
           cipt_env_constraint='none',cipt_env_loss_weight=0.,
           cipt_use_contrastive=False,cipt_causal_contrastive_weight=0.,
@@ -26,7 +24,7 @@ CASES={case:(ds,dict(cipt_s_uniform_weight=s,cipt_condcov_weight=cov,
 core.ROOT=runner.OUTPUT=ROOT
 
 def status(state,**fields):
-    p.write_json(ROOT/'status.json',dict(state=state,gpu=1,controller_pid=os.getpid(),**fields))
+    p.write_json(ROOT/'status.json',dict(state=state,gpu=0,controller_pid=os.getpid(),**fields))
     (ROOT/'sync.request').touch()
 
 def folder_for(case,ds):
@@ -53,13 +51,17 @@ def prepare():
         folder.mkdir(parents=True,exist_ok=True)
         baseline=bases[ds][0]
         cfg=dict(baseline,**overrides)
+        control=p.read_json(PRIOR/ds/'trials'/'OH-CC5'/'config.json')
+        assert cfg==dict(control,cipt_s_uniform_weight=overrides['cipt_s_uniform_weight'],
+                         cipt_condcov_weight=overrides['cipt_condcov_weight'])
+        assert not cfg['cipt_use_ind'] and not cfg['cipt_use_tda'] and not cfg['ind_grad_steps']
         assert all(cfg[k]==v for k,v in overrides.items())
         assert {k for k in cfg if cfg[k]!=baseline[k]} <= set(overrides)
         path=folder/'config.json'
         if path.exists():assert p.read_json(path)==cfg
         p.write_json(path,cfg)
-    p.write_json(ROOT/'protocol.json',dict(gpu=1,order=list(CASES),cases=CASES,
-         active_losses=['e_cls','s_uniform','condcov'], start_after_pacs_trial=34,evaluation_cache=True,selection='earliest_max_source_val',
+    p.write_json(ROOT/'protocol.json',dict(gpu=0,order=list(CASES),cases=CASES,
+         active_losses=['e_cls','s_uniform','condcov'], startup_gate='system_ram_only',evaluation_cache=True,selection='earliest_max_source_val',
          num_workers=4,eval_num_workers=0,minimum_available_ram_bytes=10_000_000_000,
          fixed_args={ds:dict(bases[ds][1]['fixed_args'],num_workers=4) for ds in DATASETS},
          seeds={ds:bases[ds][1]['seeds'] for ds in DATASETS}))
@@ -86,45 +88,12 @@ def report(bases):
     p.write_csv(ROOT/'comparison.csv',rows,['dataset','case',*fields])
     p.write_csv(ROOT/'folds_comparison.csv',folds,['dataset','case','domain','seed','step',*fields])
 
-def wait_for_pacs():
-    trial=PACS/'PACS/trials/trial_034'
-    db=PACS/'study.sqlite3'
-    while True:
-        state=p.read_json(PACS/'status.json')
-        with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True,timeout=10) as conn:
-            rows=conn.execute('SELECT number,state FROM trials WHERE number>=34 ORDER BY number').fetchall()
-        folds=[i for i in range(4) if (trial/f'fold_{i}.json').is_file()]
-        available=runner.available_ram_kib()*1024
-        pid=state.get('controller_pid')
-        try:
-            cmd=Path(f'/proc/{pid}/cmdline').read_bytes()
-        except FileNotFoundError:
-            cmd=b''
-        live=b'scripts/final_motpe/run.py' in cmd and b'PACS' in cmd
-        stopped=state.get('state') in ('PAUSED','TARGET_REACHED','SEARCH_SPACE_EXHAUSTED')
-        complete=rows==[(34,'COMPLETE')] and len(folds)==4 and (trial/'result.json').is_file()
-        if complete and stopped and not live and (PACS/'pause.request').is_file():
-            with (PACS/'controller.lock').open('rb') as lock:
-                try:
-                    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-                except BlockingIOError:
-                    pass
-                else:
-                    if available>10_000_000_000:
-                        p.write_json(ROOT/'startup_gate.json',dict(pacs_trial=34,
-                            pacs_state=state['state'],pacs_folds=folds,available_ram_bytes=available))
-                        return
-        status('waiting_for_pacs_or_ram',pacs_trial=34,pacs_state=state.get('state'),
-               pacs_folds=folds,pacs_rows=rows,pacs_controller_alive=live,available_ram_bytes=available)
-        time.sleep(15)
-
 def run():
     with (ROOT/'ablation.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         bases=prepare()
         report(bases)
-        wait_for_pacs()
-        gpu=runner.gpu_uuids()[1]
+        gpu=runner.gpu_uuids()[0]
         for number,(case,(ds,_)) in enumerate(CASES.items(),1):
             base_protocol=bases[ds][1]
             p.FIXED_ARGS.update(base_protocol['fixed_args'],num_workers=4)
@@ -145,7 +114,7 @@ def run():
                 else:
                     attempt=parent/f'attempt_{len(attempts)+1:03d}'
                     status('running',case=case,dataset=ds,fold=fold,domain=p.DATASETS[ds][0][fold])
-                    runner.start_attempt(attempt,ds,fold,number,folder/'config.json',1,
+                    runner.start_attempt(attempt,ds,fold,number,folder/'config.json',0,
                                          runner.environment_for(gpu),lock.fileno())
                 result=core.read_attempt(attempt,ds,fold,params)
                 for row in p.read_rows(Path(result['log'])):
@@ -169,7 +138,7 @@ def run():
             p.write_json(folder/'result.json',p.summarize(folds))
             report(bases)
             status('case_complete',case=case,dataset=ds)
-        status('stopped',completed_cases=list(CASES),completed_folds=12)
+        status('stopped',completed_cases=list(CASES),completed_folds=8)
 
 if __name__=='__main__':
     if len(sys.argv)>2 and sys.argv[2]=='prepare':
@@ -178,6 +147,8 @@ if __name__=='__main__':
     else:
         try:
             run()
+        except BlockingIOError:
+            raise SystemExit('OfficeHome controller already holds the queue lock')
         except Exception as exc:
             status('paused_error',error=f'{type(exc).__name__}: {exc}')
             raise
