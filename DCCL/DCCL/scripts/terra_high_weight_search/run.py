@@ -9,14 +9,13 @@ from pathlib import Path
 sys.argv[1:2] = ['TerraIncognita']
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'terra_high_weight_search'))
 import core
-from officehome_gate import check as check_officehome
 
 p, runner = core.p, core.runner
 NAME='terra_high_weight_joint_search_20261201'
 ROOT=Path('/media/hooasia/data/outputs')/NAME
 SOURCE=ROOT/'reference'/'TerraIncognita'
 ORIGINAL=ROOT.parent/'terra_causal_weight_search_20261201'
-GPU=0
+GPU=1
 DATASETS=('TerraIncognita',)
 METRICS=('source_val','iid','test_in','test_out')
 WEIGHTS={f'T{i}':('TerraIncognita',s,cov) for i,(s,cov) in
@@ -63,10 +62,10 @@ def prepare():
         p.write_json(path,cfg)
     updated=dict(protocol,gpu=GPU,order=list(CASES),cases=CASES,
                  original_protocol_commit=(SOURCE/'source_commit.txt').read_text().strip(),
-                 dependency='GPU0 OfficeHome S0.5 CC7 and S0.5 CC10, four folds each, controller and training exited',
+                 dependency='MemAvailable > 10GB',startup_gate='system_ram_only',
                  original_terra_output=str(ORIGINAL),
                  approved_config_changes=['cipt_s_uniform_weight','cipt_condcov_weight','ind_grad_steps'],
-                 differences=['GPU1 to GPU0', 'S and CondCov weights', 'OfficeHome completion gate', '5001 updates, check300, diagnostics300'],
+                 differences=['S and CondCov weights', '5001 updates, check300, diagnostics300'],
                  diagnostic_last_step=5000,fixed_args=dict(p.FIXED_ARGS),
                  gradient_steps=p.EVAL_STEPS,evaluation_steps=p.EVAL_STEPS,evaluations_per_fold=18,
                  scheduler=dict(initial_lr=2e-5,eta_min=0,total_updates=5001),
@@ -106,20 +105,14 @@ def report():
     return len(rows)
 
 
-def wait_for_officehome():
-    previous=None
+def wait_for_ram():
     while True:
-        dependency,observed=check_officehome(ROOT.parent)
         available=runner.available_ram_kib()*1024
-        if dependency and available>10_000_000_000:
-            p.write_json(ROOT/'startup_gate.json',dict(gpu=GPU,officehome=dependency,
-                                                       available_ram_bytes=available))
+        if available>10_000_000_000:
+            p.write_json(ROOT/'startup_gate.json',dict(gpu=GPU,available_ram_bytes=available,
+                         admission='system_ram_only'))
             return
-        state=(dependency,observed,available>10_000_000_000)
-        if state!=previous:
-            status('waiting_for_officehome_or_ram',officehome_dependency=dependency,
-                   officehome_candidates=observed,available_ram_bytes=available)
-            previous=state
+        status('waiting_for_ram',available_ram_bytes=available)
         time.sleep(15)
 
 
@@ -145,7 +138,7 @@ def run():
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         prepare()
         report()
-        wait_for_officehome()
+        wait_for_ram()
         gpu=runner.gpu_uuids()[GPU]
         for number,(case,(ds,_)) in enumerate(CASES.items(),1):
             folder=folder_for(case,ds)
