@@ -1,0 +1,212 @@
+[37m[36mINFO[0m[0m 12/02 16:27:15 | Command :: /media/hooasia/data/terra_high_weight_joint_search_20261201-code/DCCL/DCCL/train_all.py TerraIncognita_trial1_fold1 /media/hooasia/data/outputs/terra_high_weight_joint_search_20261201/TerraIncognita/trials/T6/config.json --test_envs 1 --dataset TerraIncognita --data_dir /home/hooasia/lgg/data/repro_dccl_data --cipt_clip_path /home/hooasia/.cache/clip/ViT-B-16.pt --batch_size 32 --deterministic --source_only_selection --output_root /media/hooasia/data/outputs/terra_high_weight_joint_search_20261201/TerraIncognita/trials/T6/env1/attempt_001/raw --algorithm CIPTDCCL --source_sampling domain_balanced --steps 5001 --checkpoint_freq 300 --trial_seed 1 --hparams_seed 0 --holdout_fraction 0.2 --aug 0.0 --evalmode all --num_workers 4 --eval_num_workers 0 --model_save 0 --cipt_cache_eval_visual
+Environment:
+	Python: 3.10.20
+	PyTorch: 2.5.1+cu121
+	Torchvision: 0.20.1+cu121
+	CUDA: 12.1
+	CUDNN: 90100
+	NumPy: 2.2.6
+	PIL: 12.0.0
+Args:
+	TN: False
+	algorithm: CIPTDCCL
+	aug: 0.0
+	checkpoint_freq: 300
+	cipt_beta: 4.0
+	cipt_cache_eval_visual: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /home/hooasia/.cache/clip/ViT-B-16.pt
+	cipt_condcov_weight: None
+	cipt_contrastive_warmup_epochs: None
+	cipt_contrastive_weight: 1.0
+	cipt_coopood_weight: None
+	cipt_debug_shapes: False
+	cipt_enabled: True
+	cipt_gamma: 5.0
+	cipt_k: 4
+	cipt_prompt_init: a photo of a
+	cipt_prompt_length: 16
+	cipt_selector_candidates: 8
+	cipt_selector_mode: random
+	cipt_tda_heads: 1
+	configs: ['/media/hooasia/data/outputs/terra_high_weight_joint_search_20261201/TerraIncognita/trials/T6/config.json']
+	data_dir: /home/hooasia/lgg/data/repro_dccl_data
+	dataset: TerraIncognita
+	debug: False
+	deterministic: True
+	domainnet_auto_source_count: 3
+	epochs: None
+	erm_baseline: weak
+	eval_num_workers: 0
+	evalmode: all
+	fixed_fold_seed: False
+	holdout_fraction: 0.2
+	hparams_seed: 0
+	ind_grad_steps: None
+	ind_mode: None
+	l: 1
+	l_d: None
+	l_layer: None
+	label_ratio: 1.0
+	lamda: 5
+	log: False
+	mix: 0
+	model: resnet50
+	model_save: 0
+	n_layer: 1
+	name: TerraIncognita_trial1_fold1
+	num_workers: 4
+	out_dir: /media/hooasia/data/outputs/terra_high_weight_joint_search_20261201/TerraIncognita/trials/T6/env1/attempt_001/raw/TerraIncognita/261202_16-27-14_TerraIncognita_trial1_fold1
+	out_root: /media/hooasia/data/outputs/terra_high_weight_joint_search_20261201/TerraIncognita/trials/T6/env1/attempt_001/raw/TerraIncognita
+	output_root: /media/hooasia/data/outputs/terra_high_weight_joint_search_20261201/TerraIncognita/trials/T6/env1/attempt_001/raw
+	pos_mask: False
+	prebuild_loader: False
+	re_w: False
+	sample_d: False
+	seed: 0
+	show: False
+	source_envs: None
+	source_only_selection: True
+	source_sampling: domain_balanced
+	start_epoch: 1000
+	steps: 5001
+	sup: True
+	t: 0.1
+	t_pre: 0.2
+	target_env: None
+	tb_freq: 10
+	test_envs: [1]
+	trial_seed: 1
+	two_ce: False
+	unique_name: 261202_16-27-14_TerraIncognita_trial1_fold1
+	weak_erm: False
+	work_dir: .
+HParams:
+	data_augmentation: True
+	val_augment: False
+	resnet18: False
+	resnet_dropout: 0.0
+	class_balanced: False
+	optimizer: adam
+	cipt_enabled: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: /home/hooasia/.cache/clip/ViT-B-16.pt
+	cipt_beta: 4.0
+	cipt_gamma: 0.0
+	cipt_k: 4
+	cipt_prompt_length: 4
+	cipt_prompt_init: a photo of a
+	cipt_template_mode: b5b
+	cipt_neutral_subject: subject
+	cipt_tda_heads: 1
+	cipt_selector_mode: random
+	cipt_selector_candidates: 8
+	cipt_contrastive_weight: 0.0
+	cipt_contrastive_temperature: 0.07
+	cipt_contrastive_type: clip_guided_cross_domain
+	cipt_clip_teacher_temperature: 0.2
+	cipt_clip_teacher_mix: 0.25
+	cipt_clip_teacher_topk: 0
+	cipt_neighbor_k: 5
+	cipt_neighbor_alpha: 0.5
+	cipt_neighbor_diagnostics: False
+	cipt_use_aug_view: False
+	cipt_debug_shapes: False
+	cipt_objective: env_anchor
+	ind_mode: condcov
+	cipt_condcov_weight: 20.0
+	cipt_coopood_weight: None
+	ind_grad_steps: 
+	  - 0
+	  - 300
+	  - 600
+	  - 900
+	  - 1200
+	  - 1500
+	  - 1800
+	  - 2100
+	  - 2400
+	  - 2700
+	  - 3000
+	  - 3300
+	  - 3600
+	  - 3900
+	  - 4200
+	  - 4500
+	  - 4800
+	  - 5000
+	cipt_env_kl_weight: 0.0
+	cipt_fused_cls_weight: 0.0
+	cipt_env_constraint: none
+	cipt_env_topk: 80
+	cipt_env_loss_weight: 0.0
+	cipt_env_selection: all
+	cipt_class_text_mode: learnable
+	cipt_lr_schedule: cosine
+	cipt_lr_min: 0.0
+	cipt_rd_anchor_mode: full
+	cipt_e_cls_weight: 1.0
+	cipt_s_uniform_weight: 0.5
+	freeze_bn: True
+	pretrained: True
+	lr: 2e-05
+	[36mbatch_size: 32
+	[0mweight_decay: 0.0
+	t: 0.1
+	t_pre: 0.1
+	l: 1
+	l_d: 0.05
+	l_layer: 0.1
+	n_layer: 2
+	sup: True
+	two_ce: False
+	sample_d: False
+	re_w: False
+	pos_mask: False
+	mix: 0
+	aug: 0.0
+	model: resnet50
+	label_ratio: 1.0
+	TN: False
+	lamda: 5
+	start_epoch: 1000
+	log: False
+	swad: None
+	swad_kwargs: 
+	  n_converge: 3
+	  n_tolerance: 6
+	  tolerance_ratio: 0.3
+	test_batchsize: 64
+	indomain_test: False
+	cipt_pure: False
+	cipt_use_de: True
+	cipt_use_ind: False
+	cipt_use_tda: False
+	cipt_use_contrastive: False
+	cipt_causal_contrastive_weight: 0.0
+	cipt_contrastive_warmup_steps: 0
+	cipt_env_inference: e_only
+Dataset:
+	[TerraIncognita] #envs=4, #classes=10
+	env0: L100 (#4879)
+	env1: L38 (#9767)
+	env2: L43 (#4020)
+	env3: L46 (#6122)
+
+[37m[36mINFO[0m[0m 12/02 16:31:01 | checkpoint_freq = 300
+[37m[36mINFO[0m[0m 12/02 16:31:01 | Training budget: 5001 updates, including evaluation at the final step
+[37m[36mINFO[0m[0m 12/02 16:31:01 | Target test envs = [[1]]
+[37m[36mINFO[0m[0m 12/02 16:31:01 | 
+[37m[36mINFO[0m[0m 12/02 16:31:02 | Fold RNG: strategy=domainbed_sweep, test_envs=[1], seed=542344157, hparams_seed=0, trial_seed=1
+[37m[36mINFO[0m[0m 12/02 16:32:11 | Testenv name escaping te_L38 -> te_L38
+[37m[36mINFO[0m[0m 12/02 16:32:11 | Test envs = [1], name = te_L38
+[37m[36mINFO[0m[0m 12/02 16:32:11 | Source sampling: domain_balanced
+[37m[36mINFO[0m[0m 12/02 16:32:11 | Batch sizes for each domain: [32, 0, 32, 32] (total=96)
+[37m[36mINFO[0m[0m 12/02 16:32:11 | steps-per-epoch for each domain: 122.00, 100.50, 153.06 -> min = 100.50
+[37m[36mINFO[0m[0m 12/02 16:32:11 | DataLoader workers: train=4 per source domain (12 total), eval=0 per loader
+[37m[36mINFO[0m[0m 12/02 16:35:22 | # of params = 151200257
+[37m[36mINFO[0m[0m 12/02 16:35:22 | CIPT cosine LR: initial=[2e-05], eta_min=0.0, T_max=5001 steps
+[37m[36mINFO[0m[0m 12/02 16:51:21 | test_in     test_out    train_in    train_out   tr_outloss  env0_in     env0_out    env1_in     env1_out    env2_in     env2_out    env3_in     env3_out    step        epoch       entropy_se  env_loss    env_mcc_lo  env_rd_los  env_center  env_mean_t  env_loss_w  env_topk    env_all_te  env_anchor  random_sel  env_rd_sel  env_loss_t  e_feature_  e_feature_  e_feature_  s_feature_  s_feature_  s_feature_  condcov_va  loss_condc  ind_grad_e  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_e  ind_grad_s  nbr_check   nbr_pur_v   nbr_pur_e   nbr_gap     nbr_cover   nbr_drop    cg_contras  cg_valid_a  cg_cross_d  cg_teacher  cg_teacher  cg_teacher  cg_active   nbr_wmean   nbr_wmax    prompt_sel  prompt_cou  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  total_loss  loss_total  loss_e_cls  loss_s_uni  loss_rd     loss_clip_  ind_weight  cipt_base_  cipt_cls_l  cipt_de_lo  cipt_de_or  cipt_de_au  cipt_ind_l  causal_con  dccl_contr  contrastiv  contrastiv  pre_cl_los  reg_loss    mean_e_nor  mean_s_nor  mean_es_co  ablation_d  ablation_i  ablation_t  ablation_c  class_text  class_text  e_cls_loss  fused_cls_  s_uni_loss  env_kl_los  e_cls_w     fused_cls_  s_uni_w     env_kl_w    e_cls_term  fused_cls_  s_uni_term  env_kl_ter  env_shift   env_spread  env_l2_shi  env_spread  env_pred_a  sigm_activ  inference_  env_active  env_kl_act  fused_cls_  e_only_inf  loss_mcc    loss_contr  weight_e_c  weighted_e  weight_s_u  weighted_s  weight_con  weighted_c  weight_rd   weighted_r  weight_mcc  weighted_m  weight_con  weighted_c  lr          step_time   eval_time   eval_visua  eval_visua 
+[37m[36mINFO[0m[0m 12/02 16:51:21 | 0.221270    0.236047    0.389213    0.394141    2.082222    0.528689    0.546667    0.221270    0.236047    0.332090    0.314677    0.306860    0.321078    0           0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.002811    0.044105    0.000402    0.002811    0.044105    0.000402    8.000000    0.005940    4.422306    0.000000    3.388418    0.004528    0.004528    0.090570    0.090570    0.019460    0.000000    0.008199    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    3.655184    3.655184    2.204070    2.664627    0.000000    0.000000    20.000000   3.655184    2.204070    4.868697    4.868697    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    2.204070    0.000000    2.664627    0.000000    1.000000    0.000000    0.500000    0.000000    2.204070    0.000000    1.332314    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    2.204070    0.500000    1.332314    20.000000   0.118800    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000020    1.824548    957.329960  0           50964128   
+[37m[36mINFO[0m[0m 12/02 16:55:36 | test_in     test_out    train_in    train_out   tr_outloss  env0_in     env0_out    env1_in     env1_out    env2_in     env2_out    env3_in     env3_out    step        epoch       entropy_se  env_loss    env_mcc_lo  env_rd_los  env_center  env_mean_t  env_loss_w  env_topk    env_all_te  env_anchor  random_sel  env_rd_sel  env_loss_t  e_feature_  e_feature_  e_feature_  s_feature_  s_feature_  s_feature_  condcov_va  loss_condc  nbr_check   nbr_pur_v   nbr_pur_e   nbr_gap     nbr_cover   nbr_drop    cg_contras  cg_valid_a  cg_cross_d  cg_teacher  cg_teacher  cg_teacher  cg_active   nbr_wmean   nbr_wmax    prompt_sel  prompt_cou  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  total_loss  loss_total  loss_e_cls  loss_s_uni  loss_rd     loss_clip_  ind_weight  cipt_base_  cipt_cls_l  cipt_de_lo  cipt_de_or  cipt_de_au  cipt_ind_l  causal_con  dccl_contr  contrastiv  contrastiv  pre_cl_los  reg_loss    mean_e_nor  mean_s_nor  mean_es_co  ablation_d  ablation_i  ablation_t  ablation_c  class_text  class_text  e_cls_loss  fused_cls_  s_uni_loss  env_kl_los  e_cls_w     fused_cls_  s_uni_w     env_kl_w    e_cls_term  fused_cls_  s_uni_term  env_kl_ter  env_shift   env_spread  env_l2_shi  env_spread  env_pred_a  sigm_activ  inference_  env_active  env_kl_act  fused_cls_  e_only_inf  loss_mcc    loss_contr  weight_e_c  weighted_e  weight_s_u  weighted_s  weight_con  weighted_c  weight_rd   weighted_r  weight_mcc  weighted_m  weight_con  weighted_c  lr          step_time   ind_grad_e  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_s  ind_grad_e  ind_grad_e  ind_grad_s  eval_time   eval_visua  eval_visua 
+[37m[36mINFO[0m[0m 12/02 16:55:36 | 0.454057    0.447517    0.598878    0.594116    1.065336    0.731557    0.721026    0.454057    0.447517    0.523632    0.531095    0.541445    0.530229    300         2.985075    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    80.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.003087    0.043829    0.000400    0.003099    0.046387    0.000381    8.420000    0.006930    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.570279    1.570279    1.208384    0.446585    0.000000    0.000000    20.000000   1.570279    1.208384    1.654969    1.654969    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.994182    1.051898    0.988337    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.208384    0.000000    0.446585    0.000000    1.000000    0.000000    0.500000    0.000000    1.208384    0.000000    0.223293    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.000000    1.000000    1.208384    0.500000    0.223293    20.000000   0.138603    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000020    0.827416    3.243108    0.000000    0.737304    0.004657    0.004976    0.093149    0.099527    0.047485    0.000000    0.027227    6.138477    8           50964128   
