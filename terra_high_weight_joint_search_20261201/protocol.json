@@ -1,5 +1,5 @@
 {
-  "gpu": 0,
+  "gpu": 1,
   "order": [
     "T6",
     "T7",
@@ -168,7 +168,8 @@
   "minimum_available_ram_bytes": 10000000000,
   "historical_matches": 0,
   "original_protocol_commit": "15f65edc9e2d48a458108e2c6536acd84cdddfaa",
-  "dependency": "GPU0 OfficeHome S0.5 CC7 and S0.5 CC10, four folds each, controller and training exited",
+  "dependency": "MemAvailable > 10GB",
+  "startup_gate": "system_ram_only",
   "original_terra_output": "/media/hooasia/data/outputs/terra_causal_weight_search_20261201",
   "approved_config_changes": [
     "cipt_s_uniform_weight",
@@ -176,9 +177,7 @@
     "ind_grad_steps"
   ],
   "differences": [
-    "GPU1 to GPU0",
     "S and CondCov weights",
-    "OfficeHome completion gate",
     "5001 updates, check300, diagnostics300"
   ],
   "diagnostic_last_step": 5000,
