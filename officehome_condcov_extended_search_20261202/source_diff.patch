@@ -117,12 +117,15 @@ index 48056ef..b34359e 100644
  if __name__=='__main__':
      if len(sys.argv)>2 and sys.argv[2]=='prepare':
 diff --git a/DCCL/DCCL/scripts/oh_condcov_search/sync_results.py b/DCCL/DCCL/scripts/oh_condcov_search/sync_results.py
-index 998bbfd..cc93f83 100644
+index 998bbfd..9a09e28 100644
 --- a/DCCL/DCCL/scripts/oh_condcov_search/sync_results.py
 +++ b/DCCL/DCCL/scripts/oh_condcov_search/sync_results.py
-@@ -13,10 +13,10 @@ from run import DATASETS, NAME, ROOT
+@@ -11,12 +11,12 @@ from pathlib import Path
+ from run import DATASETS, NAME, ROOT
+ 
  BRANCH = "results/" + NAME
- REMOTE = "git@github.com:r97993346-design/DCCL-3Source-DomainNet.git"
+-REMOTE = "git@github.com:r97993346-design/DCCL-3Source-DomainNet.git"
++REMOTE = "ssh://git@ssh.github.com:443/r97993346-design/DCCL-3Source-DomainNet.git"
  WORK = ROOT / ".github-sync"
 -TOP = {"startup_gate.json", "comparison.csv","folds_comparison.csv","sampling_audit.json","source_diff.patch","preflight.json", "best_target_iid.json", "validation_error.json", "preflight.json", "recovery_inventory.json", "negative_regression.json", "offline_regression.json", "recovery_records.jsonl", "validation_error.json", "repair_handoff.completed.json", "protocol.json", "snapshot.json", "fixed_trials.json", "search_space.json",
 +TOP = {"dedup_audit.json", "protocol_diff.json","startup_gate.json", "comparison.csv","folds_comparison.csv","sampling_audit.json","source_diff.patch","preflight.json", "best_target_iid.json", "validation_error.json", "preflight.json", "recovery_inventory.json", "negative_regression.json", "offline_regression.json", "recovery_records.jsonl", "validation_error.json", "repair_handoff.completed.json", "protocol.json", "snapshot.json", "fixed_trials.json", "search_space.json",
