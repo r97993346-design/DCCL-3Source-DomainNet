@@ -11,7 +11,7 @@ from pathlib import Path
 from run import DATASETS, NAME, ROOT
 
 BRANCH = "results/" + NAME
-REMOTE = "git@github.com:r97993346-design/DCCL-3Source-DomainNet.git"
+REMOTE = "ssh://git@ssh.github.com:443/r97993346-design/DCCL-3Source-DomainNet.git"
 WORK = ROOT / ".github-sync"
 TOP = {"dedup_audit.json", "protocol_diff.json","startup_gate.json", "comparison.csv","folds_comparison.csv","sampling_audit.json","source_diff.patch","preflight.json", "best_target_iid.json", "validation_error.json", "preflight.json", "recovery_inventory.json", "negative_regression.json", "offline_regression.json", "recovery_records.jsonl", "validation_error.json", "repair_handoff.completed.json", "protocol.json", "snapshot.json", "fixed_trials.json", "search_space.json",
        "trials_summary.csv", "folds_summary.csv", "best_source_val.json", "best_iid.json",
