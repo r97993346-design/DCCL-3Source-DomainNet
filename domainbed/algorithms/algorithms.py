@@ -141,6 +141,7 @@ class PEGO(Algorithm):
         loss_c = F.cross_entropy(self.classifier(f), all_y)
 
         loss_o = 0
+        loss_preserve = loss_diversify = 0.0
         for block in self.featurizer.network.lora_vit.transformer.resblocks:
             lora_qkv = block.attn.qkv
             w = lora_qkv.qkv.weight
@@ -152,7 +153,9 @@ class PEGO(Algorithm):
                 a_v, b_v = lora_qkv.linear_a_v[i].weight, lora_qkv.linear_b_v[i].weight
                 ab_v = torch.mm(b_v, a_v)
 
-                loss_o += torch.abs(torch.mm(q, ab_q.T)).sum() + torch.abs(torch.mm(v, ab_v.T)).sum()
+                term = torch.abs(torch.mm(q, ab_q.T)).sum() + torch.abs(torch.mm(v, ab_v.T)).sum()
+                loss_o += term
+                loss_preserve += term.detach()
                 # loss_o += torch.abs(torch.mm(q.T, ab_q)).sum() + torch.abs(torch.mm(v.T, ab_v)).sum()
                 # loss_o += (torch.mm(q.T, ab_q)**2).sum() + (torch.mm(v.T, ab_v)**2).sum()
 
@@ -161,7 +164,9 @@ class PEGO(Algorithm):
                     ab_q_j = torch.mm(b_q_j, a_q_j)
                     a_v_j, b_v_j = lora_qkv.linear_a_v[j].weight, lora_qkv.linear_b_v[j].weight
                     ab_v_j = torch.mm(b_v_j, a_v_j)
-                    loss_o += torch.abs(torch.mm(ab_q, ab_q_j.T)).sum() + torch.abs(torch.mm(ab_v, ab_v_j.T)).sum()
+                    term = torch.abs(torch.mm(ab_q, ab_q_j.T)).sum() + torch.abs(torch.mm(ab_v, ab_v_j.T)).sum()
+                    loss_o += term
+                    loss_diversify += term.detach()
                     # loss_o += torch.abs(torch.mm(ab_q.T, ab_q_j)).sum() + torch.abs(torch.mm(ab_v.T, ab_v_j)).sum()
                     # loss_o += (torch.mm(ab_q.T, ab_q_j)**2).sum() + (torch.mm(ab_v.T, ab_v_j)**2).sum()
 
@@ -174,7 +179,11 @@ class PEGO(Algorithm):
         self.optimizer.step()
         convert_weights(self.network)
 
-        return {"loss_c": loss_c.item(), "loss_o": loss_o.item()}
+        return {"loss_c": loss_c.item(), "loss_o": loss_o.item(),
+                "loss_preserve_raw": float(loss_preserve), "loss_diversify_raw": float(loss_diversify),
+                "loss_preserve_weighted": float(loss_preserve) * self.ld,
+                "loss_diversify_weighted": float(loss_diversify) * self.ld,
+                "loss_total": loss.item()}
 
     def predict(self, x):
         x = self.featurizer(x)
