@@ -4,6 +4,7 @@ import torch
 
 
 PAIRS = (
+    ("e_cls", "s_uniform"), ("e_cls", "condcov"), ("s_uniform", "condcov"),
     ("rd", "mcc"),
     ("e_cls", "rd"), ("e_cls", "mcc"),
     ("condcov", "rd"), ("condcov", "mcc"),
