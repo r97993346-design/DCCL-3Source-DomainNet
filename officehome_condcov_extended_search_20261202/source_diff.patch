@@ -1,36 +1,20 @@
 diff --git a/DCCL/DCCL/scripts/oh_condcov_search/core.py b/DCCL/DCCL/scripts/oh_condcov_search/core.py
-index 628bd7e..9e07b69 100644
+index 628bd7e..c5c7401 100644
 --- a/DCCL/DCCL/scripts/oh_condcov_search/core.py
 +++ b/DCCL/DCCL/scripts/oh_condcov_search/core.py
-@@ -134,8 +134,24 @@ def start_attempt(attempt, dataset, fold, number, config, gpu, env, lock_fd):
-         "mv elapsed_seconds.tmp elapsed_seconds",
+@@ -135,7 +135,9 @@ def start_attempt(attempt, dataset, fold, number, config, gpu, env, lock_fd):
          'printf "%s\\n" "$rc" > exit_code.tmp',
          "mv exit_code.tmp exit_code", 'exit "$rc"']) + "\n")
--    while (available_kib := runner.available_ram_kib()) * 1024 <= 10_000_000_000:
+     while (available_kib := runner.available_ram_kib()) * 1024 <= 10_000_000_000:
 -        p.write_json(ROOT/"status.json",dict(state="waiting_for_ram",dataset=dataset,trial=number,fold=fold,gpu=gpu,available_ram_bytes=available_kib*1024))
-+    while True:
-+        available_kib=runner.available_ram_kib()
-+        query=subprocess.run(['nvidia-smi','--query-compute-apps=gpu_uuid,pid','--format=csv,noheader'],
-+                             capture_output=True,text=True,timeout=15)
-+        if query.returncode:
-+            p.write_json(ROOT/'status.json',dict(state='waiting_for_gpu_query',gpu=gpu,
-+                         controller_pid=__import__('os').getpid()))
-+            time.sleep(15)
-+            continue
-+        blockers=[]
-+        for line in query.stdout.splitlines():
-+            parts=[x.strip() for x in line.split(',')]
-+            if len(parts)==2 and parts[0]==env['CUDA_VISIBLE_DEVICES']:
-+                blockers.append(int(parts[1]))
-+        if available_kib*1024>10_000_000_000 and not blockers:break
-+        p.write_json(ROOT/'status.json',dict(state='waiting_for_resources',dataset=dataset,
++        p.write_json(ROOT/'status.json',dict(state='waiting_for_ram',dataset=dataset,
 +                     trial=number,fold=fold,gpu=gpu,available_ram_bytes=available_kib*1024,
-+                     blocking_gpu_pids=blockers,controller_pid=__import__('os').getpid()))
++                     controller_pid=__import__('os').getpid()))
          time.sleep(15)
      # Run relative training entrypoints from CODE while emitting exit markers in attempt.
      shell = wrapper.read_text().replace(shlex.join(args), "(cd " + shlex.quote(str(CODE)) + " && " + shlex.join(args) + ")")
 diff --git a/DCCL/DCCL/scripts/oh_condcov_search/run.py b/DCCL/DCCL/scripts/oh_condcov_search/run.py
-index 48056ef..b34359e 100644
+index 48056ef..009c51c 100644
 --- a/DCCL/DCCL/scripts/oh_condcov_search/run.py
 +++ b/DCCL/DCCL/scripts/oh_condcov_search/run.py
 @@ -9,14 +9,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'oh_condcov_search'))
@@ -55,7 +39,7 @@ index 48056ef..b34359e 100644
          p.write_json(path,cfg)
      p.write_json(ROOT/'protocol.json',dict(gpu=0,order=list(CASES),cases=CASES,
 -         active_losses=['e_cls','s_uniform','condcov'], startup_gate='system_ram_only',evaluation_cache=True,selection='earliest_max_source_val',
-+         active_losses=['e_cls','s_uniform','condcov'], startup_gate='MemAvailable>10GB and no GPU0 compute processes',evaluation_cache=True,selection='earliest_max_source_val',
++         active_losses=['e_cls','s_uniform','condcov'], startup_gate='system MemAvailable>10GB only; GPU0 sharing explicitly authorized',evaluation_cache=True,selection='earliest_max_source_val',
           num_workers=4,eval_num_workers=0,minimum_available_ram_bytes=10_000_000_000,
           fixed_args={ds:dict(bases[ds][1]['fixed_args'],num_workers=4) for ds in DATASETS},
           seeds={ds:bases[ds][1]['seeds'] for ds in DATASETS}))
