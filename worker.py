@@ -1,4 +1,4 @@
-import json,os,subprocess,sys,re,random
+import json,os,subprocess,sys,re,random,time,shutil
 from pathlib import Path
 R=Path(__file__).resolve().parent
 V=R/'env'
@@ -6,6 +6,7 @@ if sys.prefix!=str(V):
  subprocess.run(['/home/hooasia/miniconda3/bin/python','-m','venv',str(V)],check=True)
  subprocess.run([str(V/'bin/pip'),'install','torch==2.6.0','torchvision==0.21.0','transformers==4.51.3','accelerate','huggingface_hub','sentencepiece','safetensors'],check=True)
  subprocess.run([str(V/'bin/pip'),'install','autoawq==0.2.9','--no-deps'],check=True)
+ subprocess.run([str(V/'bin/pip'),'install','autoawq-kernels','datasets','zstandard'],check=True)
  os.execv(str(V/'bin/python'),[str(V/'bin/python'),str(__file__)])
 import torch
 from huggingface_hub import snapshot_download,HfApi
@@ -16,6 +17,12 @@ path=snapshot_download(model_id,revision=revision,cache_dir=str(R/'models'))
 torch.manual_seed(42);random.seed(42)
 config=dict(model=model_id,revision=revision,seed=42,precision='AWQ 4bit',batch_size=1,max_new_tokens=1400,temperature=.7,top_p=.9)
 (R/'generation_config.json').write_text(json.dumps(config,indent=2))
+while True:
+ ram=int(next(x for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')).split()[1])*1024
+ free=int(subprocess.check_output(['nvidia-smi','-i','1','--query-gpu=memory.free','--format=csv,noheader,nounits'],text=True).strip())*1024**2
+ if ram>=16*1024**3 and free>=12*1024**3 and shutil.disk_usage(R).free>=15*1024**3:break
+ print('WAIT_BEFORE_MODEL_LOAD',ram,free,flush=True)
+ time.sleep(10)
 model=Qwen2_5_VLForConditionalGeneration.from_pretrained(path,local_files_only=True,torch_dtype=torch.float16,device_map={'':'cuda:0'},attn_implementation='eager')
 tokenizer=AutoTokenizer.from_pretrained(path,local_files_only=True)
 factors=['artistic representation','lighting and color','background and scene','viewpoint and composition','scale and camera distance','occlusion and visibility','image acquisition quality','combined environmental changes']

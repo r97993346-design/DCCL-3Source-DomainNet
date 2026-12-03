@@ -28,7 +28,7 @@ while True:
   if child is None:
    if ram>=16*1024**3 and gpu>=12*1024**3 and shutil.disk_usage(R).free>=15*1024**3:
     stream=(R/'console.log').open('a')
-    child=subprocess.Popen(['/home/hooasia/miniconda3/bin/python',str(R/'worker.py')],env=dict(os.environ,CUDA_VISIBLE_DEVICES='1'),stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+    child=subprocess.Popen(['/home/hooasia/miniconda3/bin/python',str(R/'worker.py')],env=dict(os.environ,CUDA_VISIBLE_DEVICES='1',PIP_CONFIG_FILE='/dev/null',PIP_INDEX_URL='https://pypi.tuna.tsinghua.edu.cn/simple',PIP_EXTRA_INDEX_URL='',HF_ENDPOINT='https://hf-mirror.com'),stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
     save('running',pid=child.pid)
    else:save('waiting_for_resources',available_ram_bytes=ram,gpu_free_bytes=gpu)
   else:
