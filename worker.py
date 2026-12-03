@@ -6,8 +6,9 @@ if sys.prefix!=str(V):
  subprocess.run(['/home/hooasia/miniconda3/bin/python','-m','venv',str(V)],check=True)
  subprocess.run([str(V/'bin/pip'),'install','torch==2.6.0','torchvision==0.21.0','transformers==4.51.3','accelerate','huggingface_hub','sentencepiece','safetensors'],check=True)
  subprocess.run([str(V/'bin/pip'),'install','autoawq==0.2.9','--no-deps'],check=True)
- subprocess.run([str(V/'bin/pip'),'install','autoawq-kernels','datasets','zstandard'],check=True)
+ subprocess.run([str(V/'bin/pip'),'install','autoawq-kernels','datasets==3.3.2','huggingface_hub==0.30.2','zstandard'],check=True)
  os.execv(str(V/'bin/python'),[str(V/'bin/python'),str(__file__)])
+subprocess.run([str(V/'bin/pip'),'install','huggingface_hub==0.30.2','datasets==3.3.2'],check=True)
 import torch
 from huggingface_hub import snapshot_download,HfApi
 from transformers import Qwen2_5_VLForConditionalGeneration,AutoTokenizer
@@ -20,7 +21,7 @@ config=dict(model=model_id,revision=revision,seed=42,precision='AWQ 4bit',batch_
 while True:
  ram=int(next(x for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')).split()[1])*1024
  free=int(subprocess.check_output(['nvidia-smi','-i','1','--query-gpu=memory.free','--format=csv,noheader,nounits'],text=True).strip())*1024**2
- if ram>=16*1024**3 and free>=12*1024**3 and shutil.disk_usage(R).free>=15*1024**3:break
+ if ram>=16_000_000_000 and free>=12*1024**3 and shutil.disk_usage(R).free>=15_000_000_000:break
  print('WAIT_BEFORE_MODEL_LOAD',ram,free,flush=True)
  time.sleep(10)
 model=Qwen2_5_VLForConditionalGeneration.from_pretrained(path,local_files_only=True,torch_dtype=torch.float16,device_map={'':'cuda:0'},attn_implementation='eager')

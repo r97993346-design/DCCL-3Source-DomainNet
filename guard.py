@@ -26,14 +26,14 @@ while True:
   minimum_gpu=gpu if minimum_gpu is None else min(minimum_gpu,gpu)
   with (R/'resources.jsonl').open('a') as f:f.write(json.dumps(dict(time=time.time(),available_ram=ram,gpu_free=gpu))+'\n')
   if child is None:
-   if ram>=16*1024**3 and gpu>=12*1024**3 and shutil.disk_usage(R).free>=15*1024**3:
+   if ram>=16_000_000_000 and gpu>=12*1024**3 and shutil.disk_usage(R).free>=15_000_000_000:
     stream=(R/'console.log').open('a')
     child=subprocess.Popen(['/home/hooasia/miniconda3/bin/python',str(R/'worker.py')],env=dict(os.environ,CUDA_VISIBLE_DEVICES='1',PIP_CONFIG_FILE='/dev/null',PIP_INDEX_URL='https://pypi.tuna.tsinghua.edu.cn/simple',PIP_EXTRA_INDEX_URL='',HF_ENDPOINT='https://hf-mirror.com'),stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
     save('running',pid=child.pid)
    else:save('waiting_for_resources',available_ram_bytes=ram,gpu_free_bytes=gpu)
   else:
    log=(R/'console.log').read_text(errors='replace').lower()
-   if ram<5*1024**3 or gpu<1024**3 or any(x in log for x in ['out of memory','outofmemoryerror','cannot allocate memory']):
+   if ram<5_000_000_000 or gpu<1024**3 or any(x in log for x in ['out of memory','outofmemoryerror','cannot allocate memory']):
     stop('RAM/VRAM threshold or allocation exception');break
    if child.poll() is not None:
     save('complete' if child.returncode==0 else 'failed',exit_code=child.returncode,minimum_ram_bytes=minimum_ram,minimum_gpu_bytes=minimum_gpu)
