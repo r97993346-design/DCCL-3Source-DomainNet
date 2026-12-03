@@ -4,15 +4,17 @@ R=Path(__file__).resolve().parent
 V=R/'env'
 if sys.prefix!=str(V):
  subprocess.run(['/home/hooasia/miniconda3/bin/python','-m','venv',str(V)],check=True)
- subprocess.run([str(V/'bin/pip'),'install','torch==2.6.0','torchvision==0.21.0','transformers==4.51.3','accelerate','huggingface_hub','sentencepiece','safetensors'],check=True)
- subprocess.run([str(V/'bin/pip'),'install','autoawq==0.2.9','--no-deps'],check=True)
+ subprocess.run([str(V/'bin/pip'),'install','torch==2.6.0','torchvision==0.21.0','transformers==4.49.0','accelerate','huggingface_hub','sentencepiece','safetensors'],check=True)
+ subprocess.run([str(V/'bin/pip'),'install','autoawq==0.2.8','--no-deps','--no-build-isolation'],check=True)
  subprocess.run([str(V/'bin/pip'),'install','autoawq-kernels','datasets==3.3.2','huggingface_hub==0.30.2','zstandard'],check=True)
  os.execv(str(V/'bin/python'),[str(V/'bin/python'),str(__file__)])
-subprocess.run([str(V/'bin/pip'),'install','huggingface_hub==0.30.2','datasets==3.3.2'],check=True)
+subprocess.run([str(V/'bin/pip'),'install','transformers==4.49.0','huggingface_hub==0.30.2','datasets==3.3.2'],check=True)
+subprocess.run([str(V/'bin/pip'),'install','autoawq==0.2.8','--no-deps','--no-build-isolation'],check=True)
+subprocess.run([str(V/'bin/pip'),'uninstall','-y','hf-xet'],check=True)
 os.environ['HF_HUB_DISABLE_XET']='1'
 import torch
 from huggingface_hub import snapshot_download,HfApi
-from transformers import Qwen2_5_VLForConditionalGeneration,AutoTokenizer
+from transformers import Qwen2_5_VLForConditionalGeneration,AutoTokenizer,AutoConfig
 model_id='Qwen/Qwen2.5-VL-7B-Instruct-AWQ'
 revision=HfApi().model_info(model_id).sha
 path=snapshot_download(model_id,revision=revision,cache_dir=str(R/'models'))
@@ -25,10 +27,48 @@ while True:
  if ram>=16_000_000_000 and free>=12*1024**3 and shutil.disk_usage(R).free>=15_000_000_000:break
  print('WAIT_BEFORE_MODEL_LOAD',ram,free,flush=True)
  time.sleep(10)
-model=Qwen2_5_VLForConditionalGeneration.from_pretrained(path,local_files_only=True,torch_dtype=torch.float16,device_map={'':'cuda:0'},attn_implementation='eager')
+cfg=AutoConfig.from_pretrained(path,local_files_only=True)
+cfg.quantization_config['modules_to_not_convert']=['visual','lm_head']
+model,loading=Qwen2_5_VLForConditionalGeneration.from_pretrained(path,config=cfg,local_files_only=True,torch_dtype=torch.bfloat16,device_map={'':'cuda:0'},attn_implementation='eager',output_loading_info=True)
+(R/'loading_audit.json').write_text(json.dumps(loading,indent=2,default=lambda x:list(x) if isinstance(x,set) else str(x)))
+assert not loading['missing_keys'] and not loading['unexpected_keys']
+for name,module in model.named_modules():
+ if hasattr(module,'qweight'):
+  assert module.qweight.dtype==torch.int32,(name,module.qweight.dtype)
+  assert module.qzeros.dtype==torch.int32,(name,module.qzeros.dtype)
+  module.scales=module.scales.to(torch.float16)
+
+import awq.modules.linear.gemm as gemm_backend
+gemm_backend.awq_ext=None
+assert gemm_backend.TRITON_AVAILABLE
+from awq.utils.packing_utils import dequantize_gemm
+for module in model.modules():
+ if hasattr(module,'qweight'):
+  x=torch.randn(1,2,module.in_features,device='cuda',dtype=torch.float16)
+  with torch.no_grad():
+   observed=module(x)
+   weight=dequantize_gemm(module.qweight,module.qzeros,module.scales,module.w_bit,module.group_size)
+   expected=x@weight
+   if module.bias is not None:expected+=module.bias
+  difference=float((observed-expected).abs().max())
+  (R/'kernel_audit.json').write_text(json.dumps({'backend':'official AutoAWQ Triton','max_absolute_difference':difference}))
+  assert torch.allclose(observed.float(),expected.float(),rtol=.05,atol=.05)
+  del x,observed,expected,weight
+  break
+torch.manual_seed(42)
 tokenizer=AutoTokenizer.from_pretrained(path,local_files_only=True)
 factors=['artistic representation','lighting and color','background and scene','viewpoint and composition','scale and camera distance','occlusion and visibility','image acquisition quality','combined environmental changes']
 all_text=[]
+from safetensors import safe_open
+audit=[]
+index=json.loads((Path(path)/'model.safetensors.index.json').read_text())
+for key in ['lm_head.weight','model.embed_tokens.weight','model.norm.weight']:
+ with safe_open(str(Path(path)/index['weight_map'][key]),framework='pt',device='cpu') as f:
+  reference=f.get_slice(key)[:2]
+ actual=model.get_parameter(key).detach()[:2].cpu()
+ audit.append({'name':key,'equal':torch.equal(actual,reference.to(actual.dtype)),'maxdiff':float((actual-reference.to(actual.dtype)).abs().max())})
+(R/'tensor_loading_audit.json').write_text(json.dumps(audit,indent=2))
+assert all(x['equal'] for x in audit)
 for batch,factor in enumerate(factors):
  for attempt in range(4):
   prompt='Generate exactly 10 distinct complex realistic English image-environment templates about '+factor+'. Each string must contain exactly one literal {class}. No concrete category names, category-specific traits, synonyms of other entries, headings or numbering. Use neutral syntax suitable for any object class. 20-35 words each. Return ONLY a JSON array of 10 strings. Existing templates to avoid: '+json.dumps(all_text)
