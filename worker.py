@@ -70,8 +70,13 @@ for key in ['lm_head.weight','model.embed_tokens.weight','model.norm.weight']:
 (R/'tensor_loading_audit.json').write_text(json.dumps(audit,indent=2))
 assert all(x['equal'] for x in audit)
 for batch,factor in enumerate(factors):
- for attempt in range(4):
-  prompt='Generate exactly 10 distinct complex realistic English image-environment templates about '+factor+'. Each string must contain exactly one literal {class}. No concrete category names, category-specific traits, synonyms of other entries, headings or numbering. Use neutral syntax suitable for any object class. 20-35 words each. Return ONLY a JSON array of 10 strings. Existing templates to avoid: '+json.dumps(all_text)
+ for attempt in range(8):
+  torch.manual_seed(42+batch*100+attempt)
+  prompt=('List exactly ten distinct realistic English environmental conditions about '+factor+'. '
+          'Each item must be a 15 to 25 word descriptive clause beginning with the word under, with, or viewed. '
+          'Do not mention any specific object, person, animal, building, or class. Describe only the environment and its visual effect. '
+          'Use realistic conditions and correct English. Return ONLY a JSON array of ten strings, no explanations.')
+
   text=tokenizer.apply_chat_template([{'role':'user','content':prompt}],tokenize=False,add_generation_prompt=True)
   inputs=tokenizer(text,return_tensors='pt').to('cuda:0')
   with torch.inference_mode():
@@ -80,6 +85,8 @@ for batch,factor in enumerate(factors):
   (R/f'batch_{batch}_attempt_{attempt}.txt').write_text(raw)
   try:
    texts=json.loads(raw[raw.index('['):raw.rindex(']')+1])
+   texts=['An image showing {class}, '+x.strip().rstrip('.')+'.' for x in texts]
+   assert len(texts)==10 and all(x.startswith('An image showing {class}, ') for x in texts)
    assert len(texts)==10 and all(isinstance(x,str) and x.count('{class}')==1 and x.count('{')==x.count('}')==1 for x in texts)
    assert len(set(x.lower() for x in all_text+texts))==len(all_text)+10
   except (ValueError,AssertionError):continue
