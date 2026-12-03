@@ -1,0 +1,36 @@
+{
+  "dataset": "VLCS",
+  "target": 0,
+  "domain": "CALTECH",
+  "training_seed": 926373072,
+  "updates": 3,
+  "evaluations": 3,
+  "step0": "evaluation after the first Adam update",
+  "best_step": 2,
+  "iid": 0.25,
+  "test_in": 0.25,
+  "test_out": 0.1875,
+  "source_val": 0.3958333333333333,
+  "train_in": 0.16666666666666669,
+  "selection": "earliest maximum train_out",
+  "elapsed_seconds": 84.94146972894669,
+  "peak_vram_bytes": 6794519040,
+  "official_commit": "fb8700b4b92b0db168e1fb56b54d1631026c4f11",
+  "gradient_checks": [
+    {
+      "update": 1,
+      "lora_gradient_norm": 0.22803038358688354
+    },
+    {
+      "update": 2,
+      "lora_gradient_norm": 0.22803038358688354
+    },
+    {
+      "update": 3,
+      "lora_gradient_norm": 1.4692330360412598
+    }
+  ],
+  "smoke": true,
+  "frozen_clip_unchanged": true,
+  "upstream_update_bitwise_match": true
+}

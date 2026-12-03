@@ -1,0 +1,52 @@
+{
+  "official_commit": "fb8700b4b92b0db168e1fb56b54d1631026c4f11",
+  "dataset": "TerraIncognita",
+  "target": 0,
+  "training_seed": 1709550229,
+  "trial_seed": 1,
+  "hash_arguments": [
+    "TerraIncognita",
+    "PEGO",
+    [
+      0
+    ],
+    0,
+    1
+  ],
+  "steps": 5001,
+  "checkpoint_freq": 200,
+  "num_workers": 8,
+  "eval_num_workers": 8,
+  "batch_per_source": 32,
+  "total_batch": 96,
+  "hparams": {
+    "data_augmentation": true,
+    "val_augment": false,
+    "resnet18": false,
+    "resnet_dropout": 0.0,
+    "class_balanced": false,
+    "optimizer": "adam",
+    "freeze_bn": true,
+    "pretrained": true,
+    "lr": 0.0005,
+    "batch_size": 32,
+    "weight_decay": 0.0,
+    "swad": false,
+    "swad_kwargs": {
+      "n_converge": 3,
+      "n_tolerance": 6,
+      "tolerance_ratio": 0.3
+    },
+    "test_batchsize": 128,
+    "model": "clip_vit-b16_lora",
+    "feat_layers": "stem_block",
+    "ld": 0.001,
+    "lr_mult": 10.0,
+    "peft_hp": 4,
+    "lora_nums": 4
+  },
+  "scheduler": "none (official constant learning rate)",
+  "model_save": 0,
+  "smoke": false,
+  "preprocessing": "official ImageNet normalization and official train/eval transforms"
+}

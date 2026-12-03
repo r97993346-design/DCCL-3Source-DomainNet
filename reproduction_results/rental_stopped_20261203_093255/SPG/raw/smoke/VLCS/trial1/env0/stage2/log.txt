@@ -1,0 +1,81 @@
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  ---------------
+Dataset    SPG_VLCS
+Source     ['1', '2', '3']
+Target     ['0']
+# classes  5
+# train_x  7,452
+# val      1,862
+# test     283
+---------  ---------------
+Building SPG_CGAN
+Loading evaluator: Classification
+Initialize tensorboard (log_dir=/root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage2/tensorboard)
+epoch [1/1] batch [10/232] time 29.780 (15.501) data 0.000 (0.114) g_loss 1.1555 (1.4697) d_loss 1.6866 (1.6593) loss 2.8421 (3.1290) lr 1.0000e-05 eta 0:57:21
+epoch [1/1] batch [20/232] time 8.189 (22.311) data 0.000 (0.057) g_loss 0.9660 (1.2179) d_loss 1.9822 (1.6936) loss 2.9482 (2.9115) lr 1.0000e-05 eta 1:18:49
+epoch [1/1] batch [30/232] time 9.183 (22.915) data 0.001 (0.038) g_loss 0.9284 (1.0941) d_loss 1.6169 (1.6775) loss 2.5453 (2.7716) lr 1.0000e-05 eta 1:17:08
+epoch [1/1] batch [40/232] time 14.924 (21.680) data 0.001 (0.029) g_loss 0.9614 (1.0770) d_loss 1.7676 (1.6530) loss 2.7290 (2.7300) lr 1.0000e-05 eta 1:09:22
+epoch [1/1] batch [50/232] time 17.867 (20.778) data 0.001 (0.023) g_loss 0.9224 (1.0477) d_loss 1.5945 (1.6283) loss 2.5170 (2.6761) lr 1.0000e-05 eta 1:03:01
+epoch [1/1] batch [60/232] time 7.550 (20.005) data 0.001 (0.020) g_loss 0.8890 (1.0226) d_loss 1.5598 (1.5982) loss 2.4488 (2.6208) lr 1.0000e-05 eta 0:57:20
+epoch [1/1] batch [70/232] time 4.251 (19.772) data 0.001 (0.017) g_loss 0.8640 (1.0166) d_loss 1.2827 (1.5694) loss 2.1467 (2.5860) lr 1.0000e-05 eta 0:53:23
+epoch [1/1] batch [80/232] time 30.054 (19.972) data 0.001 (0.015) g_loss 0.8732 (1.0060) d_loss 1.2921 (1.5501) loss 2.1654 (2.5561) lr 1.0000e-05 eta 0:50:35
+epoch [1/1] batch [90/232] time 4.185 (19.491) data 0.001 (0.013) g_loss 1.0616 (1.0062) d_loss 1.3703 (1.5218) loss 2.4320 (2.5280) lr 1.0000e-05 eta 0:46:07
+epoch [1/1] batch [100/232] time 17.787 (19.571) data 0.000 (0.012) g_loss 1.0667 (0.9947) d_loss 1.5543 (1.5062) loss 2.6210 (2.5009) lr 1.0000e-05 eta 0:43:03
+epoch [1/1] batch [110/232] time 30.525 (19.679) data 0.001 (0.011) g_loss 1.0381 (1.0028) d_loss 1.4729 (1.4813) loss 2.5109 (2.4841) lr 1.0000e-05 eta 0:40:00
+epoch [1/1] batch [120/232] time 6.913 (19.225) data 0.001 (0.010) g_loss 0.8853 (0.9855) d_loss 1.0762 (1.4602) loss 1.9615 (2.4458) lr 1.0000e-05 eta 0:35:53
+epoch [1/1] batch [130/232] time 5.547 (18.605) data 0.001 (0.009) g_loss 1.1682 (0.9901) d_loss 1.1809 (1.4438) loss 2.3490 (2.4339) lr 1.0000e-05 eta 0:31:37
+epoch [1/1] batch [140/232] time 15.409 (18.137) data 0.000 (0.009) g_loss 0.8914 (0.9868) d_loss 1.4461 (1.4215) loss 2.3375 (2.4083) lr 1.0000e-05 eta 0:27:48
+epoch [1/1] batch [150/232] time 9.363 (17.741) data 0.001 (0.008) g_loss 0.9454 (0.9833) d_loss 1.1262 (1.4015) loss 2.0717 (2.3848) lr 1.0000e-05 eta 0:24:14
+epoch [1/1] batch [160/232] time 14.972 (17.394) data 0.001 (0.008) g_loss 0.9018 (0.9811) d_loss 1.1299 (1.3845) loss 2.0316 (2.3656) lr 1.0000e-05 eta 0:20:52
+epoch [1/1] batch [170/232] time 24.024 (17.220) data 0.001 (0.007) g_loss 1.4079 (0.9774) d_loss 1.0688 (1.3673) loss 2.4767 (2.3447) lr 1.0000e-05 eta 0:17:47
+epoch [1/1] batch [180/232] time 18.959 (17.113) data 0.000 (0.007) g_loss 0.8213 (0.9726) d_loss 1.2078 (1.3490) loss 2.0291 (2.3217) lr 1.0000e-05 eta 0:14:49
+epoch [1/1] batch [190/232] time 24.378 (16.956) data 0.000 (0.007) g_loss 0.9388 (0.9722) d_loss 0.9306 (1.3279) loss 1.8694 (2.3001) lr 1.0000e-05 eta 0:11:52
+epoch [1/1] batch [200/232] time 7.423 (16.735) data 0.001 (0.006) g_loss 1.2030 (0.9749) d_loss 1.0836 (1.3092) loss 2.2866 (2.2841) lr 1.0000e-05 eta 0:08:55
+epoch [1/1] batch [210/232] time 22.712 (16.659) data 0.001 (0.006) g_loss 0.8291 (0.9662) d_loss 0.8448 (1.2916) loss 1.6739 (2.2578) lr 1.0000e-05 eta 0:06:06
+epoch [1/1] batch [220/232] time 17.738 (16.489) data 0.000 (0.006) g_loss 0.8735 (0.9668) d_loss 0.9467 (1.2759) loss 1.8202 (2.2428) lr 1.0000e-05 eta 0:03:17
+epoch [1/1] batch [230/232] time 8.471 (16.354) data 0.000 (0.006) g_loss 1.0723 (0.9649) d_loss 0.9024 (1.2596) loss 1.9747 (2.2244) lr 1.0000e-05 eta 0:00:32
+
+Evaluate on the *val* set
+=> result
+* total: 531
+* correct: 280
+* accuracy: 52.7%
+* error: 47.3%
+* macro_f1: 39.9%
+
+Evaluate on the *val* set
+=> result
+* total: 675
+* correct: 431
+* accuracy: 63.9%
+* error: 36.1%
+* macro_f1: 65.8%
+
+Evaluate on the *val* set
+=> result
+* total: 656
+* correct: 371
+* accuracy: 56.6%
+* error: 43.4%
+* macro_f1: 44.3%
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage2/generator/model-best.pth.tar
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage2/discriminator/model-best.pth.tar
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage2/generator/model.pth.tar-1
+Checkpoint saved to /root/autodl-tmp/spg-unified-20261202/smoke/VLCS/trial1/env0/stage2/discriminator/model.pth.tar-1
+
+Evaluate on the *test* set
+=> result
+* total: 283
+* correct: 238
+* accuracy: 84.1%
+* error: 15.9%
+* macro_f1: 81.8%

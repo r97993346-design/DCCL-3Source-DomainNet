@@ -1,0 +1,52 @@
+Environment:
+	Python: 3.10.8
+	PyTorch: 2.5.1+cu121
+	Torchvision: 0.20.1+cu121
+	CUDA: 12.1
+	CUDNN: 90100
+	NumPy: 2.2.6
+	PIL: 12.0.0
+Args:
+	algorithm: DPLCLIP
+	checkpoint_freq: 300
+	data_dir: /root/autodl-tmp/outputs/dpl_eq6_vlcs_first_trial1_20261202/data_aliases
+	dataset: PACS
+	holdout_fraction: 0.2
+	hparams: {"backbone": "clip", "clip_backbone": "ViT-B/16"}
+	hparams_seed: 0
+	output_dir: /root/autodl-tmp/outputs/dpl_eq6_vlcs_first_trial1_20261202/formal/PACS/env1
+	save_model_every_checkpoint: False
+	seed: 699580622
+	skip_model_save: False
+	steps: None
+	task: domain_generalization
+	test_envs: [1]
+	trial_seed: 1
+	uda_holdout_fraction: 0
+HParams:
+	backbone: clip
+	batch_size: 32
+	class_balanced: False
+	clip_backbone: ViT-B/16
+	clip_transform: True
+	data_augmentation: True
+	lr: 0.001
+	mlp_depth: 3
+	mlp_dropout: 0.1
+	mlp_width: 512
+	momentum: 0.1
+	nonlinear_classifier: False
+	num_domain_tokens: 16
+	resnet18: False
+	resnet_dropout: 0.0
+	test_envs: [1]
+	weight_decay: 0.0
+Using clip_transform ViT-B/16
+Set self.clip_model.parameters.reguires_grad = False!
+/root/autodl-tmp/outputs/dpl_eq6_vlcs_first_trial1_20261202/upstream/domainbed/algorithms.py:187: FutureWarning: `nn.init.xavier_uniform` is now deprecated in favor of `nn.init.xavier_uniform_`.
+  torch.nn.init.xavier_uniform(m.weight)
+env0_in_acc   env0_out_acc  env1_in_acc   env1_out_acc  env2_in_acc   env2_out_acc  env3_in_acc   env3_out_acc  epoch         loss          step          step_time    
+0.7986577181  0.8044009780  0.8630063966  0.8782051282  0.7485029940  0.7485029940  0.8142493639  0.8165605096  0.0000000000  0.9830294847  0             0.8224723339 
+0.9890176937  0.9902200489  0.9909381663  0.9871794872  1.0000000000  1.0000000000  0.9452926209  0.9490445860  7.1856287425  0.0823099437  300           0.4765495046 
+0.9926784625  0.9877750611  0.9861407249  0.9807692308  1.0000000000  1.0000000000  0.9487913486  0.9477707006  14.371257485  0.0671387872  600           0.4772055896 
+0.9938987187  0.9902200489  0.9877398721  0.9829059829  1.0000000000  1.0000000000  0.9526081425  0.9515923567  21.556886227  0.0584102517  900           0.4819069187 

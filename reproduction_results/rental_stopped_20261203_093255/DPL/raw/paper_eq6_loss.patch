@@ -1,0 +1,20 @@
+--- a/domainbed/algorithms.py
++++ b/domainbed/algorithms.py
+@@ -219,7 +219,16 @@
+         image_features = image_features / image_features.norm(dim=-1, keepdim=True)
+         text_features = text_features / text_features.norm(dim=-1, keepdim=True)
+         logits_per_image = self.clip_model.logit_scale.exp() * image_features @ text_features.t()
+-        loss = F.cross_entropy(logits_per_image, all_y)
++        # Eq. (6)-(7): score each domain against its own class prompts.
++        domain_sizes = [len(x) for x in all_x]
++        num_classes = len(self.hparams['class_names'])
++        domain_losses = []
++        for i, (scores, labels) in enumerate(zip(
++            logits_per_image.split(domain_sizes), all_y.split(domain_sizes)
++        )):
++            own_scores = scores[:, i * num_classes : (i + 1) * num_classes]
++            domain_losses.append(F.cross_entropy(own_scores, labels))
++        loss = torch.stack(domain_losses).mean()
+             
+         self.optimizer.zero_grad()
+         loss.backward()
