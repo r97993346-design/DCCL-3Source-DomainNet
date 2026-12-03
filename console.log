@@ -166,3 +166,8 @@ WAIT_BEFORE_MODEL_LOAD 15365574656 50848595968
 WAIT_BEFORE_MODEL_LOAD 15354777600 50848595968
 We suggest you to set `torch_dtype=torch.float16` for better efficiency with AWQ.
 Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.89s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.67s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.71s/it]
+Traceback (most recent call last):
+  File "/media/hooasia/data/qwen_vl_environment_80_20261203/worker.py", line 87, in <module>
+    else:raise RuntimeError('Invalid batch '+str(batch))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Invalid batch 3
