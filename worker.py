@@ -9,6 +9,7 @@ if sys.prefix!=str(V):
  subprocess.run([str(V/'bin/pip'),'install','autoawq-kernels','datasets==3.3.2','huggingface_hub==0.30.2','zstandard'],check=True)
  os.execv(str(V/'bin/python'),[str(V/'bin/python'),str(__file__)])
 subprocess.run([str(V/'bin/pip'),'install','huggingface_hub==0.30.2','datasets==3.3.2'],check=True)
+os.environ['HF_HUB_DISABLE_XET']='1'
 import torch
 from huggingface_hub import snapshot_download,HfApi
 from transformers import Qwen2_5_VLForConditionalGeneration,AutoTokenizer
