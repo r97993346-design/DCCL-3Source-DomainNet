@@ -1,0 +1,59 @@
+import json,os,subprocess,sys,re,random
+from pathlib import Path
+R=Path(__file__).resolve().parent
+V=R/'env'
+if sys.prefix!=str(V):
+ subprocess.run(['/home/hooasia/miniconda3/bin/python','-m','venv',str(V)],check=True)
+ subprocess.run([str(V/'bin/pip'),'install','torch==2.6.0','torchvision==0.21.0','transformers==4.51.3','accelerate','huggingface_hub','sentencepiece','safetensors'],check=True)
+ subprocess.run([str(V/'bin/pip'),'install','autoawq==0.2.9','--no-deps'],check=True)
+ os.execv(str(V/'bin/python'),[str(V/'bin/python'),str(__file__)])
+import torch
+from huggingface_hub import snapshot_download,HfApi
+from transformers import Qwen2_5_VLForConditionalGeneration,AutoTokenizer
+model_id='Qwen/Qwen2.5-VL-7B-Instruct-AWQ'
+revision=HfApi().model_info(model_id).sha
+path=snapshot_download(model_id,revision=revision,cache_dir=str(R/'models'))
+torch.manual_seed(42);random.seed(42)
+config=dict(model=model_id,revision=revision,seed=42,precision='AWQ 4bit',batch_size=1,max_new_tokens=1400,temperature=.7,top_p=.9)
+(R/'generation_config.json').write_text(json.dumps(config,indent=2))
+model=Qwen2_5_VLForConditionalGeneration.from_pretrained(path,local_files_only=True,torch_dtype=torch.float16,device_map={'':'cuda:0'},attn_implementation='eager')
+tokenizer=AutoTokenizer.from_pretrained(path,local_files_only=True)
+factors=['artistic representation','lighting and color','background and scene','viewpoint and composition','scale and camera distance','occlusion and visibility','image acquisition quality','combined environmental changes']
+all_text=[]
+for batch,factor in enumerate(factors):
+ for attempt in range(4):
+  prompt='Generate exactly 10 distinct complex realistic English image-environment templates about '+factor+'. Each string must contain exactly one literal {class}. No concrete category names, category-specific traits, synonyms of other entries, headings or numbering. Use neutral syntax suitable for any object class. 20-35 words each. Return ONLY a JSON array of 10 strings. Existing templates to avoid: '+json.dumps(all_text)
+  text=tokenizer.apply_chat_template([{'role':'user','content':prompt}],tokenize=False,add_generation_prompt=True)
+  inputs=tokenizer(text,return_tensors='pt').to('cuda:0')
+  with torch.inference_mode():
+   output=model.generate(**inputs,max_new_tokens=1400,do_sample=True,temperature=.7,top_p=.9)
+  raw=tokenizer.decode(output[0,inputs.input_ids.shape[1]:],skip_special_tokens=True)
+  (R/f'batch_{batch}_attempt_{attempt}.txt').write_text(raw)
+  try:
+   texts=json.loads(raw[raw.index('['):raw.rindex(']')+1])
+   assert len(texts)==10 and all(isinstance(x,str) and x.count('{class}')==1 and x.count('{')==x.count('}')==1 for x in texts)
+   assert len(set(x.lower() for x in all_text+texts))==len(all_text)+10
+  except (ValueError,AssertionError):continue
+  break
+ else:raise RuntimeError('Invalid batch '+str(batch))
+ all_text+=texts
+ (R/f'batch_{batch}.json').write_text(json.dumps(texts,indent=2))
+ (R/'templates.json').write_text(json.dumps(all_text,indent=2))
+# Use the existing CLIP tokenizer in a separate CPU subprocess.
+qa="""import json,clip
+from pathlib import Path
+r=Path(%r)
+texts=json.loads((r/'templates.json').read_text())
+checks=[]
+for t in texts:
+ row={'template':t,'placeholder_ok':t.count('{class}')==1,'lengths':{}}
+ for label in ['object','empty','black and white warbler']:
+  ids=clip.tokenize(t.replace('{class}',label),truncate=False)
+  row['lengths'][label]=int((ids!=0).sum())
+ checks.append(row)
+(r/'quality_report.json').write_text(json.dumps({'count':len(texts),'checks':checks,'grammar_review':'English grammar and empty-class semantic suitability require review; tokenizer and placeholder checks automated'},indent=2))
+""" % str(R)
+subprocess.run(['/home/hooasia/miniconda3/envs/dccl/bin/python','-c',qa],check=True)
+(R/'completed.json').write_text(json.dumps({'completed':True,'templates':80,'peak_allocated_gpu_bytes':torch.cuda.max_memory_allocated()}))
+del model
+torch.cuda.empty_cache()
