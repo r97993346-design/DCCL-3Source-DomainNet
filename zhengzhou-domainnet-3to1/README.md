@@ -9,4 +9,4 @@ Completed 15,000 updates per method. Source domains: Clipart, Painting, Sketch. 
 
 Relative error reduction on full Real: 50.6458% (strictly greater than 10%). Subset-specific reductions are unavailable.
 
-The archive contains the server logs, effective configs, result JSON, shared split indices and the exact launch scripts. Both methods pinned code commit 6266ccbc567fd686d2e1a8ea5f12e5043fcda57e. The checked-out branch was main. PEGO upstream commit: fb8700b492b0db168e1fb56b54d1631026c4f11.
+The archive contains the server logs, effective configs, result JSON, shared split indices and the exact launch scripts. Both methods pinned code commit 6266ccbc567fd686d2e1a8ea5f12e5043fcda57e. The checked-out branch was main. PEGO upstream commit: fb8700b4b92b0db168e1fb56b54d1631026c4f11.

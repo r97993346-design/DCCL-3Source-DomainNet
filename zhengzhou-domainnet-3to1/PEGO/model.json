@@ -1,0 +1,45 @@
+{
+  "backbone": "OpenAI CLIP ViT-B/16",
+  "trainable_parameters": 766809,
+  "total_parameters": 86959449,
+  "training_seed": 2117414984,
+  "training_seed_hash_input": [
+    "DomainNet",
+    "PEGO",
+    [
+      4
+    ],
+    0,
+    1
+  ],
+  "hparams": {
+    "data_augmentation": true,
+    "val_augment": false,
+    "resnet18": false,
+    "resnet_dropout": 0.0,
+    "class_balanced": false,
+    "optimizer": "adam",
+    "freeze_bn": true,
+    "pretrained": true,
+    "lr": 0.0005,
+    "batch_size": 32,
+    "weight_decay": 0.0,
+    "swad": false,
+    "swad_kwargs": {
+      "n_converge": 3,
+      "n_tolerance": 6,
+      "tolerance_ratio": 0.3
+    },
+    "test_batchsize": 128,
+    "model": "clip_vit-b16_lora",
+    "feat_layers": "stem_block",
+    "ld": 0.001,
+    "lr_mult": 10.0,
+    "peft_hp": 4,
+    "lora_nums": 4
+  },
+  "free_vram_before_train_bytes": 42732879872,
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "gpu": "NVIDIA RTX 6000D"
+}
