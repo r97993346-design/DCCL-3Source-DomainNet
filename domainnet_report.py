@@ -50,6 +50,7 @@ def summarize():
 
 
 def publish_local(report):
+    RESULTS.mkdir(parents=True, exist_ok=True)
     for filename in ("protocol.json", "splits.npz", "sampling_reference.json"):
         shutil.copy2(RUN / filename, RESULTS / filename)
     for method in report["methods"]:
