@@ -162,16 +162,9 @@ def run(method):
         time.sleep(10)
     old_peak = math.ceil(json_read(OLD / method / "training_complete.json")["peak_vram_bytes"] / 2**20)
     minimum_budget = old_peak + 1024
-    smoke_peak = managed_run(method, "smoke", minimum_budget)
-    both = [RUN / name / "smoke/complete.json" for name in GPU]
-    while not all(path.exists() for path in both):
-        json_write(state, {"state": "waiting_for_other_smoke", "gpu": GPU[method]})
-        other = next(name for name in GPU if name != method)
-        other_state = json_read(RUN / other / "state.json", {})
-        if other_state.get("state") in ("failed", "stopped"):
-            raise SystemExit("The other method failed the protocol smoke check")
-        time.sleep(10)
-    assert json_read(RUN / "ERM/smoke/sampling.json") == json_read(RUN / "PEGO/smoke/sampling.json")
+    smoke = json_read(destination / "smoke/complete.json")
+    smoke_peak = smoke["peak_vram_mib"] if smoke else managed_run(method, "smoke", minimum_budget)
+    assert json_read(destination / "smoke/sampling.json") == json_read(RUN / "sampling_reference.json")
     managed_run(method, "formal", max(minimum_budget, smoke_peak + 1024))
 
 
