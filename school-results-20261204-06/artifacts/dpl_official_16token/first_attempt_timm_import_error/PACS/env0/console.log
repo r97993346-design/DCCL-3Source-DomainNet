@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/hooasia/lgg/projects/dplclip-upstream-53b1ff4/domainbed/scripts/train.py", line 21, in <module>
+    from domainbed import algorithms
+  File "/home/hooasia/lgg/projects/dplclip-upstream-53b1ff4/domainbed/algorithms.py", line 10, in <module>
+    from domainbed import networks
+  File "/home/hooasia/lgg/projects/dplclip-upstream-53b1ff4/domainbed/networks.py", line 10, in <module>
+    from domainbed.lib import vision_transformer
+  File "/home/hooasia/lgg/projects/dplclip-upstream-53b1ff4/domainbed/lib/vision_transformer.py", line 88, in <module>
+    class DeiT(torch.nn.Module):
+  File "/home/hooasia/lgg/projects/dplclip-upstream-53b1ff4/domainbed/lib/vision_transformer.py", line 90, in DeiT
+    'DeiT': timm.models.vision_transformer.deit_base_distilled_patch16_224
+AttributeError: module 'timm.models.vision_transformer' has no attribute 'deit_base_distilled_patch16_224'

@@ -1,0 +1,21 @@
+{
+  "code": "/home/hooasia/lgg/projects/dplclip-upstream-53b1ff4",
+  "commit": "53b1ff4456a8c27fbe8f0e03d8d2136ac85ccace",
+  "data_dir": "/home/hooasia/lgg/data/repro_dccl_data",
+  "datasets": [
+    "PACS",
+    "VLCS"
+  ],
+  "gpu": 1,
+  "trial_seed": 1,
+  "hparams_seed": 0,
+  "updates": 5001,
+  "checkpoint_freq": 300,
+  "holdout_fraction": 0.2,
+  "num_domain_tokens": 16,
+  "hparams_overrides": {
+    "backbone": "clip",
+    "clip_backbone": "ViT-B/16"
+  },
+  "runtime_compatibility": "timm 1.0.25: restore the legacy DeiT import name in the launcher; DPLCLIP uses OpenAI CLIP"
+}

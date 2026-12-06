@@ -1,0 +1,30 @@
+Set self.clip_model.parameters.reguires_grad = False!
+/media/hooasia/data/dplclip_upstream_n4_20261204-code/DCCL/DCCL/domainbed/algorithms/dplclip_upstream_vendor.py:114: FutureWarning: `nn.init.xavier_uniform` is now deprecated in favor of `nn.init.xavier_uniform_`.
+  torch.nn.init.xavier_uniform(m.weight)
+Traceback (most recent call last):
+  File "/media/hooasia/data/dplclip_upstream_n4_20261204-code/DCCL/DCCL/scripts/dplclip_upstream/run_vlcs.py", line 242, in <module>
+    else:train(args.fold)
+  File "/media/hooasia/data/dplclip_upstream_n4_20261204-code/DCCL/DCCL/scripts/dplclip_upstream/run_vlcs.py", line 217, in train
+    for x,y in loader:
+  File "<string>", line 70, in __iter__
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 701, in __next__
+    data = self._next_data()
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 757, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/torch/utils/data/_utils/fetch.py", line 50, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/torch/utils/data/dataset.py", line 420, in __getitems__
+    return [self.dataset[self.indices[idx]] for idx in indices]
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/torch/utils/data/dataset.py", line 420, in <listcomp>
+    return [self.dataset[self.indices[idx]] for idx in indices]
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/torchvision/datasets/folder.py", line 245, in __getitem__
+    sample = self.loader(path)
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/torchvision/datasets/folder.py", line 284, in default_loader
+    return pil_loader(path)
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/torchvision/datasets/folder.py", line 264, in pil_loader
+    return img.convert("RGB")
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/PIL/Image.py", line 972, in convert
+    self.load()
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/site-packages/PIL/ImageFile.py", line 391, in load
+    raise OSError(msg)
+OSError: image file is truncated (99 bytes not processed)

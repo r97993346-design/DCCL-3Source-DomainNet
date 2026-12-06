@@ -1,0 +1,108 @@
+{
+  "experiment": "Official DPL core + n=4 + a photo of a initialization",
+  "algorithm": "DPLCLIPUpstream",
+  "official_repository": "https://github.com/shogi880/DPLCLIP",
+  "official_commit": "53b1ff4456a8c27fbe8f0e03d8d2136ac85ccace",
+  "base_framework_commit": "334240aea0513c24e2bfbd6f8736493f1f0407a1",
+  "host": "hooasia-Super-Server",
+  "physical_gpu": 1,
+  "cuda_visible_devices": "1",
+  "dataset": "TerraIncognita",
+  "trial_seed": 1,
+  "training_seeds": [
+    1699798815,
+    542344157,
+    692289322,
+    180733564
+  ],
+  "context_tokens": 4,
+  "context_initialization": "a photo of a; token embeddings 1:5; final MLP weight=0; bias=flattened embeddings; no prompt residual",
+  "optimizer": "SGD",
+  "lr": 0.001,
+  "momentum": 0.1,
+  "weight_decay": 0,
+  "scheduler": null,
+  "swad": false,
+  "mlp_depth": 3,
+  "mlp_width": 512,
+  "mlp_dropout": 0.1,
+  "updates": 5001,
+  "checkpoint_freq": 300,
+  "evaluation_steps": [
+    0,
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000,
+    3300,
+    3600,
+    3900,
+    4200,
+    4500,
+    4800,
+    5000
+  ],
+  "eval_count": 18,
+  "step_definition": "zero-indexed step follows its update; step0 means updates1",
+  "source_batch": 32,
+  "total_train_batch": 96,
+  "train_logits_shape": [
+    96,
+    30
+  ],
+  "predict_logits_shape": [
+    "B",
+    10
+  ],
+  "eval_batch_size": 64,
+  "drop_last": false,
+  "train_workers": 0,
+  "eval_workers": 0,
+  "worker_reason": "Retain previous official-DPL protocol adapter worker setting; supports persistent deterministic random eval grouping",
+  "eval_grouping": "Pinned official persistent RandomSampler + BatchSampler(batch_size=64,drop_last=False); isolated persistent evaluation RNG",
+  "selection": "equal mean source out accuracies, earliest tie; target in/out at same step",
+  "training_seed_policy": "Reuse actual CIPTDCCL mainline per-target seeds; do not hash DPLCLIPUpstream",
+  "dataset_split_policy": "Exact exported current mainline sample indices; independently revalidated against current split algorithm",
+  "gate": "school GPU1 has no existing compute processes, system MemAvailable > 10 GiB",
+  "numerical_check": {
+    "logits": {
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    "loss": {
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    "mlp_sgd": {
+      "atol": 1e-07,
+      "rtol": 1e-06
+    },
+    "initial_context": {
+      "atol": 0,
+      "rtol": 0
+    },
+    "clip_weights": "exact SHA256 before/after",
+    "required_status": "PASS before any formal fold"
+  },
+  "interrupted_fold_policy": "Archive interrupted result files and restart that fold from initialization; completed folds skipped only with updates5001",
+  "direct_start_override": {
+    "user_instruction": "\u76f4\u63a5\u8fd0\u884c",
+    "allow_gpu1_sharing": true,
+    "numerical_checks_still_required": true,
+    "memory_gate": "MemAvailable > 10 GiB"
+  },
+  "dependency": "OfficeHome four complete folds and execution lock released",
+  "queue": "dpl_terra_seed1_n4_gpu1",
+  "domain_order": [
+    "L100",
+    "L38",
+    "L43",
+    "L46"
+  ]
+}
