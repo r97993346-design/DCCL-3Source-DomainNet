@@ -1,0 +1,38 @@
+{
+  "method": "ERM",
+  "backbone": "ImageNet-1K V1 ResNet-50",
+  "trainable_parameters": 24214937,
+  "total_parameters": 24214937,
+  "hparams": {
+    "data_augmentation": true,
+    "val_augment": false,
+    "resnet18": false,
+    "resnet_dropout": 0.0,
+    "class_balanced": false,
+    "optimizer": "adam",
+    "freeze_bn": true,
+    "pretrained": true,
+    "lr": 5e-05,
+    "batch_size": 32,
+    "weight_decay": 0.0,
+    "swad": false,
+    "swad_kwargs": {
+      "n_converge": 3,
+      "n_tolerance": 6,
+      "tolerance_ratio": 0.3
+    },
+    "test_batchsize": 128,
+    "model": "resnet50",
+    "feat_layers": "stem_block",
+    "ld": 0.1,
+    "lr_mult": 10.0,
+    "peft_hp": 1,
+    "lora_nums": 1
+  },
+  "protocol": "1a2d9f44a5e3a2841cc164ecd2934a723b0ad1a03b7d8908174a34bc70319aa1",
+  "seed": 1308734367,
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "gpu": "NVIDIA RTX 6000D",
+  "code": "49816a5b70d4fd428a42e3d97ae2e79f03cba806"
+}
