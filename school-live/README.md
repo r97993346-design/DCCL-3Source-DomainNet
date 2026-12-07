@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T16:31:25.992122 Asia/Shanghai.
+Updated 2026-12-07T16:37:15.729954 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -28,7 +28,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 | pacs_seed_check_prompt_trial0_20261207_132326 | A2_fixed0_check300_P4 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A3_hash_trial0_check100_P4 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A4_hash_trial0_check100_P8 | 0/4 | pending | pending | pending |
-| oh_prompt_check_fixedseed_search_20261207 | A1_P8_check300_hash | 2/4 | pending | pending | pending |
+| oh_prompt_check_fixedseed_search_20261207 | A1_P8_check300_hash | 3/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A2_P16_check300_hash | 0/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A3_P4_check100_hash | 0/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A4_P4_check300_fixed0 | 0/4 | pending | pending | pending |
@@ -40,7 +40,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 9b3f38dd809fc3e4553c6cc44f442ca79b9dcf11f2ee1ea12b94d8e5b8bfca0d.
+Archive SHA-256 5718dfb31b872f3c1ed468b5c34367603bef548fe95e1a4d5910bc4e8e59daf5.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
