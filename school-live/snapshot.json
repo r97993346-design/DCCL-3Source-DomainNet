@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:20:45.727022",
+  "generated_at": "2026-12-07T17:26:08.101224",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -10205,11 +10205,12 @@
     "oh_prompt_check_fixedseed_search_20261207": {
       "state": {
         "state": "RUNNING",
-        "case": "A1_P8_check300_hash",
-        "fold": 3,
-        "pid": 2785046,
+        "case": "A2_P16_check300_hash",
+        "fold": 0,
+        "pid": 2935543,
         "complete": {
-          "A1_P8_check300_hash": "RUNNING"
+          "A1_P8_check300_hash": "COMPLETE",
+          "A2_P16_check300_hash": "RUNNING"
         }
       },
       "cases": {
@@ -10648,8 +10649,8 @@
             },
             {
               "fold": "env3",
-              "last_step": 4500,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 3900,
               "source_val": 0.8916801295536521,
               "iid": 0.919104991394148,
@@ -10750,10 +10751,27 @@
                   "source_val": 0.8912983044295588,
                   "test_in": 0.9162363740676994,
                   "test_out": 0.8966704936854191
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.8912983044295588,
+                  "test_in": 0.9165232358003442,
+                  "test_out": 0.8955223880597015
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.8912983044295588,
+                  "test_in": 0.9165232358003442,
+                  "test_out": 0.8966704936854191
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.8945725854299509,
+            "iid": 0.8504026157864368,
+            "test_out": 0.8545354938252866
+          }
         },
         "A2_P16_check300_hash": {
           "expected_folds": 4,
@@ -11396,7 +11414,25 @@
             "cipt_rd_weight": 0.0,
             "cipt_mcc_weight": 0.0
           },
-          "folds": []
+          "folds": [
+            {
+              "fold": "env1",
+              "last_step": 0,
+              "complete": false,
+              "best_step": 0,
+              "source_val": 0.8482568019339399,
+              "iid": 0.6710588235294118,
+              "test_out": 0.6779661016949152,
+              "checkpoints": [
+                {
+                  "step": 0,
+                  "source_val": 0.8482568019339399,
+                  "test_in": 0.6710588235294118,
+                  "test_out": 0.6779661016949152
+                }
+              ]
+            }
+          ]
         },
         "A3_LR2e-5_cosine_P16": {
           "expected_folds": 2,
@@ -11904,7 +11940,7 @@
             },
             {
               "fold": "env3",
-              "last_step": 1200,
+              "last_step": 2400,
               "complete": false,
               "best_step": 1200,
               "source_val": 0.9953155148754169,
@@ -11940,6 +11976,30 @@
                   "source_val": 0.9953155148754169,
                   "test_in": 0.9068066157760815,
                   "test_out": 0.9044585987261147
+                },
+                {
+                  "step": 1500,
+                  "source_val": 0.9953155148754169,
+                  "test_in": 0.9036259541984732,
+                  "test_out": 0.9070063694267516
+                },
+                {
+                  "step": 1800,
+                  "source_val": 0.9953155148754169,
+                  "test_in": 0.9061704834605598,
+                  "test_out": 0.9095541401273886
+                },
+                {
+                  "step": 2100,
+                  "source_val": 0.9953155148754169,
+                  "test_in": 0.9039440203562341,
+                  "test_out": 0.9095541401273886
+                },
+                {
+                  "step": 2400,
+                  "source_val": 0.9953155148754169,
+                  "test_in": 0.9061704834605598,
+                  "test_out": 0.9082802547770701
                 }
               ]
             }
@@ -12007,5 +12067,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "f1c0b62719706028bed6e19506eb0046b9693af1878c854f80d9e21838a5d580"
+  "archive_sha256": "bdf54c8973b5a3c92939c83287b9aaeab69a35911e0b991677a1bf2229f26bc3"
 }
