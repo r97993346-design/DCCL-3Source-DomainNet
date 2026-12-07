@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T21:44:30.261807 Asia/Shanghai.
+Updated 2026-12-07T21:49:50.888146 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -37,7 +37,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 | vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A3_LR2e-5_cosine_P16 | 2/2 | 91.1504 | 72.3715 | 71.4474 |
 | pacs_prompt8_lr_search_trial1_20261207_153847 | A1_LR2e-5_P8 | 4/4 | 98.7128 | 96.8132 | 96.8554 |
 | pacs_prompt8_lr_search_trial1_20261207_153847 | A2_LR3e-5_P8 | 4/4 | 98.7498 | 96.8955 | 97.0197 |
-| pacs_prompt4_lr3e5_trial1_20261207_210614 | P4_LR3e-5 | 1/4 | pending | pending | pending |
+| pacs_prompt4_lr3e5_trial1_20261207_210614 | P4_LR3e-5 | 2/4 | pending | pending | pending |
 | oh_lr_prompt_joint_search_20261207 | A1_LR2.5e-5_P8 | 0/4 | pending | pending | pending |
 | oh_lr_prompt_joint_search_20261207 | A2_LR2.5e-5_P16 | 0/4 | pending | pending | pending |
 | oh_lr_prompt_joint_search_20261207 | A3_LR3e-5_P8 | 0/4 | pending | pending | pending |
@@ -45,7 +45,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 d8273420811672343f6ecacc988732d77b895dcd168fc51ba9099bd762c593f9.
+Archive SHA-256 5a9809b43b2589101a83fdc7ec35858cc5b3475d02ec56d7c157fddaa5d13f09.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
