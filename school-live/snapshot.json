@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:27:38.926399",
+  "generated_at": "2026-12-08T05:33:07.361366",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -14355,8 +14355,8 @@
       "state": {
         "state": "RUNNING",
         "case": "A3_LR3e-5_P8",
-        "fold": 1,
-        "pid": 753609,
+        "fold": 2,
+        "pid": 905419,
         "complete": {
           "A1_LR2.5e-5_P8": "COMPLETE",
           "A2_LR2.5e-5_P16": "COMPLETE",
@@ -15679,8 +15679,8 @@
             },
             {
               "fold": "env1",
-              "last_step": 4200,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 4200,
               "source_val": 0.9307991645063709,
               "iid": 0.7133447880870561,
@@ -15775,6 +15775,24 @@
                   "source_val": 0.9307991645063709,
                   "test_in": 0.7133447880870561,
                   "test_out": 0.7193585337915235
+                },
+                {
+                  "step": 4500,
+                  "source_val": 0.9279788083890632,
+                  "test_in": 0.713631156930126,
+                  "test_out": 0.7193585337915235
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.9276673217376609,
+                  "test_in": 0.713631156930126,
+                  "test_out": 0.720504009163803
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.9276673217376609,
+                  "test_in": 0.7142038946162658,
+                  "test_out": 0.720504009163803
                 }
               ]
             }
@@ -15862,13 +15880,14 @@
     "terra_rd_lr_prompt_10groups_20261207_221321": {
       "state": {
         "state": "RUNNING",
-        "case": "A03_RD1_LR2.5e-05_P8",
-        "fold": 3,
-        "pid": 786987,
+        "case": "A04_RD1_LR2.5e-05_P16",
+        "fold": 0,
+        "pid": 907687,
         "complete": {
           "A01_RD1.5_LR2e-05_P4": "COMPLETE",
           "A02_RD1_LR2.5e-05_P4": "COMPLETE",
-          "A03_RD1_LR2.5e-05_P8": "RUNNING"
+          "A03_RD1_LR2.5e-05_P8": "COMPLETE",
+          "A04_RD1_LR2.5e-05_P16": "RUNNING"
         }
       },
       "cases": {
@@ -17524,12 +17543,12 @@
             },
             {
               "fold": "env3",
-              "last_step": 3900,
-              "complete": false,
-              "best_step": 3900,
-              "source_val": 0.7772611811947392,
-              "iid": 0.4550837076357697,
-              "test_out": 0.4354575163398693,
+              "last_step": 5000,
+              "complete": true,
+              "best_step": 4800,
+              "source_val": 0.7798492217317446,
+              "iid": 0.45630869742752145,
+              "test_out": 0.43790849673202614,
               "checkpoints": [
                 {
                   "step": 0,
@@ -17614,10 +17633,39 @@
                   "source_val": 0.7772611811947392,
                   "test_in": 0.4550837076357697,
                   "test_out": 0.4354575163398693
+                },
+                {
+                  "step": 4200,
+                  "source_val": 0.7798486965699291,
+                  "test_in": 0.4565128623928134,
+                  "test_out": 0.43300653594771243
+                },
+                {
+                  "step": 4500,
+                  "source_val": 0.7757260215132146,
+                  "test_in": 0.4532462229481421,
+                  "test_out": 0.43300653594771243
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.7798492217317446,
+                  "test_in": 0.45630869742752145,
+                  "test_out": 0.43790849673202614
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.7795073413898642,
+                  "test_in": 0.45569620253164556,
+                  "test_out": 0.43300653594771243
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.7527383481652932,
+            "iid": 0.4913322523516468,
+            "test_out": 0.4917147617660943
+          }
         },
         "A04_RD1_LR2.5e-05_P16": {
           "expected_folds": 4,
@@ -18393,5 +18441,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "25019e1a8fdaa93e155f864fdde1b6388ff596864dd473db7722c044a3cb3bbe"
+  "archive_sha256": "0acd803be3d7145a0fa8cfc387c6addaeccc303d7e6286d27e2e91425643551f"
 }
