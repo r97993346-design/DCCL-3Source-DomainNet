@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T14:24:56.766332 Asia/Shanghai.
+Updated 2026-12-07T14:30:12.969135 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -34,7 +34,7 @@ Accuracies in snapshot.json are fractions. Tables below use percentages.
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 f269f357e604ba8c1ab7bae0f47ca3afae614a1e50a595388946c321f2fe9cf9.
+Archive SHA-256 0cc59c7d99cc285237cec2294086a187803d313078c3215067a3df1e73fab846.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
