@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:29:19.526740",
+  "generated_at": "2026-12-07T15:31:17.779655",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -144,6 +144,7 @@
       },
       "cases": {
         "A1": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -702,6 +703,7 @@
           }
         },
         "A2": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -1260,6 +1262,7 @@
           }
         },
         "A3": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -1864,6 +1867,7 @@
       },
       "cases": {
         "A1": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -2422,6 +2426,7 @@
           }
         },
         "A2": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -2980,6 +2985,7 @@
           }
         },
         "B1": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -3538,6 +3544,7 @@
           }
         },
         "B2": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -4096,6 +4103,7 @@
           }
         },
         "B3": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -4508,6 +4516,7 @@
       },
       "cases": {
         "W1_RD0.025": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -5099,6 +5108,7 @@
           }
         },
         "W2_RD0.05": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -5690,6 +5700,7 @@
           }
         },
         "W3_RD0.1": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -6281,6 +6292,7 @@
           }
         },
         "W4_RD0.15": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -6872,6 +6884,7 @@
           }
         },
         "W5_RD0.2": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -7494,6 +7507,7 @@
       },
       "cases": {
         "A1_LR1e-5_P4": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -8369,6 +8383,7 @@
           ]
         },
         "A2_LR2e-5_P8": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -8478,6 +8493,7 @@
           "folds": []
         },
         "A3_LR1e-5_P8": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -8601,6 +8617,7 @@
       },
       "cases": {
         "A1_fixed0_check100_P4": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -9932,6 +9949,7 @@
           }
         },
         "A2_fixed0_check300_P4": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -9986,9 +10004,28 @@
             "cipt_rd_weight": 3.0,
             "cipt_mcc_weight": 0.0
           },
-          "folds": []
+          "folds": [
+            {
+              "fold": "env0",
+              "last_step": 0,
+              "complete": false,
+              "best_step": 0,
+              "source_val": 0.9587838205672601,
+              "iid": 0.971934106162294,
+              "test_out": 0.9779951100244498,
+              "checkpoints": [
+                {
+                  "step": 0,
+                  "source_val": 0.9587838205672601,
+                  "test_in": 0.971934106162294,
+                  "test_out": 0.9779951100244498
+                }
+              ]
+            }
+          ]
         },
         "A3_hash_trial0_check100_P4": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -10046,6 +10083,7 @@
           "folds": []
         },
         "A4_hash_trial0_check100_P8": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -10116,6 +10154,7 @@
       },
       "cases": {
         "A1_P8_check300_hash": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -10311,7 +10350,7 @@
             },
             {
               "fold": "env1",
-              "last_step": 3900,
+              "last_step": 4200,
               "complete": false,
               "best_step": 3900,
               "source_val": 0.9273053297722429,
@@ -10401,12 +10440,19 @@
                   "source_val": 0.9273053297722429,
                   "test_in": 0.7196449026345934,
                   "test_out": 0.7250859106529209
+                },
+                {
+                  "step": 4200,
+                  "source_val": 0.9265399260217646,
+                  "test_in": 0.7176403207331042,
+                  "test_out": 0.722794959908362
                 }
               ]
             }
           ]
         },
         "A2_P16_check300_hash": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -10483,6 +10529,7 @@
           "folds": []
         },
         "A3_P4_check100_hash": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -10559,6 +10606,7 @@
           "folds": []
         },
         "A4_P4_check300_fixed0": {
+          "expected_folds": 4,
           "config": {
             "optimizer": "adam",
             "weight_decay": 0.0,
@@ -10635,8 +10683,252 @@
           "folds": []
         }
       }
+    },
+    "vlcs_labelme_sun_lr_diagnostic_20261207_152845": {
+      "state": {
+        "state": "RUNNING",
+        "case": "A1_LR3e-5_cosine_P8",
+        "fold": 1,
+        "pid": 2593533,
+        "complete": {
+          "A1_LR3e-5_cosine_P8": "RUNNING"
+        }
+      },
+      "cases": {
+        "A1_LR3e-5_cosine_P8": {
+          "expected_folds": 2,
+          "config": {
+            "optimizer": "adam",
+            "weight_decay": 0.0,
+            "batch_size": 32,
+            "class_balanced": false,
+            "swad": null,
+            "indomain_test": false,
+            "cipt_enabled": true,
+            "cipt_objective": "env_anchor",
+            "cipt_env_kl_weight": 0.0,
+            "cipt_fused_cls_weight": 0.0,
+            "cipt_clip_backbone": "ViT-B/16",
+            "cipt_class_text_mode": "learnable",
+            "cipt_template_mode": "b5b",
+            "cipt_selector_mode": "random",
+            "cipt_env_selection": "all",
+            "cipt_env_topk": 80,
+            "cipt_rd_anchor_mode": "full",
+            "cipt_env_inference": "e_only",
+            "cipt_pure": false,
+            "cipt_use_de": true,
+            "cipt_use_ind": false,
+            "cipt_use_tda": false,
+            "cipt_use_aug_view": false,
+            "cipt_use_contrastive": false,
+            "cipt_e_cls_weight": 1.0,
+            "cipt_s_uniform_weight": 2.0,
+            "cipt_gamma": 0.0,
+            "cipt_env_constraint": "none",
+            "cipt_contrastive_type": "clip_guided_cross_domain",
+            "cipt_contrastive_temperature": 0.07,
+            "cipt_contrastive_warmup_steps": 0,
+            "cipt_clip_teacher_temperature": 0.2,
+            "cipt_clip_teacher_topk": 0,
+            "cipt_lr_schedule": "cosine",
+            "ind_mode": "condcov",
+            "cipt_prompt_init": "a photo of a",
+            "test_batchsize": 64,
+            "label_ratio": 1.0,
+            "data_augmentation": true,
+            "val_augment": false,
+            "cipt_neighbor_diagnostics": false,
+            "cipt_lr_min": 0.0,
+            "lr": 3e-05,
+            "cipt_prompt_length": 8,
+            "cipt_clip_teacher_mix": 0.25,
+            "cipt_condcov_weight": 4.0,
+            "cipt_env_loss_weight": 0.0,
+            "cipt_causal_contrastive_weight": 0.0,
+            "cipt_contrastive_weight": 0.0,
+            "ind_grad_steps": [
+              0,
+              300,
+              600,
+              900,
+              1200,
+              1500,
+              1800,
+              2100,
+              2400,
+              2700,
+              3000,
+              3300,
+              3600,
+              3900,
+              4200,
+              4500,
+              4800,
+              5000
+            ],
+            "cipt_rd_weight": 0.0,
+            "cipt_mcc_weight": 0.0
+          },
+          "folds": []
+        },
+        "A2_LR4e-5_cosine_P8": {
+          "expected_folds": 2,
+          "config": {
+            "optimizer": "adam",
+            "weight_decay": 0.0,
+            "batch_size": 32,
+            "class_balanced": false,
+            "swad": null,
+            "indomain_test": false,
+            "cipt_enabled": true,
+            "cipt_objective": "env_anchor",
+            "cipt_env_kl_weight": 0.0,
+            "cipt_fused_cls_weight": 0.0,
+            "cipt_clip_backbone": "ViT-B/16",
+            "cipt_class_text_mode": "learnable",
+            "cipt_template_mode": "b5b",
+            "cipt_selector_mode": "random",
+            "cipt_env_selection": "all",
+            "cipt_env_topk": 80,
+            "cipt_rd_anchor_mode": "full",
+            "cipt_env_inference": "e_only",
+            "cipt_pure": false,
+            "cipt_use_de": true,
+            "cipt_use_ind": false,
+            "cipt_use_tda": false,
+            "cipt_use_aug_view": false,
+            "cipt_use_contrastive": false,
+            "cipt_e_cls_weight": 1.0,
+            "cipt_s_uniform_weight": 2.0,
+            "cipt_gamma": 0.0,
+            "cipt_env_constraint": "none",
+            "cipt_contrastive_type": "clip_guided_cross_domain",
+            "cipt_contrastive_temperature": 0.07,
+            "cipt_contrastive_warmup_steps": 0,
+            "cipt_clip_teacher_temperature": 0.2,
+            "cipt_clip_teacher_topk": 0,
+            "cipt_lr_schedule": "cosine",
+            "ind_mode": "condcov",
+            "cipt_prompt_init": "a photo of a",
+            "test_batchsize": 64,
+            "label_ratio": 1.0,
+            "data_augmentation": true,
+            "val_augment": false,
+            "cipt_neighbor_diagnostics": false,
+            "cipt_lr_min": 0.0,
+            "lr": 4e-05,
+            "cipt_prompt_length": 8,
+            "cipt_clip_teacher_mix": 0.25,
+            "cipt_condcov_weight": 4.0,
+            "cipt_env_loss_weight": 0.0,
+            "cipt_causal_contrastive_weight": 0.0,
+            "cipt_contrastive_weight": 0.0,
+            "ind_grad_steps": [
+              0,
+              300,
+              600,
+              900,
+              1200,
+              1500,
+              1800,
+              2100,
+              2400,
+              2700,
+              3000,
+              3300,
+              3600,
+              3900,
+              4200,
+              4500,
+              4800,
+              5000
+            ],
+            "cipt_rd_weight": 0.0,
+            "cipt_mcc_weight": 0.0
+          },
+          "folds": []
+        },
+        "A3_LR2e-5_cosine_P16": {
+          "expected_folds": 2,
+          "config": {
+            "optimizer": "adam",
+            "weight_decay": 0.0,
+            "batch_size": 32,
+            "class_balanced": false,
+            "swad": null,
+            "indomain_test": false,
+            "cipt_enabled": true,
+            "cipt_objective": "env_anchor",
+            "cipt_env_kl_weight": 0.0,
+            "cipt_fused_cls_weight": 0.0,
+            "cipt_clip_backbone": "ViT-B/16",
+            "cipt_class_text_mode": "learnable",
+            "cipt_template_mode": "b5b",
+            "cipt_selector_mode": "random",
+            "cipt_env_selection": "all",
+            "cipt_env_topk": 80,
+            "cipt_rd_anchor_mode": "full",
+            "cipt_env_inference": "e_only",
+            "cipt_pure": false,
+            "cipt_use_de": true,
+            "cipt_use_ind": false,
+            "cipt_use_tda": false,
+            "cipt_use_aug_view": false,
+            "cipt_use_contrastive": false,
+            "cipt_e_cls_weight": 1.0,
+            "cipt_s_uniform_weight": 2.0,
+            "cipt_gamma": 0.0,
+            "cipt_env_constraint": "none",
+            "cipt_contrastive_type": "clip_guided_cross_domain",
+            "cipt_contrastive_temperature": 0.07,
+            "cipt_contrastive_warmup_steps": 0,
+            "cipt_clip_teacher_temperature": 0.2,
+            "cipt_clip_teacher_topk": 0,
+            "cipt_lr_schedule": "cosine",
+            "ind_mode": "condcov",
+            "cipt_prompt_init": "a photo of a",
+            "test_batchsize": 64,
+            "label_ratio": 1.0,
+            "data_augmentation": true,
+            "val_augment": false,
+            "cipt_neighbor_diagnostics": false,
+            "cipt_lr_min": 0.0,
+            "lr": 2e-05,
+            "cipt_prompt_length": 16,
+            "cipt_clip_teacher_mix": 0.25,
+            "cipt_condcov_weight": 4.0,
+            "cipt_env_loss_weight": 0.0,
+            "cipt_causal_contrastive_weight": 0.0,
+            "cipt_contrastive_weight": 0.0,
+            "ind_grad_steps": [
+              0,
+              300,
+              600,
+              900,
+              1200,
+              1500,
+              1800,
+              2100,
+              2400,
+              2700,
+              3000,
+              3300,
+              3600,
+              3900,
+              4200,
+              4500,
+              4800,
+              5000
+            ],
+            "cipt_rd_weight": 0.0,
+            "cipt_mcc_weight": 0.0
+          },
+          "folds": []
+        }
+      }
     }
   },
   "all_finished": false,
-  "archive_sha256": "5ab410f21dbc096882576ce9a7a99122a82eb34e9e8dc639e411d3af792d6424"
+  "archive_sha256": "9f6b5adf92fce20abbde8f9a98a046b87190d060cc6805f670d1af2d0f99b008"
 }

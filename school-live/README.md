@@ -1,9 +1,10 @@
 # School server live results
 
-Updated 2026-12-07T15:29:19.526740 Asia/Shanghai.
+Updated 2026-12-07T15:31:17.779655 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
+LabelMe/SUN diagnostic runs cover only two domains; their means are not complete four-domain VLCS scores.
 
 | Run | Case | Completed folds | Source Val % | IID / Test In % | Test Out % |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -31,10 +32,13 @@ Accuracies in snapshot.json are fractions. Tables below use percentages.
 | oh_prompt_check_fixedseed_search_20261207 | A2_P16_check300_hash | 0/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A3_P4_check100_hash | 0/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A4_P4_check300_fixed0 | 0/4 | pending | pending | pending |
+| vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A1_LR3e-5_cosine_P8 | 0/2 | pending | pending | pending |
+| vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A2_LR4e-5_cosine_P8 | 0/2 | pending | pending | pending |
+| vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A3_LR2e-5_cosine_P16 | 0/2 | pending | pending | pending |
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 5ab410f21dbc096882576ce9a7a99122a82eb34e9e8dc639e411d3af792d6424.
+Archive SHA-256 9f6b5adf92fce20abbde8f9a98a046b87190d060cc6805f670d1af2d0f99b008.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
