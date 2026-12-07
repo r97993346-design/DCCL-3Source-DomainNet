@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:37:30.700295",
+  "generated_at": "2026-12-08T00:42:58.055396",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -15158,11 +15158,12 @@
     "terra_rd_lr_prompt_10groups_20261207_221321": {
       "state": {
         "state": "RUNNING",
-        "case": "A01_RD1.5_LR2e-05_P4",
-        "fold": 3,
-        "pid": 4173195,
+        "case": "A02_RD1_LR2.5e-05_P4",
+        "fold": 0,
+        "pid": 69146,
         "complete": {
-          "A01_RD1.5_LR2e-05_P4": "RUNNING"
+          "A01_RD1.5_LR2e-05_P4": "COMPLETE",
+          "A02_RD1_LR2.5e-05_P4": "RUNNING"
         }
       },
       "cases": {
@@ -15634,8 +15635,8 @@
             },
             {
               "fold": "env3",
-              "last_step": 3900,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 3900,
               "source_val": 0.7649921705819636,
               "iid": 0.4608003266639445,
@@ -15724,10 +15725,39 @@
                   "source_val": 0.7649921705819636,
                   "test_in": 0.4608003266639445,
                   "test_out": 0.45016339869281047
+                },
+                {
+                  "step": 4200,
+                  "source_val": 0.7643078847363874,
+                  "test_in": 0.45916700694160884,
+                  "test_out": 0.4493464052287582
+                },
+                {
+                  "step": 4500,
+                  "source_val": 0.7620395129398501,
+                  "test_in": 0.4554920375663536,
+                  "test_out": 0.4485294117647059
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.7643078847363874,
+                  "test_in": 0.45916700694160884,
+                  "test_out": 0.4493464052287582
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.7643078847363874,
+                  "test_in": 0.458350347080441,
+                  "test_out": 0.4493464052287582
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.7428772701073318,
+            "iid": 0.5041239190142784,
+            "test_out": 0.5031382452429141
+          }
         },
         "A02_RD1_LR2.5e-05_P4": {
           "expected_folds": 4,
@@ -16723,5 +16753,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "72a24024aa457e74ad050ddf221453cbe2230d8ccb73ec96baef8740c78c6615"
+  "archive_sha256": "553ce36ef3ae5b640e60f40759db302524364ce4b243915dbb6abcda8d000cdf"
 }
