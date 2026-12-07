@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T13:26:57.049968",
+  "generated_at": "2026-12-07T13:32:13.527165",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -1821,7 +1821,7 @@
     },
     "oh_cc_refine_cl_search_20261206": {
       "state": {
-        "state": "RUNNING",
+        "state": "STOPPED_BY_USER",
         "case": "B3",
         "fold": 2,
         "pid": 2073643,
@@ -1840,9 +1840,27 @@
             "state": "COMPLETE"
           },
           "B3": {
-            "state": "RUNNING"
+            "state": "STOPPED_BY_USER"
           }
-        }
+        },
+        "stopped_at": "2026-12-07T13:31:26.113719",
+        "stopped_processes": [
+          3282019,
+          2073643,
+          2081673,
+          2081733,
+          2081802,
+          2081865,
+          2081932,
+          2081994,
+          2082058,
+          2082121,
+          2082189,
+          2082252,
+          2082315,
+          2082378
+        ],
+        "reason": "User requested ending GPU1 OH experiment"
       },
       "cases": {
         "A1": {
@@ -4392,7 +4410,7 @@
             },
             {
               "fold": "env2",
-              "last_step": 2700,
+              "last_step": 3300,
               "complete": false,
               "best_step": 2700,
               "source_val": 0.8775219856309254,
@@ -4458,6 +4476,18 @@
                   "source_val": 0.8775219856309254,
                   "test_in": 0.9276463963963963,
                   "test_out": 0.9165727170236753
+                },
+                {
+                  "step": 3000,
+                  "source_val": 0.8749246980359457,
+                  "test_in": 0.9270833333333334,
+                  "test_out": 0.9165727170236753
+                },
+                {
+                  "step": 3300,
+                  "source_val": 0.873856464439631,
+                  "test_in": 0.9259572072072072,
+                  "test_out": 0.9177001127395716
                 }
               ]
             }
@@ -7192,7 +7222,7 @@
             },
             {
               "fold": "env2",
-              "last_step": 3000,
+              "last_step": 3300,
               "complete": false,
               "best_step": 2100,
               "source_val": 0.8817788954725705,
@@ -7264,6 +7294,12 @@
                   "source_val": 0.8796267588382098,
                   "test_in": 0.8622732321362458,
                   "test_out": 0.8503703703703703
+                },
+                {
+                  "step": 3300,
+                  "source_val": 0.8797463751473673,
+                  "test_in": 0.857830433172899,
+                  "test_out": 0.8518518518518519
                 }
               ]
             }
@@ -7392,10 +7428,10 @@
           "folds": [
             {
               "fold": "env0",
-              "last_step": 1200,
+              "last_step": 1500,
               "complete": false,
-              "best_step": 1200,
-              "source_val": 0.8312606219282532,
+              "best_step": 1500,
+              "source_val": 0.8340558668769362,
               "iid": 0.9964664310954063,
               "test_out": 1.0,
               "checkpoints": [
@@ -7474,6 +7510,24 @@
                 {
                   "step": 1200,
                   "source_val": 0.8312606219282532,
+                  "test_in": 0.9964664310954063,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 1300,
+                  "source_val": 0.8258347751085797,
+                  "test_in": 0.9964664310954063,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 1400,
+                  "source_val": 0.8310213893099383,
+                  "test_in": 0.9964664310954063,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 1500,
+                  "source_val": 0.8340558668769362,
                   "test_in": 0.9964664310954063,
                   "test_out": 1.0
                 }
@@ -7767,7 +7821,61 @@
             "cipt_rd_weight": 3.0,
             "cipt_mcc_weight": 0.0
           },
-          "folds": []
+          "folds": [
+            {
+              "fold": "env0",
+              "last_step": 600,
+              "complete": false,
+              "best_step": 600,
+              "source_val": 0.9790425898706152,
+              "iid": 0.975594874923734,
+              "test_out": 0.980440097799511,
+              "checkpoints": [
+                {
+                  "step": 0,
+                  "source_val": 0.9587838205672601,
+                  "test_in": 0.971934106162294,
+                  "test_out": 0.9779951100244498
+                },
+                {
+                  "step": 100,
+                  "source_val": 0.9732347977570908,
+                  "test_in": 0.9627821842586943,
+                  "test_out": 0.980440097799511
+                },
+                {
+                  "step": 200,
+                  "source_val": 0.9747963053695536,
+                  "test_in": 0.971934106162294,
+                  "test_out": 0.9853300733496333
+                },
+                {
+                  "step": 300,
+                  "source_val": 0.9773440760701906,
+                  "test_in": 0.9707138499084808,
+                  "test_out": 0.9828850855745721
+                },
+                {
+                  "step": 400,
+                  "source_val": 0.9781933329704029,
+                  "test_in": 0.9749847467968273,
+                  "test_out": 0.9853300733496333
+                },
+                {
+                  "step": 500,
+                  "source_val": 0.9781933329704029,
+                  "test_in": 0.9749847467968273,
+                  "test_out": 0.9853300733496333
+                },
+                {
+                  "step": 600,
+                  "source_val": 0.9790425898706152,
+                  "test_in": 0.975594874923734,
+                  "test_out": 0.980440097799511
+                }
+              ]
+            }
+          ]
         },
         "A2_fixed0_check300_P4": {
           "config": {
@@ -7944,5 +8052,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "bc8ada4954313c0803858a6c27cbf9ed784b35648b3d4254cfbda43fd9a16754"
+  "archive_sha256": "b7ac1be3f6c45ded7480e8e1a96c36ccfa25de86d7431ca69a8545f2c9842a2a"
 }
