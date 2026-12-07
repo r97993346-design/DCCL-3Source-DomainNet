@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T18:40:55.444335 Asia/Shanghai.
+Updated 2026-12-07T20:53:56.929110 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -29,18 +29,18 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 | pacs_seed_check_prompt_trial0_20261207_132326 | A3_hash_trial0_check100_P4 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A4_hash_trial0_check100_P8 | 0/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A1_P8_check300_hash | 4/4 | 89.4573 | 85.0403 | 85.4535 |
-| oh_prompt_check_fixedseed_search_20261207 | A2_P16_check300_hash | 1/4 | pending | pending | pending |
+| oh_prompt_check_fixedseed_search_20261207 | A2_P16_check300_hash | 4/4 | 89.4561 | 84.8869 | 85.3772 |
 | oh_prompt_check_fixedseed_search_20261207 | A3_P4_check100_hash | 0/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A4_P4_check300_fixed0 | 0/4 | pending | pending | pending |
 | vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A1_LR3e-5_cosine_P8 | 2/2 | 91.2827 | 72.9798 | 70.9901 |
-| vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A2_LR4e-5_cosine_P8 | 1/2 | pending | pending | pending |
-| vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A3_LR2e-5_cosine_P16 | 0/2 | pending | pending | pending |
+| vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A2_LR4e-5_cosine_P8 | 2/2 | 91.3057 | 73.1993 | 71.8420 |
+| vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A3_LR2e-5_cosine_P16 | 2/2 | 91.1504 | 72.3715 | 71.4474 |
 | pacs_prompt8_lr_search_trial1_20261207_153847 | A1_LR2e-5_P8 | 4/4 | 98.7128 | 96.8132 | 96.8554 |
-| pacs_prompt8_lr_search_trial1_20261207_153847 | A2_LR3e-5_P8 | 2/4 | pending | pending | pending |
+| pacs_prompt8_lr_search_trial1_20261207_153847 | A2_LR3e-5_P8 | 4/4 | 98.7498 | 96.8955 | 97.0197 |
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 f3a5103934cd4a4f7253448c38f087027e2d6a5d99cdde406d2faf328d0b1395.
+Archive SHA-256 b0d6a09b240261de3dacff68af626b202046ae2aaf3e8d1a72293980fad9e223.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
