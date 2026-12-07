@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T13:32:13.527165 Asia/Shanghai.
+Updated 2026-12-07T13:37:26.422628 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -27,10 +27,14 @@ Accuracies in snapshot.json are fractions. Tables below use percentages.
 | pacs_seed_check_prompt_trial0_20261207_132326 | A2_fixed0_check300_P4 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A3_hash_trial0_check100_P4 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A4_hash_trial0_check100_P8 | 0/4 | pending | pending | pending |
+| oh_prompt_check_fixedseed_search_20261207 | A1_P8_check300_hash | 0/4 | pending | pending | pending |
+| oh_prompt_check_fixedseed_search_20261207 | A2_P16_check300_hash | 0/4 | pending | pending | pending |
+| oh_prompt_check_fixedseed_search_20261207 | A3_P4_check100_hash | 0/4 | pending | pending | pending |
+| oh_prompt_check_fixedseed_search_20261207 | A4_P4_check300_fixed0 | 0/4 | pending | pending | pending |
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 b7ac1be3f6c45ded7480e8e1a96c36ccfa25de86d7431ca69a8545f2c9842a2a.
+Archive SHA-256 f23c7c610d5ba7b3581050d10fa13028cdf1d9b23b91fbee014f40d5c454d046.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
