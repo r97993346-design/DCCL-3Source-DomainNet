@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T03:47:54.721611",
+  "generated_at": "2026-12-08T03:53:21.558803",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -14354,12 +14354,13 @@
     "oh_lr_prompt_joint_search_20261207": {
       "state": {
         "state": "RUNNING",
-        "case": "A2_LR2.5e-5_P16",
-        "fold": 3,
-        "pid": 461489,
+        "case": "A3_LR3e-5_P8",
+        "fold": 0,
+        "pid": 613258,
         "complete": {
           "A1_LR2.5e-5_P8": "COMPLETE",
-          "A2_LR2.5e-5_P16": "RUNNING"
+          "A2_LR2.5e-5_P16": "COMPLETE",
+          "A3_LR3e-5_P8": "RUNNING"
         }
       },
       "cases": {
@@ -15357,8 +15358,8 @@
             },
             {
               "fold": "env3",
-              "last_step": 4500,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 4500,
               "source_val": 0.8894193115697318,
               "iid": 0.9168100975329891,
@@ -15459,10 +15460,27 @@
                   "source_val": 0.8894193115697318,
                   "test_in": 0.9168100975329891,
                   "test_out": 0.9012629161882894
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.8894193115697318,
+                  "test_in": 0.9162363740676994,
+                  "test_out": 0.9012629161882894
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.8894193115697318,
+                  "test_in": 0.9165232358003442,
+                  "test_out": 0.9012629161882894
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.8963337201026618,
+            "iid": 0.8486641284804698,
+            "test_out": 0.8531416116248697
+          }
         },
         "A3_LR3e-5_P8": {
           "expected_folds": 4,
@@ -17821,5 +17839,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "22a29699e1c65606b6a5c44061537b0447198490d99b7bc2d49f7844b4b190dd"
+  "archive_sha256": "cb195e0c7ae470ae90878e206ca44b4cb997607c7db4599e636e2e121f4a4275"
 }
