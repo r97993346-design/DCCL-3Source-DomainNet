@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T13:23:52.534630",
+  "generated_at": "2026-12-07T13:26:57.049968",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -4392,12 +4392,12 @@
             },
             {
               "fold": "env2",
-              "last_step": 2400,
+              "last_step": 2700,
               "complete": false,
-              "best_step": 1800,
-              "source_val": 0.8770637954820136,
-              "iid": 0.9270833333333334,
-              "test_out": 0.9177001127395716,
+              "best_step": 2700,
+              "source_val": 0.8775219856309254,
+              "iid": 0.9276463963963963,
+              "test_out": 0.9165727170236753,
               "checkpoints": [
                 {
                   "step": 0,
@@ -4452,6 +4452,12 @@
                   "source_val": 0.8762992684826814,
                   "test_in": 0.923704954954955,
                   "test_out": 0.9131905298759865
+                },
+                {
+                  "step": 2700,
+                  "source_val": 0.8775219856309254,
+                  "test_in": 0.9276463963963963,
+                  "test_out": 0.9165727170236753
                 }
               ]
             }
@@ -7186,7 +7192,7 @@
             },
             {
               "fold": "env2",
-              "last_step": 2700,
+              "last_step": 3000,
               "complete": false,
               "best_step": 2100,
               "source_val": 0.8817788954725705,
@@ -7252,6 +7258,12 @@
                   "source_val": 0.8762487942676036,
                   "test_in": 0.8626434653831914,
                   "test_out": 0.8518518518518519
+                },
+                {
+                  "step": 3000,
+                  "source_val": 0.8796267588382098,
+                  "test_in": 0.8622732321362458,
+                  "test_out": 0.8503703703703703
                 }
               ]
             }
@@ -7380,11 +7392,11 @@
           "folds": [
             {
               "fold": "env0",
-              "last_step": 900,
+              "last_step": 1200,
               "complete": false,
-              "best_step": 900,
-              "source_val": 0.8226325795273017,
-              "iid": 0.9955830388692579,
+              "best_step": 1200,
+              "source_val": 0.8312606219282532,
+              "iid": 0.9964664310954063,
               "test_out": 1.0,
               "checkpoints": [
                 {
@@ -7445,6 +7457,24 @@
                   "step": 900,
                   "source_val": 0.8226325795273017,
                   "test_in": 0.9955830388692579,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 1000,
+                  "source_val": 0.8257580675618432,
+                  "test_in": 0.9955830388692579,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 1100,
+                  "source_val": 0.8247132015576277,
+                  "test_in": 0.9955830388692579,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 1200,
+                  "source_val": 0.8312606219282532,
+                  "test_in": 0.9964664310954063,
                   "test_out": 1.0
                 }
               ]
@@ -7670,8 +7700,249 @@
           "folds": []
         }
       }
+    },
+    "pacs_seed_check_prompt_trial0_20261207_132326": {
+      "state": {
+        "state": "RUNNING",
+        "case": "A1_fixed0_check100_P4",
+        "fold": 0,
+        "pid": 2208070,
+        "complete": {
+          "A1_fixed0_check100_P4": "RUNNING"
+        }
+      },
+      "cases": {
+        "A1_fixed0_check100_P4": {
+          "config": {
+            "optimizer": "adam",
+            "weight_decay": 0.0,
+            "batch_size": 32,
+            "class_balanced": false,
+            "swad": null,
+            "indomain_test": false,
+            "cipt_enabled": true,
+            "cipt_objective": "env_anchor",
+            "cipt_env_kl_weight": 0.0,
+            "cipt_fused_cls_weight": 0.0,
+            "cipt_clip_backbone": "ViT-B/16",
+            "cipt_class_text_mode": "learnable",
+            "cipt_template_mode": "b5b",
+            "cipt_selector_mode": "random",
+            "cipt_env_selection": "all",
+            "cipt_env_topk": 80,
+            "cipt_rd_anchor_mode": "full",
+            "cipt_env_inference": "e_only",
+            "cipt_pure": false,
+            "cipt_use_de": true,
+            "cipt_use_ind": false,
+            "cipt_use_tda": false,
+            "cipt_use_aug_view": false,
+            "cipt_use_contrastive": false,
+            "cipt_e_cls_weight": 1.0,
+            "cipt_s_uniform_weight": 2.0,
+            "cipt_gamma": 0.0,
+            "cipt_env_constraint": "relative_distance",
+            "cipt_contrastive_type": "clip_guided_cross_domain",
+            "cipt_contrastive_temperature": 0.07,
+            "cipt_contrastive_warmup_steps": 0,
+            "cipt_clip_teacher_temperature": 0.2,
+            "cipt_clip_teacher_topk": 0,
+            "cipt_lr_schedule": "cosine",
+            "ind_mode": "condcov",
+            "cipt_prompt_init": "a photo of a",
+            "test_batchsize": 64,
+            "label_ratio": 1.0,
+            "data_augmentation": true,
+            "val_augment": false,
+            "cipt_neighbor_diagnostics": false,
+            "cipt_lr_min": 0.0,
+            "lr": 2e-05,
+            "cipt_prompt_length": 4,
+            "cipt_clip_teacher_mix": 0.25,
+            "cipt_condcov_weight": 5.0,
+            "cipt_env_loss_weight": 3.0,
+            "cipt_causal_contrastive_weight": 0.0,
+            "cipt_contrastive_weight": 0.0,
+            "ind_grad_steps": [],
+            "cipt_rd_weight": 3.0,
+            "cipt_mcc_weight": 0.0
+          },
+          "folds": []
+        },
+        "A2_fixed0_check300_P4": {
+          "config": {
+            "optimizer": "adam",
+            "weight_decay": 0.0,
+            "batch_size": 32,
+            "class_balanced": false,
+            "swad": null,
+            "indomain_test": false,
+            "cipt_enabled": true,
+            "cipt_objective": "env_anchor",
+            "cipt_env_kl_weight": 0.0,
+            "cipt_fused_cls_weight": 0.0,
+            "cipt_clip_backbone": "ViT-B/16",
+            "cipt_class_text_mode": "learnable",
+            "cipt_template_mode": "b5b",
+            "cipt_selector_mode": "random",
+            "cipt_env_selection": "all",
+            "cipt_env_topk": 80,
+            "cipt_rd_anchor_mode": "full",
+            "cipt_env_inference": "e_only",
+            "cipt_pure": false,
+            "cipt_use_de": true,
+            "cipt_use_ind": false,
+            "cipt_use_tda": false,
+            "cipt_use_aug_view": false,
+            "cipt_use_contrastive": false,
+            "cipt_e_cls_weight": 1.0,
+            "cipt_s_uniform_weight": 2.0,
+            "cipt_gamma": 0.0,
+            "cipt_env_constraint": "relative_distance",
+            "cipt_contrastive_type": "clip_guided_cross_domain",
+            "cipt_contrastive_temperature": 0.07,
+            "cipt_contrastive_warmup_steps": 0,
+            "cipt_clip_teacher_temperature": 0.2,
+            "cipt_clip_teacher_topk": 0,
+            "cipt_lr_schedule": "cosine",
+            "ind_mode": "condcov",
+            "cipt_prompt_init": "a photo of a",
+            "test_batchsize": 64,
+            "label_ratio": 1.0,
+            "data_augmentation": true,
+            "val_augment": false,
+            "cipt_neighbor_diagnostics": false,
+            "cipt_lr_min": 0.0,
+            "lr": 2e-05,
+            "cipt_prompt_length": 4,
+            "cipt_clip_teacher_mix": 0.25,
+            "cipt_condcov_weight": 5.0,
+            "cipt_env_loss_weight": 3.0,
+            "cipt_causal_contrastive_weight": 0.0,
+            "cipt_contrastive_weight": 0.0,
+            "ind_grad_steps": [],
+            "cipt_rd_weight": 3.0,
+            "cipt_mcc_weight": 0.0
+          },
+          "folds": []
+        },
+        "A3_hash_trial0_check100_P4": {
+          "config": {
+            "optimizer": "adam",
+            "weight_decay": 0.0,
+            "batch_size": 32,
+            "class_balanced": false,
+            "swad": null,
+            "indomain_test": false,
+            "cipt_enabled": true,
+            "cipt_objective": "env_anchor",
+            "cipt_env_kl_weight": 0.0,
+            "cipt_fused_cls_weight": 0.0,
+            "cipt_clip_backbone": "ViT-B/16",
+            "cipt_class_text_mode": "learnable",
+            "cipt_template_mode": "b5b",
+            "cipt_selector_mode": "random",
+            "cipt_env_selection": "all",
+            "cipt_env_topk": 80,
+            "cipt_rd_anchor_mode": "full",
+            "cipt_env_inference": "e_only",
+            "cipt_pure": false,
+            "cipt_use_de": true,
+            "cipt_use_ind": false,
+            "cipt_use_tda": false,
+            "cipt_use_aug_view": false,
+            "cipt_use_contrastive": false,
+            "cipt_e_cls_weight": 1.0,
+            "cipt_s_uniform_weight": 2.0,
+            "cipt_gamma": 0.0,
+            "cipt_env_constraint": "relative_distance",
+            "cipt_contrastive_type": "clip_guided_cross_domain",
+            "cipt_contrastive_temperature": 0.07,
+            "cipt_contrastive_warmup_steps": 0,
+            "cipt_clip_teacher_temperature": 0.2,
+            "cipt_clip_teacher_topk": 0,
+            "cipt_lr_schedule": "cosine",
+            "ind_mode": "condcov",
+            "cipt_prompt_init": "a photo of a",
+            "test_batchsize": 64,
+            "label_ratio": 1.0,
+            "data_augmentation": true,
+            "val_augment": false,
+            "cipt_neighbor_diagnostics": false,
+            "cipt_lr_min": 0.0,
+            "lr": 2e-05,
+            "cipt_prompt_length": 4,
+            "cipt_clip_teacher_mix": 0.25,
+            "cipt_condcov_weight": 5.0,
+            "cipt_env_loss_weight": 3.0,
+            "cipt_causal_contrastive_weight": 0.0,
+            "cipt_contrastive_weight": 0.0,
+            "ind_grad_steps": [],
+            "cipt_rd_weight": 3.0,
+            "cipt_mcc_weight": 0.0
+          },
+          "folds": []
+        },
+        "A4_hash_trial0_check100_P8": {
+          "config": {
+            "optimizer": "adam",
+            "weight_decay": 0.0,
+            "batch_size": 32,
+            "class_balanced": false,
+            "swad": null,
+            "indomain_test": false,
+            "cipt_enabled": true,
+            "cipt_objective": "env_anchor",
+            "cipt_env_kl_weight": 0.0,
+            "cipt_fused_cls_weight": 0.0,
+            "cipt_clip_backbone": "ViT-B/16",
+            "cipt_class_text_mode": "learnable",
+            "cipt_template_mode": "b5b",
+            "cipt_selector_mode": "random",
+            "cipt_env_selection": "all",
+            "cipt_env_topk": 80,
+            "cipt_rd_anchor_mode": "full",
+            "cipt_env_inference": "e_only",
+            "cipt_pure": false,
+            "cipt_use_de": true,
+            "cipt_use_ind": false,
+            "cipt_use_tda": false,
+            "cipt_use_aug_view": false,
+            "cipt_use_contrastive": false,
+            "cipt_e_cls_weight": 1.0,
+            "cipt_s_uniform_weight": 2.0,
+            "cipt_gamma": 0.0,
+            "cipt_env_constraint": "relative_distance",
+            "cipt_contrastive_type": "clip_guided_cross_domain",
+            "cipt_contrastive_temperature": 0.07,
+            "cipt_contrastive_warmup_steps": 0,
+            "cipt_clip_teacher_temperature": 0.2,
+            "cipt_clip_teacher_topk": 0,
+            "cipt_lr_schedule": "cosine",
+            "ind_mode": "condcov",
+            "cipt_prompt_init": "a photo of a",
+            "test_batchsize": 64,
+            "label_ratio": 1.0,
+            "data_augmentation": true,
+            "val_augment": false,
+            "cipt_neighbor_diagnostics": false,
+            "cipt_lr_min": 0.0,
+            "lr": 2e-05,
+            "cipt_prompt_length": 8,
+            "cipt_clip_teacher_mix": 0.25,
+            "cipt_condcov_weight": 5.0,
+            "cipt_env_loss_weight": 3.0,
+            "cipt_causal_contrastive_weight": 0.0,
+            "cipt_contrastive_weight": 0.0,
+            "ind_grad_steps": [],
+            "cipt_rd_weight": 3.0,
+            "cipt_mcc_weight": 0.0
+          },
+          "folds": []
+        }
+      }
     }
   },
   "all_finished": false,
-  "archive_sha256": "54b8855930d6df67197d92d1d33764dcd5e287565241373f4bdb29c7ac87ef01"
+  "archive_sha256": "bc8ada4954313c0803858a6c27cbf9ed784b35648b3d4254cfbda43fd9a16754"
 }
