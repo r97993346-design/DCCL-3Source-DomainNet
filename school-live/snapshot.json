@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T03:04:11.769027",
+  "generated_at": "2026-12-08T03:09:38.477624",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -15516,12 +15516,13 @@
     "terra_rd_lr_prompt_10groups_20261207_221321": {
       "state": {
         "state": "RUNNING",
-        "case": "A02_RD1_LR2.5e-05_P4",
-        "fold": 3,
-        "pid": 381113,
+        "case": "A03_RD1_LR2.5e-05_P8",
+        "fold": 0,
+        "pid": 485864,
         "complete": {
           "A01_RD1.5_LR2e-05_P4": "COMPLETE",
-          "A02_RD1_LR2.5e-05_P4": "RUNNING"
+          "A02_RD1_LR2.5e-05_P4": "COMPLETE",
+          "A03_RD1_LR2.5e-05_P8": "RUNNING"
         }
       },
       "cases": {
@@ -16585,8 +16586,8 @@
             },
             {
               "fold": "env3",
-              "last_step": 4800,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 4200,
               "source_val": 0.7764077932445771,
               "iid": 0.4565128623928134,
@@ -16693,10 +16694,21 @@
                   "source_val": 0.7758957604744798,
                   "test_in": 0.4579420171498571,
                   "test_out": 0.45016339869281047
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.7751392864344238,
+                  "test_in": 0.4573295222539812,
+                  "test_out": 0.4493464052287582
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.7499241662621041,
+            "iid": 0.5022242667709284,
+            "test_out": 0.5021888912040502
+          }
         },
         "A03_RD1_LR2.5e-05_P8": {
           "expected_folds": 4,
@@ -17582,5 +17594,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "5c6eda5a54d999a66094dc96777dd621154c6e23116cbf0f0219f19a479582c9"
+  "archive_sha256": "03bec77632062ed304d6d495e9bb157c2ae49ef14214e077108f2e378f1da8eb"
 }
