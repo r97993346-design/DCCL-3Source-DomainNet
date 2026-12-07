@@ -221,3 +221,23 @@ HParams:
 	cipt_env_inference: e_only
 	cipt_rd_weight: 0.2
 	cipt_mcc_weight: 0.0
+Dataset:
+	[VLCS] #envs=4, #classes=5
+	env0: CALTECH (#1415)
+	env1: LABELME (#2656)
+	env2: PASCAL (#3376)
+	env3: SUN (#3282)
+
+[37m[36mINFO[0m[0m 12/07 21:59:56 | checkpoint_freq = 300
+[37m[36mINFO[0m[0m 12/07 21:59:56 | Training budget: 5001 updates, including evaluation at the final step
+[37m[36mINFO[0m[0m 12/07 21:59:56 | Target test envs = [[1]]
+[37m[36mINFO[0m[0m 12/07 21:59:56 | 
+[37m[36mINFO[0m[0m 12/07 21:59:56 | Fold RNG: strategy=domainbed_sweep, test_envs=[1], seed=592449405, hparams_seed=0, trial_seed=1
+[37m[36mINFO[0m[0m 12/07 22:01:15 | Testenv name escaping te_LABELME -> te_LABELME
+[37m[36mINFO[0m[0m 12/07 22:01:15 | Test envs = [1], name = te_LABELME
+[37m[36mINFO[0m[0m 12/07 22:01:15 | Source sampling: domain_balanced
+[37m[36mINFO[0m[0m 12/07 22:01:15 | Batch sizes for each domain: [32, 0, 32, 32] (total=96)
+[37m[36mINFO[0m[0m 12/07 22:01:15 | steps-per-epoch for each domain: 35.38, 84.41, 82.06 -> min = 35.38
+[37m[36mINFO[0m[0m 12/07 22:01:15 | DataLoader workers: train=4 per source domain (12 total), eval=0 per loader
+[37m[36mINFO[0m[0m 12/07 22:02:32 | # of params = 151202305
+[37m[36mINFO[0m[0m 12/07 22:02:32 | CIPT cosine LR: initial=[2.5e-05], eta_min=0.0, T_max=5001 steps
