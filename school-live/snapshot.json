@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T20:53:56.929110",
+  "generated_at": "2026-12-07T20:59:14.698673",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -10204,15 +10204,33 @@
     },
     "oh_prompt_check_fixedseed_search_20261207": {
       "state": {
-        "state": "RUNNING",
+        "state": "STOPPED_BY_USER",
         "case": "A3_P4_check100_hash",
         "fold": 0,
         "pid": 3497221,
         "complete": {
           "A1_P8_check300_hash": "COMPLETE",
           "A2_P16_check300_hash": "COMPLETE",
-          "A3_P4_check100_hash": "RUNNING"
-        }
+          "A3_P4_check100_hash": "STOPPED_BY_USER"
+        },
+        "stopped_at": "2026-12-07T20:57:49.346085",
+        "reason": "User requested stopping current OH experiment and remaining queue",
+        "stopped_processes": [
+          2238913,
+          3497221,
+          3503725,
+          3503789,
+          3503854,
+          3503917,
+          3503984,
+          3504047,
+          3504110,
+          3504174,
+          3504241,
+          3504304,
+          3504367,
+          3504430
+        ]
       },
       "cases": {
         "A1_P8_check300_hash": {
@@ -11411,11 +11429,11 @@
           "folds": [
             {
               "fold": "env0",
-              "last_step": 2700,
+              "last_step": 3500,
               "complete": false,
-              "best_step": 2500,
-              "source_val": 0.8834091364021821,
-              "iid": 0.8377960865087538,
+              "best_step": 3300,
+              "source_val": 0.8853165085203559,
+              "iid": 0.833676622039135,
               "test_out": 0.8886597938144329,
               "checkpoints": [
                 {
@@ -11584,6 +11602,54 @@
                   "step": 2700,
                   "source_val": 0.8826497592038314,
                   "test_in": 0.8372811534500515,
+                  "test_out": 0.8886597938144329
+                },
+                {
+                  "step": 2800,
+                  "source_val": 0.8826506359549775,
+                  "test_in": 0.835221421215242,
+                  "test_out": 0.8886597938144329
+                },
+                {
+                  "step": 2900,
+                  "source_val": 0.8841589800438209,
+                  "test_in": 0.835221421215242,
+                  "test_out": 0.8907216494845361
+                },
+                {
+                  "step": 3000,
+                  "source_val": 0.8841650065959487,
+                  "test_in": 0.8367662203913491,
+                  "test_out": 0.8886597938144329
+                },
+                {
+                  "step": 3100,
+                  "source_val": 0.8830384876311983,
+                  "test_in": 0.8347064881565397,
+                  "test_out": 0.8886597938144329
+                },
+                {
+                  "step": 3200,
+                  "source_val": 0.8849415866995365,
+                  "test_in": 0.8326467559217302,
+                  "test_out": 0.8886597938144329
+                },
+                {
+                  "step": 3300,
+                  "source_val": 0.8853165085203559,
+                  "test_in": 0.833676622039135,
+                  "test_out": 0.8886597938144329
+                },
+                {
+                  "step": 3400,
+                  "source_val": 0.8845597615754432,
+                  "test_in": 0.8347064881565397,
+                  "test_out": 0.8886597938144329
+                },
+                {
+                  "step": 3500,
+                  "source_val": 0.8841710331480764,
+                  "test_in": 0.835221421215242,
                   "test_out": 0.8886597938144329
                 }
               ]
@@ -13736,6 +13802,6 @@
       }
     }
   },
-  "all_finished": false,
-  "archive_sha256": "b0d6a09b240261de3dacff68af626b202046ae2aaf3e8d1a72293980fad9e223"
+  "all_finished": true,
+  "archive_sha256": "e4376d23666a698c261a19808ea096a92210f3ae5b51119fa5874c474946ec57"
 }
