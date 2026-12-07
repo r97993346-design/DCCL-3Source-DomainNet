@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T14:09:01.282951 Asia/Shanghai.
+Updated 2026-12-07T14:14:21.332625 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -20,7 +20,7 @@ Accuracies in snapshot.json are fractions. Tables below use percentages.
 | vlcs_rd_weak_search_20261206 | W3_RD0.1 | 4/4 | 88.8463 | 83.0607 | 81.9470 |
 | vlcs_rd_weak_search_20261206 | W4_RD0.15 | 4/4 | 88.8149 | 83.0604 | 81.9470 |
 | vlcs_rd_weak_search_20261206 | W5_RD0.2 | 3/4 | pending | pending | pending |
-| vlcs_lr_prompt_check100_20261207_130147 | A1_LR1e-5_P4 | 0/4 | pending | pending | pending |
+| vlcs_lr_prompt_check100_20261207_130147 | A1_LR1e-5_P4 | 1/4 | pending | pending | pending |
 | vlcs_lr_prompt_check100_20261207_130147 | A2_LR2e-5_P8 | 0/4 | pending | pending | pending |
 | vlcs_lr_prompt_check100_20261207_130147 | A3_LR1e-5_P8 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A1_fixed0_check100_P4 | 1/4 | pending | pending | pending |
@@ -34,7 +34,7 @@ Accuracies in snapshot.json are fractions. Tables below use percentages.
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 025f696e5be1273f2e9495e0ed769004308f413e3b794c8a8213a79f9795e3c7.
+Archive SHA-256 fabe5d69233b11af565a135da6544e51fd5b974c511dbf58d1b3795a5890e35f.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
