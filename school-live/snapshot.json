@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:56:58.247198",
+  "generated_at": "2026-12-07T15:02:22.434303",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -4497,16 +4497,13 @@
     },
     "vlcs_rd_weak_search_20261206": {
       "state": {
-        "state": "RUNNING",
-        "case": "W5_RD0.2",
-        "fold": 3,
-        "pid": 2286610,
-        "complete": {
+        "state": "COMPLETE",
+        "cases": {
           "W1_RD0.025": "COMPLETE",
           "W2_RD0.05": "COMPLETE",
           "W3_RD0.1": "COMPLETE",
           "W4_RD0.15": "COMPLETE",
-          "W5_RD0.2": "RUNNING"
+          "W5_RD0.2": "COMPLETE"
         }
       },
       "cases": {
@@ -7341,8 +7338,8 @@
             },
             {
               "fold": "env3",
-              "last_step": 4800,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 1500,
               "source_val": 0.8987570621468928,
               "iid": 0.8038842345773038,
@@ -7449,10 +7446,21 @@
                   "source_val": 0.8981293157564345,
                   "test_in": 0.7936024371667936,
                   "test_out": 0.7972560975609756
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.8981293157564345,
+                  "test_in": 0.7939832444782939,
+                  "test_out": 0.7972560975609756
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.8879024115923834,
+            "iid": 0.8308843212518993,
+            "test_out": 0.8208823568814784
+          }
         }
       }
     },
@@ -8435,8 +8443,8 @@
       "state": {
         "state": "RUNNING",
         "case": "A1_fixed0_check100_P4",
-        "fold": 2,
-        "pid": 2383127,
+        "fold": 3,
+        "pid": 2491397,
         "complete": {
           "A1_fixed0_check100_P4": "RUNNING"
         }
@@ -9134,8 +9142,8 @@
             },
             {
               "fold": "env2",
-              "last_step": 4500,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 2200,
               "source_val": 0.980775402359038,
               "iid": 0.9985029940119761,
@@ -9416,6 +9424,53 @@
                   "source_val": 0.9795015170087196,
                   "test_in": 0.999251497005988,
                   "test_out": 1.0
+                },
+                {
+                  "step": 4600,
+                  "source_val": 0.9795015170087196,
+                  "test_in": 0.999251497005988,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 4700,
+                  "source_val": 0.9799261454588257,
+                  "test_in": 0.999251497005988,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.9799261454588257,
+                  "test_in": 0.999251497005988,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 4900,
+                  "source_val": 0.9795015170087196,
+                  "test_in": 0.999251497005988,
+                  "test_out": 1.0
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.9795015170087196,
+                  "test_in": 0.999251497005988,
+                  "test_out": 1.0
+                }
+              ]
+            },
+            {
+              "fold": "env3",
+              "last_step": 0,
+              "complete": false,
+              "best_step": 0,
+              "source_val": 0.9883915324013124,
+              "iid": 0.8813613231552163,
+              "test_out": 0.889171974522293,
+              "checkpoints": [
+                {
+                  "step": 0,
+                  "source_val": 0.9883915324013124,
+                  "test_in": 0.8813613231552163,
+                  "test_out": 0.889171974522293
                 }
               ]
             }
@@ -10033,5 +10088,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "ca0146ea46c89fea5bcd17cffb7af5d300956a943eb7e9b7f27eda57e120d849"
+  "archive_sha256": "f51a43b3bbe8af8d3acb787460cd62545894096cf0612e661958541f244be82f"
 }

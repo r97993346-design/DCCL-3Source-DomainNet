@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T14:56:58.247198 Asia/Shanghai.
+Updated 2026-12-07T15:02:22.434303 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -19,11 +19,11 @@ Accuracies in snapshot.json are fractions. Tables below use percentages.
 | vlcs_rd_weak_search_20261206 | W2_RD0.05 | 4/4 | 88.7992 | 82.9195 | 81.8899 |
 | vlcs_rd_weak_search_20261206 | W3_RD0.1 | 4/4 | 88.8463 | 83.0607 | 81.9470 |
 | vlcs_rd_weak_search_20261206 | W4_RD0.15 | 4/4 | 88.8149 | 83.0604 | 81.9470 |
-| vlcs_rd_weak_search_20261206 | W5_RD0.2 | 3/4 | pending | pending | pending |
+| vlcs_rd_weak_search_20261206 | W5_RD0.2 | 4/4 | 88.7902 | 83.0884 | 82.0882 |
 | vlcs_lr_prompt_check100_20261207_130147 | A1_LR1e-5_P4 | 2/4 | pending | pending | pending |
 | vlcs_lr_prompt_check100_20261207_130147 | A2_LR2e-5_P8 | 0/4 | pending | pending | pending |
 | vlcs_lr_prompt_check100_20261207_130147 | A3_LR1e-5_P8 | 0/4 | pending | pending | pending |
-| pacs_seed_check_prompt_trial0_20261207_132326 | A1_fixed0_check100_P4 | 2/4 | pending | pending | pending |
+| pacs_seed_check_prompt_trial0_20261207_132326 | A1_fixed0_check100_P4 | 3/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A2_fixed0_check300_P4 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A3_hash_trial0_check100_P4 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A4_hash_trial0_check100_P8 | 0/4 | pending | pending | pending |
@@ -34,7 +34,7 @@ Accuracies in snapshot.json are fractions. Tables below use percentages.
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 ca0146ea46c89fea5bcd17cffb7af5d300956a943eb7e9b7f27eda57e120d849.
+Archive SHA-256 f51a43b3bbe8af8d3acb787460cd62545894096cf0612e661958541f244be82f.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
