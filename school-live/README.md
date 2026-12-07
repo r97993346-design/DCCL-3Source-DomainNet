@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T12:43:04.548786 Asia/Shanghai.
+Updated 2026-12-07T12:48:18.996709 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -19,11 +19,11 @@ Accuracies in snapshot.json are fractions. Tables below use percentages.
 | vlcs_rd_weak_search_20261206 | W2_RD0.05 | 4/4 | 88.7992 | 82.9195 | 81.8899 |
 | vlcs_rd_weak_search_20261206 | W3_RD0.1 | 4/4 | 88.8463 | 83.0607 | 81.9470 |
 | vlcs_rd_weak_search_20261206 | W4_RD0.15 | 4/4 | 88.8149 | 83.0604 | 81.9470 |
-| vlcs_rd_weak_search_20261206 | W5_RD0.2 | 1/4 | pending | pending | pending |
+| vlcs_rd_weak_search_20261206 | W5_RD0.2 | 2/4 | pending | pending | pending |
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 4e086eb4093a4d61e34db58e9bf6c7cda0234c78c23aabfac259ca9002e84f25.
+Archive SHA-256 a50dbe8007176f691837462451fadcac48849a8a054fa0dd5940a36fa7691050.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
