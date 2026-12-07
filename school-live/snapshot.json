@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:21:05.029769",
+  "generated_at": "2026-12-08T00:26:31.519183",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -14354,11 +14354,12 @@
     "oh_lr_prompt_joint_search_20261207": {
       "state": {
         "state": "RUNNING",
-        "case": "A1_LR2.5e-5_P8",
-        "fold": 3,
-        "pid": 4063124,
+        "case": "A2_LR2.5e-5_P16",
+        "fold": 0,
+        "pid": 10282,
         "complete": {
-          "A1_LR2.5e-5_P8": "RUNNING"
+          "A1_LR2.5e-5_P8": "COMPLETE",
+          "A2_LR2.5e-5_P16": "RUNNING"
         }
       },
       "cases": {
@@ -14797,8 +14798,8 @@
             },
             {
               "fold": "env3",
-              "last_step": 4800,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 3300,
               "source_val": 0.8942182550290501,
               "iid": 0.9182444061962134,
@@ -14905,10 +14906,21 @@
                   "source_val": 0.8931310650252062,
                   "test_in": 0.9156626506024096,
                   "test_out": 0.9001148105625718
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.8931310650252062,
+                  "test_in": 0.9156626506024096,
+                  "test_out": 0.9001148105625718
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.8965272352416729,
+            "iid": 0.8503480694754719,
+            "test_out": 0.8554062704361258
+          }
         },
         "A2_LR2.5e-5_P16": {
           "expected_folds": 4,
@@ -15617,6 +15629,41 @@
                   "source_val": 0.7607168767700078,
                   "test_in": 0.5270522388059702,
                   "test_out": 0.5398009950248757
+                }
+              ]
+            },
+            {
+              "fold": "env3",
+              "last_step": 900,
+              "complete": false,
+              "best_step": 900,
+              "source_val": 0.711254292169073,
+              "iid": 0.4316047366271948,
+              "test_out": 0.4395424836601307,
+              "checkpoints": [
+                {
+                  "step": 0,
+                  "source_val": 0.3647242185229667,
+                  "test_in": 0.3035933033891384,
+                  "test_out": 0.31781045751633985
+                },
+                {
+                  "step": 300,
+                  "source_val": 0.6537265795956215,
+                  "test_in": 0.3911800734993875,
+                  "test_out": 0.38480392156862747
+                },
+                {
+                  "step": 600,
+                  "source_val": 0.6942694577841424,
+                  "test_in": 0.4152715394038383,
+                  "test_out": 0.4158496732026144
+                },
+                {
+                  "step": 900,
+                  "source_val": 0.711254292169073,
+                  "test_in": 0.4316047366271948,
+                  "test_out": 0.4395424836601307
                 }
               ]
             }
@@ -16616,5 +16663,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "1e93c21f10a7c43d151a83313a20cbad16dd6c38664bfbcee3141b20f476781b"
+  "archive_sha256": "09c874e7917961d066f7b74c9f2519719d63435be3007322ff853fe0362890f5"
 }
