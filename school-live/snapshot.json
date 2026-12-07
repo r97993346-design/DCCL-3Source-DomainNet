@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:13:19.823654",
+  "generated_at": "2026-12-08T07:18:55.473128",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -14354,13 +14354,14 @@
     "oh_lr_prompt_joint_search_20261207": {
       "state": {
         "state": "RUNNING",
-        "case": "A3_LR3e-5_P8",
-        "fold": 3,
-        "pid": 1052194,
+        "case": "A4_LR3e-5_P16",
+        "fold": 0,
+        "pid": 1205019,
         "complete": {
           "A1_LR2.5e-5_P8": "COMPLETE",
           "A2_LR2.5e-5_P16": "COMPLETE",
-          "A3_LR3e-5_P8": "RUNNING"
+          "A3_LR3e-5_P8": "COMPLETE",
+          "A4_LR3e-5_P16": "RUNNING"
         }
       },
       "cases": {
@@ -15917,8 +15918,8 @@
             },
             {
               "fold": "env3",
-              "last_step": 4800,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 2700,
               "source_val": 0.8949638256208534,
               "iid": 0.9150889271371199,
@@ -16025,10 +16026,21 @@
                   "source_val": 0.8935309698056824,
                   "test_in": 0.9136546184738956,
                   "test_out": 0.8989667049368542
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.8935309698056824,
+                  "test_in": 0.9136546184738956,
+                  "test_out": 0.8989667049368542
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.8981934868576089,
+            "iid": 0.8459027924925935,
+            "test_out": 0.8541604648322654
+          }
         },
         "A4_LR3e-5_P16": {
           "expected_folds": 4,
@@ -16113,8 +16125,8 @@
       "state": {
         "state": "RUNNING",
         "case": "A04_RD1_LR2.5e-05_P16",
-        "fold": 2,
-        "pid": 1100323,
+        "fold": 3,
+        "pid": 1216491,
         "complete": {
           "A01_RD1.5_LR2e-05_P4": "COMPLETE",
           "A02_RD1_LR2.5e-05_P4": "COMPLETE",
@@ -18248,12 +18260,12 @@
             },
             {
               "fold": "env2",
-              "last_step": 3600,
-              "complete": false,
-              "best_step": 3600,
-              "source_val": 0.764315026810283,
-              "iid": 0.5258084577114428,
-              "test_out": 0.5223880597014925,
+              "last_step": 5000,
+              "complete": true,
+              "best_step": 4800,
+              "source_val": 0.7677205235554382,
+              "iid": 0.5261194029850746,
+              "test_out": 0.5248756218905473,
               "checkpoints": [
                 {
                   "step": 0,
@@ -18332,6 +18344,36 @@
                   "source_val": 0.764315026810283,
                   "test_in": 0.5258084577114428,
                   "test_out": 0.5223880597014925
+                },
+                {
+                  "step": 3900,
+                  "source_val": 0.7626355400169442,
+                  "test_in": 0.5226990049751243,
+                  "test_out": 0.5298507462686567
+                },
+                {
+                  "step": 4200,
+                  "source_val": 0.7657403661767989,
+                  "test_in": 0.525497512437811,
+                  "test_out": 0.527363184079602
+                },
+                {
+                  "step": 4500,
+                  "source_val": 0.7668666104434605,
+                  "test_in": 0.5276741293532339,
+                  "test_out": 0.5261194029850746
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.7677205235554382,
+                  "test_in": 0.5261194029850746,
+                  "test_out": 0.5248756218905473
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.7673465388361024,
+                  "test_in": 0.5251865671641791,
+                  "test_out": 0.5236318407960199
                 }
               ]
             }
@@ -19001,5 +19043,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "6e92373acdd0b8f2becdd713308e4fef03d7d3f094cff27ffcccc8763965647e"
+  "archive_sha256": "6fbcb9584147f96ca5d52c685bcf9904a6c4437bd2dfc9b747a8a1e0ecab12ca"
 }
