@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:52:25.071817",
+  "generated_at": "2026-12-08T07:57:57.806011",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -16120,11 +16120,11 @@
           "folds": [
             {
               "fold": "env0",
-              "last_step": 2400,
+              "last_step": 3300,
               "complete": false,
-              "best_step": 2400,
-              "source_val": 0.8841873593021675,
-              "iid": 0.8372811534500515,
+              "best_step": 3300,
+              "source_val": 0.884564034625279,
+              "iid": 0.839340885684861,
               "test_out": 0.8824742268041237,
               "checkpoints": [
                 {
@@ -16180,6 +16180,24 @@
                   "source_val": 0.8841873593021675,
                   "test_in": 0.8372811534500515,
                   "test_out": 0.8824742268041237
+                },
+                {
+                  "step": 2700,
+                  "source_val": 0.8845571313220052,
+                  "test_in": 0.8362512873326468,
+                  "test_out": 0.8762886597938144
+                },
+                {
+                  "step": 3000,
+                  "source_val": 0.8826729886611964,
+                  "test_in": 0.8388259526261586,
+                  "test_out": 0.8762886597938144
+                },
+                {
+                  "step": 3300,
+                  "source_val": 0.884564034625279,
+                  "test_in": 0.839340885684861,
+                  "test_out": 0.8824742268041237
                 }
               ]
             }
@@ -16190,14 +16208,15 @@
     "terra_rd_lr_prompt_10groups_20261207_221321": {
       "state": {
         "state": "RUNNING",
-        "case": "A04_RD1_LR2.5e-05_P16",
-        "fold": 3,
-        "pid": 1216491,
+        "case": "A05_RD1_LR3e-05_P4",
+        "fold": 0,
+        "pid": 1324541,
         "complete": {
           "A01_RD1.5_LR2e-05_P4": "COMPLETE",
           "A02_RD1_LR2.5e-05_P4": "COMPLETE",
           "A03_RD1_LR2.5e-05_P8": "COMPLETE",
-          "A04_RD1_LR2.5e-05_P16": "RUNNING"
+          "A04_RD1_LR2.5e-05_P16": "COMPLETE",
+          "A05_RD1_LR3e-05_P4": "RUNNING"
         }
       },
       "cases": {
@@ -18445,12 +18464,12 @@
             },
             {
               "fold": "env3",
-              "last_step": 4200,
-              "complete": false,
-              "best_step": 4200,
-              "source_val": 0.7758487114625776,
-              "iid": 0.43119640669661086,
-              "test_out": 0.41748366013071897,
+              "last_step": 5000,
+              "complete": true,
+              "best_step": 4800,
+              "source_val": 0.7765072212688968,
+              "iid": 0.4254797876684361,
+              "test_out": 0.4199346405228758,
               "checkpoints": [
                 {
                   "step": 0,
@@ -18541,10 +18560,33 @@
                   "source_val": 0.7758487114625776,
                   "test_in": 0.43119640669661086,
                   "test_out": 0.41748366013071897
+                },
+                {
+                  "step": 4500,
+                  "source_val": 0.7741656109542484,
+                  "test_in": 0.4240506329113924,
+                  "test_out": 0.4150326797385621
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.7765072212688968,
+                  "test_in": 0.4254797876684361,
+                  "test_out": 0.4199346405228758
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.776092627570721,
+                  "test_in": 0.42568395263372805,
+                  "test_out": 0.41830065359477125
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.753139644526543,
+            "iid": 0.48956210145186996,
+            "test_out": 0.48844448139365865
+          }
         },
         "A05_RD1_LR3e-05_P4": {
           "expected_folds": 4,
@@ -19210,5 +19252,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "faee891d216bd37cdd4d7a36d1340edca90bf62697e1981f477310b6377e73a1"
+  "archive_sha256": "f46454aa77bd483fcaff74d8eaf1f9f326e6de0158a0c4b34712f56ec690b03f"
 }
