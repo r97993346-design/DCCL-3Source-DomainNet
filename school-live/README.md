@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T14:35:31.142065 Asia/Shanghai.
+Updated 2026-12-07T14:41:05.870925 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -27,14 +27,14 @@ Accuracies in snapshot.json are fractions. Tables below use percentages.
 | pacs_seed_check_prompt_trial0_20261207_132326 | A2_fixed0_check300_P4 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A3_hash_trial0_check100_P4 | 0/4 | pending | pending | pending |
 | pacs_seed_check_prompt_trial0_20261207_132326 | A4_hash_trial0_check100_P8 | 0/4 | pending | pending | pending |
-| oh_prompt_check_fixedseed_search_20261207 | A1_P8_check300_hash | 0/4 | pending | pending | pending |
+| oh_prompt_check_fixedseed_search_20261207 | A1_P8_check300_hash | 1/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A2_P16_check300_hash | 0/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A3_P4_check100_hash | 0/4 | pending | pending | pending |
 | oh_prompt_check_fixedseed_search_20261207 | A4_P4_check300_fixed0 | 0/4 | pending | pending | pending |
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 b3cf5ccd22a52aa668fc7b5297c02aaee74e9e22aa67104d85a68c859dc832f3.
+Archive SHA-256 115c222fef8299aa46bdac160a3171325dc970084de505d56ce5d96f55cbe895.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
