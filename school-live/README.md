@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-07T16:42:43.197476 Asia/Shanghai.
+Updated 2026-12-07T16:48:06.970994 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -35,12 +35,12 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 | vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A1_LR3e-5_cosine_P8 | 1/2 | pending | pending | pending |
 | vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A2_LR4e-5_cosine_P8 | 0/2 | pending | pending | pending |
 | vlcs_labelme_sun_lr_diagnostic_20261207_152845 | A3_LR2e-5_cosine_P16 | 0/2 | pending | pending | pending |
-| pacs_prompt8_lr_search_trial1_20261207_153847 | A1_LR2e-5_P8 | 1/4 | pending | pending | pending |
+| pacs_prompt8_lr_search_trial1_20261207_153847 | A1_LR2e-5_P8 | 2/4 | pending | pending | pending |
 | pacs_prompt8_lr_search_trial1_20261207_153847 | A2_LR3e-5_P8 | 0/4 | pending | pending | pending |
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 0c542f179f0e8e710e448cfe6149f2f97389628a4cf9c191850d987afb1cd501.
+Archive SHA-256 6c53f7b1a1720bc93d03253660a61d94143895d40fa5838858255044b05bd07b.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
