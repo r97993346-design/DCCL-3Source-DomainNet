@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:37:09.761221",
+  "generated_at": "2026-12-07T17:42:29.180910",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -11417,7 +11417,7 @@
           "folds": [
             {
               "fold": "env1",
-              "last_step": 1800,
+              "last_step": 2700,
               "complete": false,
               "best_step": 600,
               "source_val": 0.9287037037037038,
@@ -11465,6 +11465,24 @@
                   "source_val": 0.9190921409214092,
                   "test_in": 0.6672941176470588,
                   "test_out": 0.6365348399246704
+                },
+                {
+                  "step": 2100,
+                  "source_val": 0.9216184884071064,
+                  "test_in": 0.6625882352941177,
+                  "test_out": 0.6346516007532956
+                },
+                {
+                  "step": 2400,
+                  "source_val": 0.9185983137609153,
+                  "test_in": 0.6583529411764706,
+                  "test_out": 0.6252354048964218
+                },
+                {
+                  "step": 2700,
+                  "source_val": 0.9161148750376393,
+                  "test_in": 0.6724705882352942,
+                  "test_out": 0.6421845574387948
                 }
               ]
             }
@@ -11552,11 +11570,12 @@
     "pacs_prompt8_lr_search_trial1_20261207_153847": {
       "state": {
         "state": "RUNNING",
-        "case": "A1_LR2e-5_P8",
-        "fold": 3,
-        "pid": 2901050,
+        "case": "A2_LR3e-5_P8",
+        "fold": 0,
+        "pid": 3002763,
         "complete": {
-          "A1_LR2e-5_P8": "RUNNING"
+          "A1_LR2e-5_P8": "COMPLETE",
+          "A2_LR3e-5_P8": "RUNNING"
         }
       },
       "cases": {
@@ -11976,8 +11995,8 @@
             },
             {
               "fold": "env3",
-              "last_step": 4200,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 2700,
               "source_val": 0.9961305108004375,
               "iid": 0.9029898218829516,
@@ -12072,10 +12091,33 @@
                   "source_val": 0.9961305108004375,
                   "test_in": 0.9045801526717557,
                   "test_out": 0.9095541401273886
+                },
+                {
+                  "step": 4500,
+                  "source_val": 0.9961305108004375,
+                  "test_in": 0.9042620865139949,
+                  "test_out": 0.9082802547770701
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.9961305108004375,
+                  "test_in": 0.9042620865139949,
+                  "test_out": 0.9082802547770701
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.9961305108004375,
+                  "test_in": 0.9042620865139949,
+                  "test_out": 0.9082802547770701
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.9871276797666313,
+            "iid": 0.9681319978193734,
+            "test_out": 0.9685537339604662
+          }
         },
         "A2_LR3e-5_P8": {
           "expected_folds": 4,
@@ -12139,5 +12181,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "597d3d063f95a8829a1b1c5929af67e8f0a122bde3014927fd959835aeff2dbb"
+  "archive_sha256": "126ddcbcbf267e6b27819d49f13da31caa8d3956c1ea7914d755430352c0cc1b"
 }
