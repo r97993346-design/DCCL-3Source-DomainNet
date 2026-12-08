@@ -1,0 +1,119 @@
+{
+  "dataset": "VLCS",
+  "reference_protocol_differences": {
+    "LR4e-05_P16_RD1": [
+      "gradient diagnostics100 ->300"
+    ],
+    "LR3e-05_P8_RD3": [
+      "gradient diagnostics100 ->300"
+    ]
+  },
+  "target_peak_metrics_are_diagnostic_only": true,
+  "cases": {
+    "V1": {
+      "folds": [
+        {
+          "fold": 1,
+          "target": "LabelMe",
+          "source_val": 0.9241162300511894,
+          "train_in": 0.9453186454407124,
+          "iid": 0.672,
+          "test_in": 0.672,
+          "test_out": 0.6459510357815442,
+          "best_step": 1500,
+          "last_step": 5000,
+          "signature": "96668cc80bdc99d28b3d4cb8d3b8a1f2a4370e8f298cc394d7e3be9cde5d2e04",
+          "attempt": "/home/hooasia/lgg/outputs/prompt_lr_freeze_vlcs_terra_20261208/VLCS/V1/env1/attempt_001",
+          "elapsed_seconds": 2254.4088957309723,
+          "target_diagnostic_only": {
+            "peak_iid": 0.6734117647058824,
+            "peak_iid_step": 2700,
+            "final_iid": 0.6687058823529411,
+            "peak_to_final_drop_pp": 0.47058823529412264,
+            "peak_to_trough_drop_pp": 1.0823529411764676,
+            "peak_test_out": 0.6459510357815442,
+            "peak_test_out_step": 1500,
+            "peak_test_out_to_final_drop_pp": 0.37664783427494575
+          }
+        },
+        {
+          "fold": 3,
+          "target": "SUN",
+          "source_val": 0.9012680477087256,
+          "train_in": 0.9092279257500853,
+          "iid": 0.7875095201827875,
+          "test_in": 0.7875095201827875,
+          "test_out": 0.7957317073170732,
+          "best_step": 900,
+          "last_step": 5000,
+          "signature": "4137df10adf1f6b43be385e61ee5e172e5be5663abff511c8d102c8354ee29a0",
+          "attempt": "/home/hooasia/lgg/outputs/prompt_lr_freeze_vlcs_terra_20261208/VLCS/V1/env3/attempt_001",
+          "elapsed_seconds": 3290.017084121704,
+          "target_diagnostic_only": {
+            "peak_iid": 0.8000761614623001,
+            "peak_iid_step": 600,
+            "final_iid": 0.7707539984767707,
+            "peak_to_final_drop_pp": 2.9322162985529365,
+            "peak_to_trough_drop_pp": 3.617669459253614,
+            "peak_test_out": 0.8003048780487805,
+            "peak_test_out_step": 600,
+            "peak_test_out_to_final_drop_pp": 1.5243902439024404
+          }
+        }
+      ],
+      "completed_folds": 2,
+      "expected_folds": 2,
+      "mean": {
+        "source_val": 0.9126921388799575,
+        "train_in": 0.9272732855953989,
+        "iid": 0.7297547600913938,
+        "test_out": 0.7208413715493087
+      },
+      "delta_vs_reference_pp": {
+        "source_val": 0.34245288074349345,
+        "iid": -0.40635276197302783,
+        "test_out": 0.3004283220798376
+      }
+    },
+    "V3": {
+      "folds": [
+        {
+          "fold": 1,
+          "target": "LabelMe",
+          "source_val": 0.9266568804576933,
+          "train_in": 0.9360381884456208,
+          "iid": 0.6672941176470588,
+          "test_in": 0.6672941176470588,
+          "test_out": 0.6308851224105462,
+          "best_step": 900,
+          "last_step": 5000,
+          "signature": "742e43c9a44381bb6ce4b00e01c5083b794826eb181b9f29dd95f934ab46f9c7",
+          "attempt": "/home/hooasia/lgg/outputs/prompt_lr_freeze_vlcs_terra_20261208/VLCS/V3/env1/attempt_001",
+          "elapsed_seconds": 1908.0475387573242,
+          "target_diagnostic_only": {
+            "peak_iid": 0.6696470588235294,
+            "peak_iid_step": 0,
+            "final_iid": 0.668235294117647,
+            "peak_to_final_drop_pp": 0.14117647058823346,
+            "peak_to_trough_drop_pp": 1.9294117647058795,
+            "peak_test_out": 0.67984934086629,
+            "peak_test_out_step": 0,
+            "peak_test_out_to_final_drop_pp": 4.896421845574384
+          }
+        }
+      ],
+      "completed_folds": 1,
+      "expected_folds": 2
+    },
+    "V2": {
+      "folds": [],
+      "completed_folds": 0,
+      "expected_folds": 2
+    },
+    "V4": {
+      "folds": [],
+      "completed_folds": 0,
+      "expected_folds": 2
+    }
+  }
+}
