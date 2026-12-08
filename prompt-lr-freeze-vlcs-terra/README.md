@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-08T20:37:14.495327 Asia/Shanghai.
+Updated 2026-12-08T20:38:48.403699 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -19,7 +19,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 74912bc2aae151d34b58b5773fe5a4b32d8b940083f526d978b9cf468d4d2123.
+Archive SHA-256 ef360eaf9195db807a2535c90725250c6d7ca2af7177e73f6a98f61f2d039a19.
 
 VLCS covers LabelMe and SUN only; these two-domain means are not full VLCS results. TerraIncognita covers all four domains.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
