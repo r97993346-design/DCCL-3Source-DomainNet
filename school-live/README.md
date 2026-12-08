@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-08T09:37:57.595657 Asia/Shanghai.
+Updated 2026-12-08T09:44:40.454330 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -46,7 +46,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 | terra_rd_lr_prompt_10groups_20261207_221321 | A02_RD1_LR2.5e-05_P4 | 4/4 | 74.9924 | 50.2224 | 50.2189 |
 | terra_rd_lr_prompt_10groups_20261207_221321 | A03_RD1_LR2.5e-05_P8 | 4/4 | 75.2738 | 49.1332 | 49.1715 |
 | terra_rd_lr_prompt_10groups_20261207_221321 | A04_RD1_LR2.5e-05_P16 | 4/4 | 75.3140 | 48.9562 | 48.8444 |
-| terra_rd_lr_prompt_10groups_20261207_221321 | A05_RD1_LR3e-05_P4 | 2/4 | pending | pending | pending |
+| terra_rd_lr_prompt_10groups_20261207_221321 | A05_RD1_LR3e-05_P4 | 3/4 | pending | pending | pending |
 | terra_rd_lr_prompt_10groups_20261207_221321 | A06_RD1_LR3e-05_P8 | 0/4 | pending | pending | pending |
 | terra_rd_lr_prompt_10groups_20261207_221321 | A07_RD1_LR3e-05_P16 | 0/4 | pending | pending | pending |
 | terra_rd_lr_prompt_10groups_20261207_221321 | A08_RD1_LR4e-05_P4 | 0/4 | pending | pending | pending |
@@ -55,7 +55,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 ee27853e896524213bce2b0d8b5a36bd80403f9c980ab8008a8d239520e33681.
+Archive SHA-256 c84015fabb6d170faaa15c02b44940b889d2706fc7b98a83c3b733f7a3a18c43.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
