@@ -1,0 +1,317 @@
+{
+  "reference": {
+    "folds": [
+      {
+        "target": "LabelMe",
+        "fold": 1,
+        "iid": 0.6564705882352941,
+        "test_out": 0.6271186440677966,
+        "source_val": 0.922634748569708,
+        "best_step": 2700,
+        "source": "/media/hooasia/data/outputs/vlcs_joint_s_condcov_weight_search_20261201/VLCS/trials/V02/env1/attempt_001/raw/VLCS/261201_19-20-24_VLCS_trial2_fold1/results.jsonl",
+        "training_seed": 592449405,
+        "protocol": {
+          "trial_seed": 1,
+          "checkpoint_freq": 300,
+          "num_workers": 4,
+          "eval_num_workers": 0,
+          "steps": 5001,
+          "holdout_fraction": 0.2,
+          "source_sampling": "domain_balanced"
+        }
+      },
+      {
+        "target": "SUN",
+        "fold": 3,
+        "iid": 0.8038842345773038,
+        "test_out": 0.8033536585365854,
+        "source_val": 0.8981293157564345,
+        "best_step": 1500,
+        "source": "/media/hooasia/data/outputs/vlcs_joint_s_condcov_weight_search_20261201/VLCS/trials/V02/env3/attempt_001/raw/VLCS/261201_21-06-04_VLCS_trial2_fold3/results.jsonl",
+        "training_seed": 733132323,
+        "protocol": {
+          "trial_seed": 1,
+          "checkpoint_freq": 300,
+          "num_workers": 4,
+          "eval_num_workers": 0,
+          "steps": 5001,
+          "holdout_fraction": 0.2,
+          "source_sampling": "domain_balanced"
+        }
+      }
+    ],
+    "two_domain_mean": {
+      "iid": 0.730177411406299,
+      "test_out": 0.715236151302191,
+      "source_val": 0.9103820321630712
+    },
+    "note": "Historical P4 LR2e-5 cosine trial1 check300 workers4 reference; diagnostics disabled in reference. Two-target average is diagnostic only, not a four-domain VLCS score."
+  },
+  "note": "VLCS LabelMe/SUN diagnostic only; not complete four-domain VLCS results; source-only selection, earliest ties.",
+  "cases": {
+    "A1_LR3e-5_cosine_P8": {
+      "folds": [
+        {
+          "target": "LabelMe",
+          "iid": 0.6644705882352941,
+          "test_in": 0.6644705882352941,
+          "test_out": 0.6271186440677966,
+          "source_val": 0.9261344474555857,
+          "best_step": 900,
+          "last_step": 5000,
+          "complete": true,
+          "runtime": {
+            "started_at": 1796628654.047104,
+            "finished_at": 1796631071.3661187,
+            "elapsed_seconds": 2417.319016933441,
+            "exit_code": 0
+          },
+          "gradient_records": 18,
+          "mean_parameter_gradient_norms": {
+            "e_cls": 3.625302679008908,
+            "s_uniform": 5.780498587422901,
+            "condcov": 0.03060197178274393,
+            "rd": 0.0,
+            "contrastive": 0.0
+          },
+          "mean_gradient_cosines": {
+            "e_cls_vs_s_uniform": -0.09582953041212426,
+            "e_cls_vs_condcov": 0.010194337202443017,
+            "e_cls_vs_rd": null,
+            "e_cls_vs_contrastive": null,
+            "s_uniform_vs_condcov": -4.9567212461928044e-05,
+            "s_uniform_vs_rd": null,
+            "s_uniform_vs_contrastive": null,
+            "condcov_vs_rd": null,
+            "condcov_vs_contrastive": null,
+            "rd_vs_contrastive": null
+          }
+        },
+        {
+          "target": "SUN",
+          "iid": 0.7951256664127951,
+          "test_in": 0.7951256664127951,
+          "test_out": 0.7926829268292683,
+          "source_val": 0.8995187277673153,
+          "best_step": 2400,
+          "last_step": 5000,
+          "complete": true,
+          "runtime": {
+            "started_at": 1796631071.4196656,
+            "finished_at": 1796635050.1896129,
+            "elapsed_seconds": 3978.7699494361877,
+            "exit_code": 0
+          },
+          "gradient_records": 18,
+          "mean_parameter_gradient_norms": {
+            "e_cls": 4.650541888342963,
+            "s_uniform": 4.431870121922758,
+            "condcov": 0.034084739784399666,
+            "rd": 0.0,
+            "contrastive": 0.0
+          },
+          "mean_gradient_cosines": {
+            "e_cls_vs_s_uniform": -0.08361630721224679,
+            "e_cls_vs_condcov": 0.009142929675161011,
+            "e_cls_vs_rd": null,
+            "e_cls_vs_contrastive": null,
+            "s_uniform_vs_condcov": 0.00027728334464111667,
+            "s_uniform_vs_rd": null,
+            "s_uniform_vs_contrastive": null,
+            "condcov_vs_rd": null,
+            "condcov_vs_contrastive": null,
+            "rd_vs_contrastive": null
+          }
+        }
+      ],
+      "mean": {
+        "iid": 0.7297981273240446,
+        "test_in": 0.7297981273240446,
+        "test_out": 0.7099007854485324,
+        "source_val": 0.9128265876114505
+      },
+      "delta_vs_reference_pp": {
+        "iid": -0.037928408225440524,
+        "test_out": -0.5335365853658569,
+        "source_val": 0.2444555448379293
+      },
+      "total_seconds": 6396.088966369629
+    },
+    "A2_LR4e-5_cosine_P8": {
+      "folds": [
+        {
+          "target": "LabelMe",
+          "iid": 0.6635294117647059,
+          "test_in": 0.6635294117647059,
+          "test_out": 0.6365348399246704,
+          "source_val": 0.9287037037037038,
+          "best_step": 600,
+          "last_step": 5000,
+          "complete": true,
+          "runtime": {
+            "started_at": 1796635050.3090587,
+            "finished_at": 1796637302.3897092,
+            "elapsed_seconds": 2252.0806517601013,
+            "exit_code": 0
+          },
+          "gradient_records": 18,
+          "mean_parameter_gradient_norms": {
+            "e_cls": 3.3727612561649747,
+            "s_uniform": 5.641516762475173,
+            "condcov": 0.028215097159975104,
+            "rd": 0.0,
+            "contrastive": 0.0
+          },
+          "mean_gradient_cosines": {
+            "e_cls_vs_s_uniform": -0.04840554705717497,
+            "e_cls_vs_condcov": 0.01106394983879808,
+            "e_cls_vs_rd": null,
+            "e_cls_vs_contrastive": null,
+            "s_uniform_vs_condcov": -1.033234395069687e-05,
+            "s_uniform_vs_rd": null,
+            "s_uniform_vs_contrastive": null,
+            "condcov_vs_rd": null,
+            "condcov_vs_contrastive": null,
+            "rd_vs_contrastive": null
+          }
+        },
+        {
+          "target": "SUN",
+          "iid": 0.8004569687738005,
+          "test_in": 0.8004569687738005,
+          "test_out": 0.8003048780487805,
+          "source_val": 0.8974094998953757,
+          "best_step": 1200,
+          "last_step": 5000,
+          "complete": true,
+          "runtime": {
+            "started_at": 1796637302.442661,
+            "finished_at": 1796640685.6875076,
+            "elapsed_seconds": 3383.244848012924,
+            "exit_code": 0
+          },
+          "gradient_records": 18,
+          "mean_parameter_gradient_norms": {
+            "e_cls": 4.479902029037476,
+            "s_uniform": 4.276870605846246,
+            "condcov": 0.03045758108297984,
+            "rd": 0.0,
+            "contrastive": 0.0
+          },
+          "mean_gradient_cosines": {
+            "e_cls_vs_s_uniform": -0.09289443461845319,
+            "e_cls_vs_condcov": 0.009751503122970462,
+            "e_cls_vs_rd": null,
+            "e_cls_vs_contrastive": null,
+            "s_uniform_vs_condcov": 0.0003409358605495072,
+            "s_uniform_vs_rd": null,
+            "s_uniform_vs_contrastive": null,
+            "condcov_vs_rd": null,
+            "condcov_vs_contrastive": null,
+            "rd_vs_contrastive": null
+          }
+        }
+      ],
+      "mean": {
+        "iid": 0.7319931902692531,
+        "test_in": 0.7319931902692531,
+        "test_out": 0.7184198589867254,
+        "source_val": 0.9130566017995397
+      },
+      "delta_vs_reference_pp": {
+        "iid": 0.18157788629541427,
+        "test_out": 0.3183707684534465,
+        "source_val": 0.26745696364685045
+      },
+      "total_seconds": 5635.3254997730255
+    },
+    "A3_LR2e-5_cosine_P16": {
+      "folds": [
+        {
+          "target": "LabelMe",
+          "iid": 0.6545882352941177,
+          "test_in": 0.6545882352941177,
+          "test_out": 0.6271186440677966,
+          "source_val": 0.9236224028906956,
+          "best_step": 2400,
+          "last_step": 5000,
+          "complete": true,
+          "runtime": {
+            "started_at": 1796640685.7825153,
+            "finished_at": 1796642792.7790906,
+            "elapsed_seconds": 2106.996575832367,
+            "exit_code": 0
+          },
+          "gradient_records": 18,
+          "mean_parameter_gradient_norms": {
+            "e_cls": 5.56051058239407,
+            "s_uniform": 7.419168742166625,
+            "condcov": 0.02969521242711279,
+            "rd": 0.0,
+            "contrastive": 0.0
+          },
+          "mean_gradient_cosines": {
+            "e_cls_vs_s_uniform": -0.06314038128281634,
+            "e_cls_vs_condcov": 0.007449122490167308,
+            "e_cls_vs_rd": null,
+            "e_cls_vs_contrastive": null,
+            "s_uniform_vs_condcov": -4.059362112229792e-05,
+            "s_uniform_vs_rd": null,
+            "s_uniform_vs_contrastive": null,
+            "condcov_vs_rd": null,
+            "condcov_vs_contrastive": null,
+            "rd_vs_contrastive": null
+          }
+        },
+        {
+          "target": "SUN",
+          "iid": 0.7928408225437928,
+          "test_in": 0.7928408225437928,
+          "test_out": 0.801829268292683,
+          "source_val": 0.899384808537351,
+          "best_step": 2400,
+          "last_step": 5000,
+          "complete": true,
+          "runtime": {
+            "started_at": 1796642792.8298788,
+            "finished_at": 1796645960.7911844,
+            "elapsed_seconds": 3167.9613060951233,
+            "exit_code": 0
+          },
+          "gradient_records": 18,
+          "mean_parameter_gradient_norms": {
+            "e_cls": 5.6219256321589155,
+            "s_uniform": 6.28012049694856,
+            "condcov": 0.03384944134288364,
+            "rd": 0.0,
+            "contrastive": 0.0
+          },
+          "mean_gradient_cosines": {
+            "e_cls_vs_s_uniform": -0.12965845751265684,
+            "e_cls_vs_condcov": 0.005888814073437566,
+            "e_cls_vs_rd": null,
+            "e_cls_vs_contrastive": null,
+            "s_uniform_vs_condcov": -4.437431332209801e-05,
+            "s_uniform_vs_rd": null,
+            "s_uniform_vs_contrastive": null,
+            "condcov_vs_rd": null,
+            "condcov_vs_contrastive": null,
+            "rd_vs_contrastive": null
+          }
+        }
+      ],
+      "mean": {
+        "iid": 0.7237145289189553,
+        "test_in": 0.7237145289189553,
+        "test_out": 0.7144739561802398,
+        "source_val": 0.9115036057140233
+      },
+      "delta_vs_reference_pp": {
+        "iid": -0.6462882487343724,
+        "test_out": -0.07621951219511924,
+        "source_val": 0.11215735509521041
+      },
+      "total_seconds": 5274.95788192749
+    }
+  }
+}
