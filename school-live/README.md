@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-08T10:52:46.478603 Asia/Shanghai.
+Updated 2026-12-08T10:58:18.734628 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -58,7 +58,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 | vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C04_LR2.5e-05_P16_RD0.2 | 0/4 | pending | pending | pending |
 | vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C05_LR2.5e-05_P16_RD1 | 0/4 | pending | pending | pending |
 | vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C06_LR2.5e-05_P16_RD3 | 0/4 | pending | pending | pending |
-| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C07_LR3e-05_P8_RD0.2 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C07_LR3e-05_P8_RD0.2 | 1/4 | pending | pending | pending |
 | vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C08_LR3e-05_P8_RD1 | 0/4 | pending | pending | pending |
 | vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C09_LR3e-05_P8_RD3 | 0/4 | pending | pending | pending |
 | vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C10_LR3e-05_P16_RD0.2 | 0/4 | pending | pending | pending |
@@ -73,7 +73,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 af31a050a28b5427936796a465770ee0e217b60d72695356c2c93256f1b358c9.
+Archive SHA-256 1a44badd071d8b0397cd01d08999b334f8ea5102d4db5d92d28538ca238f8be3.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
