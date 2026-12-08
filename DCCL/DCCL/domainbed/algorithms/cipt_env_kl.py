@@ -68,10 +68,7 @@ class CIPTDCCL(_BaseCIPTDCCL):
             )
             self.text_encoder = CLIPTextEncoder(self.clip_model)
             # Only the learnable text context enters the optimizer.
-            self.optimizer = get_optimizer(
-                hparams["optimizer"], self.prompt_learner.parameters(),
-                lr=hparams["lr"], weight_decay=hparams["weight_decay"],
-            )
+            self.optimizer = self._make_prompt_optimizer(hparams, self.prompt_learner.parameters())
             self.trainable_parameter_count = sum(
                 p.numel() for p in self.parameters() if p.requires_grad
             )
@@ -86,6 +83,8 @@ class CIPTDCCL(_BaseCIPTDCCL):
         super().__init__(input_shape, num_classes, num_domains, hparams)
         self.objective_mode = objective
         if self.objective_mode == "legacy":
+            if hparams.get("prompt_lr") is not None or hparams.get("freeze_prompt",False):
+                self.optimizer = self._make_prompt_optimizer(hparams)
             return
         self.ind_mode = ind_mode
         self.ind_weight = ind_weight
@@ -117,10 +116,7 @@ class CIPTDCCL(_BaseCIPTDCCL):
             # The parent constructs its optimizer before we replace TDA.
             # Rebuild it so SIGM parameters are optimized, not the old TDA.
             trainable = (p for p in self.parameters() if p.requires_grad)
-            self.optimizer = get_optimizer(
-                hparams["optimizer"], trainable,
-                lr=hparams["lr"], weight_decay=hparams["weight_decay"],
-            )
+            self.optimizer = self._make_prompt_optimizer(hparams, trainable)
             self.trainable_parameter_count = sum(
                 p.numel() for p in self.parameters() if p.requires_grad
             )
@@ -169,6 +165,16 @@ class CIPTDCCL(_BaseCIPTDCCL):
                 self.fused_cls_weight, self.fused_cls_active,
             )
         )
+
+        if hparams.get("prompt_lr") is not None or hparams.get("freeze_prompt",False):
+            self.optimizer = self._make_prompt_optimizer(hparams)
+
+    def _make_prompt_optimizer(self, hparams, parameters=None):
+        from domainbed.lib.prompt_optimizer import build_prompt_optimizer
+        optimizer = build_prompt_optimizer(self, hparams, parameters)
+        self.trainable_parameter_count = sum(p.numel() for p in self.parameters() if p.requires_grad)
+        self.frozen_parameter_count = sum(p.numel() for p in self.parameters() if not p.requires_grad)
+        return optimizer
 
     def _init_env_anchor(self, num_classes, hparams):
         """Keep this branch independent of all legacy fusion configuration."""
@@ -267,10 +273,7 @@ class CIPTDCCL(_BaseCIPTDCCL):
         # do not instantiate SIGM even if a previous YAML set fusion_mode=sigm.
         self.tda.requires_grad_(False)
         trainable = [p for p in self.parameters() if p.requires_grad]
-        self.optimizer = get_optimizer(
-            hparams["optimizer"], trainable,
-            lr=hparams["lr"], weight_decay=hparams["weight_decay"],
-        )
+        self.optimizer = self._make_prompt_optimizer(hparams, trainable)
         self.trainable_parameter_count = sum(p.numel() for p in trainable)
         self.frozen_parameter_count = sum(
             p.numel() for p in self.parameters() if not p.requires_grad

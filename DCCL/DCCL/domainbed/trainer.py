@@ -345,6 +345,7 @@ def train(test_envs, args, hparams, n_steps, checkpoint_freq, logger, writer, ta
             float(algorithm.optimizer.param_groups[0]["lr"])
             if lr_scheduler is not None else None
         )
+        used_group_lrs = {g.get("group_name", "all"): float(g["lr"]) for g in algorithm.optimizer.param_groups} if is_cipt else {}
         step_vals = algorithm.update(**inputs)
         if lr_scheduler is not None:
             step_vals["lr"] = used_lr
@@ -401,6 +402,8 @@ def train(test_envs, args, hparams, n_steps, checkpoint_freq, logger, writer, ta
             results_keys = (
                 list(summaries.keys()) + sorted(accuracies.keys()) + list(results.keys())
             )
+            if is_cipt:
+                results.update({"actual_lr_" + name: value for name, value in used_group_lrs.items()})
             results.update(summaries)
             results.update(accuracies)
 

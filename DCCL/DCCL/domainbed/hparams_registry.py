@@ -26,6 +26,8 @@ def _hparams(algorithm, dataset, random_state):
         hparams["cipt_beta"] = (4.0, 4.0)
         hparams["cipt_gamma"] = (5.0, 5.0)
         hparams["cipt_k"] = (4, 4)
+        hparams["prompt_lr"] = (None, None)
+        hparams["freeze_prompt"] = (False, False)
         hparams["cipt_prompt_length"] = (16, 16)
         hparams["cipt_prompt_init"] = ("a photo of a", "a photo of a")
         # TDA modes for the paired class-agnostic validation protocol:

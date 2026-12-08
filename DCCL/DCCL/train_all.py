@@ -83,6 +83,8 @@ def main():
         default=0,
         help="Trial number (used for seeding split_dataset and random_hparams).",
     )
+    parser.add_argument("--prompt_lr", type=float, default=None, help="Prompt LR; omitted keeps original LR.")
+    parser.add_argument("--freeze_prompt", action=argparse.BooleanOptionalAction, default=False, help="Keep initialized Prompt in forward but stop its updates.")
     parser.add_argument("--hparams_seed", type=int, default=0,
                         help="DomainBed sweep hash input; keeps the configured hparams.")
     parser.add_argument("--seed", type=int, default=0,
