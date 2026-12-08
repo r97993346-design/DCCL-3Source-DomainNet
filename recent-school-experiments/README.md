@@ -18,5 +18,6 @@ Snapshots retain running, stopped and completed states. Source validation select
 | [vlcs_optuna_lr_prompt_rd_twostage_20261208_101947](vlcs_optuna_lr_prompt_rd_twostage_20261208_101947) | STOPPED_BY_USER |
 | [terra_short_prompt_rd15_20261208_125613](terra_short_prompt_rd15_20261208_125613) | COMPLETE |
 | [pacs_four_text_ensemble_20261208](pacs_four_text_ensemble_20261208) | STOPPED_BY_USER |
+| [prompt_lr_freeze_vlcs_terra_20261208/VLCS](prompt_lr_freeze_vlcs_terra_20261208/VLCS) | RUNNING |
 
 Full logs, configs, commands, diagnostics and consistent SQLite backups are archived. Datasets and model weights are excluded. For split archives concatenate numbered parts in ascending order; verify the archive_manifest.json SHA-256.
