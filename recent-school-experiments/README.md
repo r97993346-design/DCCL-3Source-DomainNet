@@ -5,5 +5,6 @@ Snapshots retain running, stopped and completed states. Source validation select
 | Run | State |
 | --- | --- |
 | [pacs_rd3_seed23_cl025_mix075_20261206_185204](pacs_rd3_seed23_cl025_mix075_20261206_185204) | COMPLETE |
+| [oh_cc_refine_cl_search_20261206](oh_cc_refine_cl_search_20261206) | STOPPED_BY_USER |
 
 Full logs, configs, commands, diagnostics and consistent SQLite backups are archived. Datasets and model weights are excluded. For split archives concatenate numbered parts in ascending order; verify the archive_manifest.json SHA-256.
