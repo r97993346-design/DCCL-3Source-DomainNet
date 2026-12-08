@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-09T00:42:19.916721 Asia/Shanghai.
+Updated 2026-12-09T00:58:00.472689 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -13,7 +13,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 d621a0f6dcc4c29395567687a3e702f064b0c468a4018d8d521ca00899d12307.
+Archive SHA-256 31c394550c648328d1117c53d4e85312718db5a90d2cfa2d9489aa8910b07cb1.
 
 OfficeHome Prompt4 LR2.5e-5 then LR3e-5; four domains per case.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
