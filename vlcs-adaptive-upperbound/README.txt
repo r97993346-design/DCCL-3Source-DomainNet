@@ -1,0 +1,1 @@
+EXPLORATORY TARGET TEST-IN GUIDED PERFORMANCE UPPER-BOUND SEARCH. Not source-only hyperparameter evaluation. All checkpoint selection source-only. Test Out never used for proposals, stopping or stage adaptation. 10+15+5 NEW valid complete trials; historical incompatible evidence reference-only. No pruning based on early accuracy. Native algorithms unchanged.
