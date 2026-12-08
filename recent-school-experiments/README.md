@@ -7,5 +7,6 @@ Snapshots retain running, stopped and completed states. Source validation select
 | [pacs_rd3_seed23_cl025_mix075_20261206_185204](pacs_rd3_seed23_cl025_mix075_20261206_185204) | COMPLETE |
 | [oh_cc_refine_cl_search_20261206](oh_cc_refine_cl_search_20261206) | STOPPED_BY_USER |
 | [vlcs_rd_weak_search_20261206](vlcs_rd_weak_search_20261206) | COMPLETE |
+| [vlcs_lr_prompt_check100_20261207_130147](vlcs_lr_prompt_check100_20261207_130147) | STOPPED_BY_USER |
 
 Full logs, configs, commands, diagnostics and consistent SQLite backups are archived. Datasets and model weights are excluded. For split archives concatenate numbered parts in ascending order; verify the archive_manifest.json SHA-256.
