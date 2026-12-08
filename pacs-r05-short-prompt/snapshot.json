@@ -1,16 +1,34 @@
 {
-  "generated_at": "2026-12-08T17:38:04.793567",
+  "generated_at": "2026-12-08T17:41:49.328240",
   "runs": {
     "pacs_r05_short_prompt_20261208": {
       "state": {
-        "state": "RUNNING",
+        "state": "STOPPED_BY_USER",
         "case": "A2_P2",
         "fold": 0,
         "pid": 3116273,
         "complete": {
           "A1_P3": "COMPLETE",
-          "A2_P2": "RUNNING"
-        }
+          "A2_P2": "STOPPED_BY_USER"
+        },
+        "stopped_at": "2026-12-08 17:41:45",
+        "reason": "User requested stopping PACS and its remaining queue",
+        "stopped_processes": [
+          2746056,
+          3116273,
+          3116936,
+          3117032,
+          3117130,
+          3117225,
+          3117358,
+          3117464,
+          3117549,
+          3117612,
+          3117685,
+          3117753,
+          3117816,
+          3117879
+        ]
       },
       "cases": {
         "A1_P3": {
@@ -646,12 +664,12 @@
           "folds": [
             {
               "fold": "env0",
-              "last_step": 900,
+              "last_step": 1800,
               "complete": false,
-              "best_step": 900,
-              "source_val": 0.981165732121146,
-              "iid": 0.9768151311775473,
-              "test_out": 0.9657701711491442,
+              "best_step": 1500,
+              "source_val": 0.9841381312718891,
+              "iid": 0.9780353874313605,
+              "test_out": 0.9779951100244498,
               "checkpoints": [
                 {
                   "step": 0,
@@ -676,6 +694,24 @@
                   "source_val": 0.981165732121146,
                   "test_in": 0.9768151311775473,
                   "test_out": 0.9657701711491442
+                },
+                {
+                  "step": 1200,
+                  "source_val": 0.9821519952093201,
+                  "test_in": 0.9768151311775473,
+                  "test_out": 0.9682151589242054
+                },
+                {
+                  "step": 1500,
+                  "source_val": 0.9841381312718891,
+                  "test_in": 0.9780353874313605,
+                  "test_out": 0.9779951100244498
+                },
+                {
+                  "step": 1800,
+                  "source_val": 0.9838505090097447,
+                  "test_in": 0.9780353874313605,
+                  "test_out": 0.980440097799511
                 }
               ]
             }
@@ -685,6 +721,6 @@
       "optuna": null
     }
   },
-  "all_finished": false,
-  "archive_sha256": "ed878a42158e3e8672cb43ca35dfaa2637d73bee1145686efee0145688e66537"
+  "all_finished": true,
+  "archive_sha256": "3d07ba3034c0544949b50c675c7342a99aefd92d52e7843570e73aa65c726ab6"
 }
