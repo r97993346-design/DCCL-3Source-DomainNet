@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-08T16:09:12.427102 Asia/Shanghai.
+Updated 2026-12-08T16:15:17.190017 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -13,7 +13,7 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 20d7a78be4cd7919a468daec41e12d70eef98f161b6ba83e5cc8ef744af26b92.
+Archive SHA-256 d621f819a2b0016ef1fa2279e249a3199288c72a0f44b6d86a4d66f94fd2536c.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
