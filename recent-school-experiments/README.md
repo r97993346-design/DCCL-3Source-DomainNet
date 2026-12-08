@@ -20,5 +20,6 @@ Snapshots retain running, stopped and completed states. Source validation select
 | [pacs_four_text_ensemble_20261208](pacs_four_text_ensemble_20261208) | STOPPED_BY_USER |
 | [prompt_lr_freeze_vlcs_terra_20261208/VLCS](prompt_lr_freeze_vlcs_terra_20261208/VLCS) | RUNNING |
 | [prompt_lr_freeze_vlcs_terra_20261208/TerraIncognita](prompt_lr_freeze_vlcs_terra_20261208/TerraIncognita) | RUNNING |
+| [pacs_r05_short_prompt_20261208](pacs_r05_short_prompt_20261208) | STOPPED_BY_USER |
 
 Full logs, configs, commands, diagnostics and consistent SQLite backups are archived. Datasets and model weights are excluded. For split archives concatenate numbered parts in ascending order; verify the archive_manifest.json SHA-256.
