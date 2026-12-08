@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-08T10:21:14.731317 Asia/Shanghai.
+Updated 2026-12-08T10:27:25.072051 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -52,11 +52,38 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 | terra_rd_lr_prompt_10groups_20261207_221321 | A08_RD1_LR4e-05_P4 | 0/4 | pending | pending | pending |
 | terra_rd_lr_prompt_10groups_20261207_221321 | A09_RD1_LR4e-05_P8 | 0/4 | pending | pending | pending |
 | terra_rd_lr_prompt_10groups_20261207_221321 | A10_RD1_LR4e-05_P16 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C01_LR2.5e-05_P8_RD0.2 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C02_LR2.5e-05_P8_RD1 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C03_LR2.5e-05_P8_RD3 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C04_LR2.5e-05_P16_RD0.2 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C05_LR2.5e-05_P16_RD1 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C06_LR2.5e-05_P16_RD3 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C07_LR3e-05_P8_RD0.2 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C08_LR3e-05_P8_RD1 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C09_LR3e-05_P8_RD3 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C10_LR3e-05_P16_RD0.2 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C11_LR3e-05_P16_RD1 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C12_LR3e-05_P16_RD3 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C13_LR4e-05_P8_RD0.2 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C14_LR4e-05_P8_RD1 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C15_LR4e-05_P8_RD3 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C16_LR4e-05_P16_RD0.2 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C17_LR4e-05_P16_RD1 | 0/4 | pending | pending | pending |
+| vlcs_optuna_lr_prompt_rd_twostage_20261208_101947 | C18_LR4e-05_P16_RD3 | 0/4 | pending | pending | pending |
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 df81e0042ed6c70982943203dd6ca9bfa832ceb3f7bfa626c3618c4eff2da25d.
+Archive SHA-256 add3cfd9936d5c95c0c8fd8513ec8c1ee86893c1ae60f5ddc472502a3b33b3cd.
 
 The resumed PACS seed3 experiment preserves its completed Art/Cartoon/Photo folds and reruns only the interrupted Sketch fold.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
 VLCS LR/prompt runs use check100; historical 83.0699% baseline used check300. Comparisons are descriptive, not strictly controlled.
+
+## VLCS two-stage Optuna
+
+Ranked by Source Val only. Stage1 uses LabelMe/SUN; Stage2 uses all four domains.
+
+| Study | Trial | LR | Prompt | RD | Source Val % | IID % | Test Out % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+
+The archive includes consistent SQLite database backups, CSV/JSON leaderboards, all logs and diagnostics.
