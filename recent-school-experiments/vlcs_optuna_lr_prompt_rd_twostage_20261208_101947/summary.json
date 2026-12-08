@@ -1,0 +1,46 @@
+{
+  "selection": "Source validation only; target IID/TestOut never enter selection",
+  "historical_reference_only": [
+    {
+      "config": "E1 S2 CC4 RD0.025 P4 LR2e-5",
+      "four_domain_iid_percent": 83.089,
+      "labelme_iid_percent": 65.6471,
+      "sun_iid_percent": 80.4646
+    },
+    {
+      "config": "RD0 P8 LR3e-5",
+      "two_domain_iid_percent": 72.9798
+    },
+    {
+      "config": "RD0 P8 LR4e-5",
+      "two_domain_iid_percent": 73.1993
+    }
+  ],
+  "stages": {
+    "stage1": {
+      "name": "VLCS_LR_Prompt_RD_Stage1",
+      "completed_unique": 0,
+      "trials": [
+        {
+          "trial": 0,
+          "state": "RUNNING",
+          "rank": null,
+          "params": {
+            "lr": 3e-05,
+            "prompt_length": 8,
+            "rd_weight": 0.2
+          },
+          "value": null,
+          "case": "C07_LR3e-05_P8_RD0.2",
+          "metrics": null,
+          "stage1_trial": null
+        }
+      ]
+    },
+    "stage2": {
+      "name": "VLCS_LR_Prompt_RD_Stage2",
+      "completed_unique": 0,
+      "trials": []
+    }
+  }
+}
