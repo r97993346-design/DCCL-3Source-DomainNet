@@ -1,6 +1,6 @@
 # School server live results
 
-Updated 2026-12-08T19:36:48.382334 Asia/Shanghai.
+Updated 2026-12-08T19:39:30.847061 Asia/Shanghai.
 
 Selected metrics use the highest mean source holdout accuracy, with earliest ties.
 Accuracies in snapshot.json are fractions. Tables below use percentages.
@@ -14,12 +14,12 @@ LabelMe/SUN diagnostic runs cover only two domains; their means are not complete
 | prompt_lr_freeze_vlcs_terra_20261208/VLCS | V4 | 0/2 | pending | pending | pending |
 | prompt_lr_freeze_vlcs_terra_20261208/TerraIncognita | T1 | 4/4 | 73.9117 | 49.6938 | 49.4376 |
 | prompt_lr_freeze_vlcs_terra_20261208/TerraIncognita | T2 | 0/4 | pending | pending | pending |
-| prompt_lr_freeze_vlcs_terra_20261208/TerraIncognita | T3 | 3/4 | pending | pending | pending |
+| prompt_lr_freeze_vlcs_terra_20261208/TerraIncognita | T3 | 4/4 | 73.8003 | 49.5974 | 49.3403 |
 | prompt_lr_freeze_vlcs_terra_20261208/TerraIncognita | T4 | 0/4 | pending | pending | pending |
 
 snapshot.json records actual configs, per-checkpoint metrics, selected steps, partial folds and queue states.
 logs-configs-gradients.tar.gz contains complete copied logs, configs, gradient diagnostics, commands, summaries and interrupted attempts.
-Archive SHA-256 d0fd35b2bd3209ae5a13ab297e5f0e124acdcba603595307364a9bae7ba55bc3.
+Archive SHA-256 cb34124722cb9d9bf66889cbe5006fe9d8981a66f8cf483c525f535da2827b70.
 
 VLCS covers LabelMe and SUN only; these two-domain means are not full VLCS results. TerraIncognita covers all four domains.
 Historical comparisons retain the configuration caveats documented in each run's plan.json.
