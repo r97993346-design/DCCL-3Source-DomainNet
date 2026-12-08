@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:03:31.267615",
+  "generated_at": "2026-12-08T08:09:22.474348",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -14355,8 +14355,8 @@
       "state": {
         "state": "RUNNING",
         "case": "A4_LR3e-5_P16",
-        "fold": 0,
-        "pid": 1205019,
+        "fold": 1,
+        "pid": 1351334,
         "complete": {
           "A1_LR2.5e-5_P8": "COMPLETE",
           "A2_LR2.5e-5_P16": "COMPLETE",
@@ -16120,8 +16120,8 @@
           "folds": [
             {
               "fold": "env0",
-              "last_step": 4500,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 3300,
               "source_val": 0.884564034625279,
               "iid": 0.839340885684861,
@@ -16221,6 +16221,18 @@
                   "step": 4500,
                   "source_val": 0.8837977541236546,
                   "test_in": 0.8362512873326468,
+                  "test_out": 0.8783505154639175
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.88303925367645,
+                  "test_in": 0.8357363542739444,
+                  "test_out": 0.8783505154639175
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.88303925367645,
+                  "test_in": 0.8357363542739444,
                   "test_out": 0.8783505154639175
                 }
               ]
@@ -18720,7 +18732,37 @@
             "cipt_rd_weight": 1.0,
             "cipt_mcc_weight": 0.0
           },
-          "folds": []
+          "folds": [
+            {
+              "fold": "env0",
+              "last_step": 600,
+              "complete": false,
+              "best_step": 600,
+              "source_val": 0.6484163959276537,
+              "iid": 0.5081967213114754,
+              "test_out": 0.5117948717948718,
+              "checkpoints": [
+                {
+                  "step": 0,
+                  "source_val": 0.29453830962653077,
+                  "test_in": 0.5309938524590164,
+                  "test_out": 0.5497435897435897
+                },
+                {
+                  "step": 300,
+                  "source_val": 0.61874256469827,
+                  "test_in": 0.5381659836065574,
+                  "test_out": 0.5364102564102564
+                },
+                {
+                  "step": 600,
+                  "source_val": 0.6484163959276537,
+                  "test_in": 0.5081967213114754,
+                  "test_out": 0.5117948717948718
+                }
+              ]
+            }
+          ]
         },
         "A06_RD1_LR3e-05_P8": {
           "expected_folds": 4,
@@ -19276,5 +19318,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "00a4ae1a32565083df9ab75799d0867b6e1bfce40948a209b9acb5164ba6a790"
+  "archive_sha256": "2d97290a9fc72a6b3e43e65eaca5f64623ef6bd334a9dd7a69db48b734badfcb"
 }
