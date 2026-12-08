@@ -1,0 +1,515 @@
+diff --git a/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py b/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py
+index e8f1e96..6eed904 100644
+--- a/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py
++++ b/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py
+@@ -68,10 +68,7 @@ class CIPTDCCL(_BaseCIPTDCCL):
+             )
+             self.text_encoder = CLIPTextEncoder(self.clip_model)
+             # Only the learnable text context enters the optimizer.
+-            self.optimizer = get_optimizer(
+-                hparams["optimizer"], self.prompt_learner.parameters(),
+-                lr=hparams["lr"], weight_decay=hparams["weight_decay"],
+-            )
++            self.optimizer = self._make_prompt_optimizer(hparams, self.prompt_learner.parameters())
+             self.trainable_parameter_count = sum(
+                 p.numel() for p in self.parameters() if p.requires_grad
+             )
+@@ -86,6 +83,8 @@ class CIPTDCCL(_BaseCIPTDCCL):
+         super().__init__(input_shape, num_classes, num_domains, hparams)
+         self.objective_mode = objective
+         if self.objective_mode == "legacy":
++            if hparams.get("prompt_lr") is not None or hparams.get("freeze_prompt",False):
++                self.optimizer = self._make_prompt_optimizer(hparams)
+             return
+         self.ind_mode = ind_mode
+         self.ind_weight = ind_weight
+@@ -117,10 +116,7 @@ class CIPTDCCL(_BaseCIPTDCCL):
+             # The parent constructs its optimizer before we replace TDA.
+             # Rebuild it so SIGM parameters are optimized, not the old TDA.
+             trainable = (p for p in self.parameters() if p.requires_grad)
+-            self.optimizer = get_optimizer(
+-                hparams["optimizer"], trainable,
+-                lr=hparams["lr"], weight_decay=hparams["weight_decay"],
+-            )
++            self.optimizer = self._make_prompt_optimizer(hparams, trainable)
+             self.trainable_parameter_count = sum(
+                 p.numel() for p in self.parameters() if p.requires_grad
+             )
+@@ -170,6 +166,16 @@ class CIPTDCCL(_BaseCIPTDCCL):
+             )
+         )
+ 
++        if hparams.get("prompt_lr") is not None or hparams.get("freeze_prompt",False):
++            self.optimizer = self._make_prompt_optimizer(hparams)
++
++    def _make_prompt_optimizer(self, hparams, parameters=None):
++        from domainbed.lib.prompt_optimizer import build_prompt_optimizer
++        optimizer = build_prompt_optimizer(self, hparams, parameters)
++        self.trainable_parameter_count = sum(p.numel() for p in self.parameters() if p.requires_grad)
++        self.frozen_parameter_count = sum(p.numel() for p in self.parameters() if not p.requires_grad)
++        return optimizer
++
+     def _init_env_anchor(self, num_classes, hparams):
+         """Keep this branch independent of all legacy fusion configuration."""
+         def coefficient(name, default):
+@@ -267,10 +273,7 @@ class CIPTDCCL(_BaseCIPTDCCL):
+         # do not instantiate SIGM even if a previous YAML set fusion_mode=sigm.
+         self.tda.requires_grad_(False)
+         trainable = [p for p in self.parameters() if p.requires_grad]
+-        self.optimizer = get_optimizer(
+-            hparams["optimizer"], trainable,
+-            lr=hparams["lr"], weight_decay=hparams["weight_decay"],
+-        )
++        self.optimizer = self._make_prompt_optimizer(hparams, trainable)
+         self.trainable_parameter_count = sum(p.numel() for p in trainable)
+         self.frozen_parameter_count = sum(
+             p.numel() for p in self.parameters() if not p.requires_grad
+diff --git a/DCCL/DCCL/domainbed/hparams_registry.py b/DCCL/DCCL/domainbed/hparams_registry.py
+index e8c5d63..46bde0a 100644
+--- a/DCCL/DCCL/domainbed/hparams_registry.py
++++ b/DCCL/DCCL/domainbed/hparams_registry.py
+@@ -26,6 +26,8 @@ def _hparams(algorithm, dataset, random_state):
+         hparams["cipt_beta"] = (4.0, 4.0)
+         hparams["cipt_gamma"] = (5.0, 5.0)
+         hparams["cipt_k"] = (4, 4)
++        hparams["prompt_lr"] = (None, None)
++        hparams["freeze_prompt"] = (False, False)
+         hparams["cipt_prompt_length"] = (16, 16)
+         hparams["cipt_prompt_init"] = ("a photo of a", "a photo of a")
+         # TDA modes for the paired class-agnostic validation protocol:
+diff --git a/DCCL/DCCL/domainbed/lib/prompt_optimizer.py b/DCCL/DCCL/domainbed/lib/prompt_optimizer.py
+new file mode 100644
+index 0000000..602113c
+--- /dev/null
++++ b/DCCL/DCCL/domainbed/lib/prompt_optimizer.py
+@@ -0,0 +1,46 @@
++"""Opt-in Prompt learning-rate groups; no changes to model forwards or losses."""
++import math
++from domainbed.optimizers import get_optimizer
++
++def prompt_module(model):
++    if hasattr(model,"text_features") and hasattr(model.text_features,"prompt_learner"):
++        return model.text_features.prompt_learner
++    if hasattr(model,"prompt_learner"):
++        return model.prompt_learner
++    return None
++
++def build_prompt_optimizer(model,hparams,parameters=None):
++    base_lr=float(hparams["lr"])
++    requested=hparams.get("prompt_lr")
++    freeze=hparams.get("freeze_prompt",False)
++    if not isinstance(freeze,bool):raise ValueError("freeze_prompt must be a boolean")
++    rate=base_lr if requested is None else float(requested)
++    if not math.isfinite(base_lr) or base_lr<=0 or not math.isfinite(rate) or rate<=0:
++        raise ValueError("lr and prompt_lr must be finite and positive; use freeze_prompt to freeze")
++    module=prompt_module(model)
++    if module is None and (requested is not None or freeze):raise ValueError("Prompt module not found")
++    if freeze:module.requires_grad_(False)
++    named=list(model.named_parameters())
++    names={id(p):name for name,p in named}
++    trainable=[p for p in (model.parameters() if parameters is None else parameters) if p.requires_grad]
++    prompt_ids={id(p) for p in module.parameters()} if module is not None else set()
++    ordinary=[p for p in trainable if id(p) not in prompt_ids]
++    context=[p for p in trainable if id(p) in prompt_ids]
++    if not trainable:raise ValueError("No trainable parameters remain after freeze_prompt")
++    before=[id(p) for p in trainable]
++    expected_before={id(p) for p in model.parameters() if p.requires_grad}
++    if len(before)!=len(set(before)) or set(before)!=expected_before:raise ValueError("Requested parameters omit or duplicate trainable parameters")
++    # Preserve the old single-group ordering/state layout when both options are omitted.
++    if requested is None and not freeze:
++        optimizer=get_optimizer(hparams["optimizer"],trainable,lr=base_lr,weight_decay=hparams["weight_decay"])
++        optimizer.param_groups[0]["group_name"]="all"
++    else:
++        groups=[]
++        if ordinary:groups.append(dict(params=ordinary,lr=base_lr,group_name="non_prompt"))
++        if context:groups.append(dict(params=context,lr=rate,group_name="prompt"))
++        optimizer=get_optimizer(hparams["optimizer"],groups,lr=base_lr,weight_decay=hparams["weight_decay"])
++    actual=[id(p) for g in optimizer.param_groups for p in g["params"]]
++    expected={id(p) for p in model.parameters() if p.requires_grad}
++    if len(actual)!=len(set(actual)) or set(actual)!=expected:raise ValueError("Optimizer groups omit or duplicate trainable parameters")
++    model.prompt_optimizer_report=dict(requested_prompt_lr=requested,effective_prompt_lr=rate if context else 0.,freeze_prompt=freeze,prompt_trainable=bool(context),coverage_verified=True,groups=[dict(name=g["group_name"],initial_lr=g["lr"],tensor_count=len(g["params"]),parameter_count=sum(p.numel() for p in g["params"]),parameter_names=[names[id(p)] for p in g["params"]]) for g in optimizer.param_groups])
++    return optimizer
+diff --git a/DCCL/DCCL/domainbed/trainer.py b/DCCL/DCCL/domainbed/trainer.py
+index 4240964..e4d3146 100644
+--- a/DCCL/DCCL/domainbed/trainer.py
++++ b/DCCL/DCCL/domainbed/trainer.py
+@@ -345,6 +345,7 @@ def train(test_envs, args, hparams, n_steps, checkpoint_freq, logger, writer, ta
+             float(algorithm.optimizer.param_groups[0]["lr"])
+             if lr_scheduler is not None else None
+         )
++        used_group_lrs = {g.get("group_name", "all"): float(g["lr"]) for g in algorithm.optimizer.param_groups} if is_cipt else {}
+         step_vals = algorithm.update(**inputs)
+         if lr_scheduler is not None:
+             step_vals["lr"] = used_lr
+@@ -401,6 +402,8 @@ def train(test_envs, args, hparams, n_steps, checkpoint_freq, logger, writer, ta
+             results_keys = (
+                 list(summaries.keys()) + sorted(accuracies.keys()) + list(results.keys())
+             )
++            if is_cipt:
++                results.update({"actual_lr_" + name: value for name, value in used_group_lrs.items()})
+             results.update(summaries)
+             results.update(accuracies)
+ 
+diff --git a/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/common.py b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/common.py
+new file mode 100644
+index 0000000..3dd8655
+--- /dev/null
++++ b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/common.py
+@@ -0,0 +1,40 @@
++from pathlib import Path
++import os,sys,json,math,hashlib,time,importlib.util
++ROOT=Path(os.environ["PROMPT_LR_RUN_ROOT"])
++PLAN=json.loads((ROOT/"plan.json").read_text())
++CODE=Path(PLAN["code"])
++spec=importlib.util.spec_from_file_location("prompt_lr_atomic_helpers",CODE/"scripts/cipt_clip_supcon_optuna/protocol.py")
++framework=importlib.util.module_from_spec(spec);spec.loader.exec_module(framework)
++write_json,write_csv,read_json=(getattr(framework,n) for n in ["write_json","write_csv","read_json"])
++STEPS=PLAN["steps"]
++EVAL_STEPS=sorted({*range(0,STEPS,PLAN["check"]),STEPS-1})
++def rows(path):return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
++def digest(t):return hashlib.sha256(t.detach().float().cpu().contiguous().numpy().tobytes()).hexdigest()
++def alive(pid,needle):
++    try:return needle in (Path("/proc")/str(pid)/"cmdline").read_bytes().replace(b"\0",b" ").decode()
++    except OSError:return False
++def signature(case,fold):return hashlib.sha256(json.dumps(dict(protocol=PLAN["protocol_signature"],config=read_json(ROOT/case/"config.json"),fold=fold),sort_keys=True).encode()).hexdigest()
++def verify_source():
++    for filename,sha in PLAN["source_sha256"].items():
++        if hashlib.sha256((CODE/filename).read_bytes()).hexdigest()!=sha:raise RuntimeError("Experiment source changed: "+filename)
++def selection(checkpoints):return max(checkpoints,key=lambda r:r["train_out"])
++def result_for(attempt,case,fold):
++    done=read_json(attempt/"completion.json");assert done["optimizer_updates"]==done["scheduler_updates"]==STEPS
++    assert all(v==0 for v in done["final_group_lrs"].values())
++    paths=list((attempt/"raw").rglob("results.jsonl"));assert len(paths)==1
++    checkpoints=rows(paths[0]);assert [x["step"] for x in checkpoints]==EVAL_STEPS
++    cfg=read_json(ROOT/case/"config.json")
++    for row in checkpoints:
++        args,h=row["args"],row["hparams"]
++        assert args["trial_seed"]==1 and args["hparams_seed"]==0 and args["num_workers"]==4 and args["eval_num_workers"]==0
++        assert args["steps"]==STEPS and args["checkpoint_freq"]==PLAN["check"] and args["model_save"]==0
++        assert args["source_sampling"]=="domain_balanced" and args["source_only_selection"]
++        assert all(h[k]==v for k,v in cfg.items())
++        assert math.isclose(row["env_loss_w"],cfg["cipt_env_loss_weight"],rel_tol=1e-10,abs_tol=1e-12)
++    assert [x["step"] for x in rows(attempt/"diagnostics.jsonl")]==PLAN["diagnostic_steps"]
++    trace=rows(attempt/"learning_rates.jsonl");assert [x["step"] for x in trace]==list(range(STEPS))
++    assert len(rows(attempt/"training_losses.jsonl"))==STEPS
++    assert read_json(attempt/"attempt.json")["signature"]==signature(case,fold)
++    assert not any(attempt.rglob("*.pth"))
++    best=selection(checkpoints);peak=max(checkpoints,key=lambda r:r["test_in"]);after=[r for r in checkpoints if r["step"]>=peak["step"]];out_peak=max(checkpoints,key=lambda r:r["test_out"])
++    return dict(fold=fold,target=PLAN["domains"][fold],source_val=best["train_out"],train_in=best["train_in"],iid=best["test_in"],test_in=best["test_in"],test_out=best["test_out"],best_step=best["step"],last_step=STEPS-1,signature=signature(case,fold),attempt=str(attempt),elapsed_seconds=read_json(attempt/"exit.json")["elapsed_seconds"],target_diagnostic_only=dict(peak_iid=peak["test_in"],peak_iid_step=peak["step"],final_iid=checkpoints[-1]["test_in"],peak_to_final_drop_pp=(peak["test_in"]-checkpoints[-1]["test_in"])*100,peak_to_trough_drop_pp=(peak["test_in"]-min(r["test_in"] for r in after))*100,peak_test_out=out_peak["test_out"],peak_test_out_step=out_peak["step"],peak_test_out_to_final_drop_pp=(out_peak["test_out"]-checkpoints[-1]["test_out"])*100))
+diff --git a/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/execute_fold.py b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/execute_fold.py
+new file mode 100644
+index 0000000..cc00036
+--- /dev/null
++++ b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/execute_fold.py
+@@ -0,0 +1,13 @@
++from common import *
++import subprocess
++attempt=Path(sys.argv[1]);case=sys.argv[2];fold=int(sys.argv[3]);start=time.time()
++write_json(attempt/"wrapper.json",dict(wrapper_pid=os.getpid(),started_at=start))
++command=[sys.executable,"-B","-u",str(Path(__file__).with_name("observe.py")),str(attempt),f"{PLAN['dataset']}_{case}_trial1_fold{fold}",str(ROOT/case/"config.json"),"--dataset",PLAN["dataset"],"--algorithm","CIPTDCCL","--data_dir","/home/hooasia/lgg/data/repro_dccl_data","--cipt_clip_path","/home/hooasia/.cache/clip/ViT-B-16.pt","--test_envs",str(fold),"--trial_seed","1","--hparams_seed","0","--source_sampling","domain_balanced","--steps",str(STEPS),"--checkpoint_freq",str(PLAN["check"]),"--batch_size","32","--num_workers","4","--eval_num_workers","0","--holdout_fraction","0.2","--deterministic","--source_only_selection","--evalmode","all","--aug","0.0","--model_save","0","--cipt_cache_eval_visual","--output_root",str(attempt/"raw")]
++write_json(attempt/"command.json",command)
++env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(PLAN["gpu"]),CUDA_DEVICE_ORDER="PCI_BUS_ID",OMP_NUM_THREADS="2",MKL_NUM_THREADS="2",PYTHONPATH=str(CODE),PYTHONDONTWRITEBYTECODE="1",PROMPT_LR_TARGET_FOLD=str(fold))
++with (attempt/"console.log").open("x") as log:
++    child=subprocess.Popen(command,cwd=CODE,env=env,stdout=log,stderr=subprocess.STDOUT)
++    write_json(attempt/"running.json",dict(wrapper_pid=os.getpid(),pid=child.pid,started_at=start))
++    rc=child.wait()
++write_json(attempt/"exit.json",dict(returncode=rc,elapsed_seconds=time.time()-start,finished_at=time.time()))
++raise SystemExit(rc if rc>=0 else 128-rc)
+diff --git a/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/observe.py b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/observe.py
+new file mode 100644
+index 0000000..256923c
+--- /dev/null
++++ b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/observe.py
+@@ -0,0 +1,104 @@
++from common import *
++import itertools,runpy,torch
++import torch.nn.functional as F
++sys.path.insert(0,str(CODE))
++import domainbed.trainer as trainer
++import domainbed.algorithms.cipt_env_kl as env
++from domainbed.lib import misc
++from domainbed.algorithms.cipt_env_kl import CIPTDCCL
++from torch.optim.optimizer import register_optimizer_step_post_hook
++DEST=Path(sys.argv[1]);ARGV=sys.argv[2:];CONFIG=read_json(Path(ARGV[1]));FOLD=int(os.environ["PROMPT_LR_TARGET_FOLD"])
++state={}
++original_init=CIPTDCCL.__init__;original_update=CIPTDCCL.update;original_diag=env.ind_gradient_diagnostics;original_seed=trainer.reset_training_rng;original_data=trainer.get_dataset;original_scheduler=trainer.make_cipt_lr_scheduler
++
++def reset_seed(a,folds):
++    original_seed(a,folds)
++    assert a.seed==misc.seed_hash(PLAN["dataset"],"CIPTDCCL",list(folds),0,1)
++    assert a.trial_seed==1 and a.hparams_seed==0 and not a.fixed_fold_seed
++    assert a.num_workers==4 and a.eval_num_workers==0 and a.steps==STEPS and a.checkpoint_freq==PLAN["check"]
++    write_json(DEST/"effective_seed.json",dict(seed=a.seed,inputs=[PLAN["dataset"],"CIPTDCCL",list(folds),0,1]))
++def get_data(*a,**kw):
++    data,ins,outs=original_data(*a,**kw)
++    manifest=[dict(domain=data.environments[i],in_indices=[int(k) for k in inside.keys],out_indices=[int(k) for k in outside.keys],samples_sha256=hashlib.sha256(json.dumps(data.datasets[i].samples).encode()).hexdigest()) for i,((inside,_),(outside,_)) in enumerate(zip(ins,outs))]
++    sha=hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest();ref=ROOT/f"split_reference_env{FOLD}.json"
++    if ref.exists():assert read_json(ref)["sha256"]==sha,"Split differs across cases"
++    else:write_json(ref,dict(sha256=sha,domains=manifest))
++    write_json(DEST/"split_manifest.json",dict(sha256=sha,domains=manifest));return data,ins,outs
++
++def init(self,*a,**kw):
++    original_init(self,*a,**kw);state["model"]=self
++    h=self.hparams;context=self.text_features.prompt_learner.context
++    assert h["cipt_class_text_mode"]=="learnable" and h["cipt_env_selection"]=="all" and h["cipt_env_topk"]==80 and h["cipt_template_mode"]=="b5b"
++    assert self.e_cls_weight==1 and self.s_uniform_weight==CONFIG["cipt_s_uniform_weight"] and self.ind_weight==CONFIG["cipt_condcov_weight"]
++    assert self.rd_weight==CONFIG["cipt_rd_weight"]>0 and self.rd_anchor_mode=="full" and self.mcc_weight==0
++    assert not h["cipt_use_contrastive"] and h["cipt_causal_contrastive_weight"]==0 and h["cipt_contrastive_warmup_steps"]==0
++    assert self.inference_mode=="e_only" and h["cipt_clip_backbone"]=="ViT-B/16" and h["optimizer"]=="adam" and h["weight_decay"]==0
++    assert context.shape[0]==h["cipt_prompt_length"]==CONFIG["cipt_prompt_length"] and h["cipt_prompt_init"]=="a photo of a"
++    assert context.requires_grad== (not CONFIG["freeze_prompt"])
++    assert all(not p.requires_grad for p in self.clip_model.parameters())
++    assert self.ind_grad_steps==frozenset(PLAN["diagnostic_steps"])
++    ids=[id(p) for g in self.optimizer.param_groups for p in g["params"]];assert len(ids)==len(set(ids)) and set(ids)=={id(p) for p in self.parameters() if p.requires_grad}
++    initial=context.detach().cpu().clone();state["prompt_initial"]=initial;state["bank_initial"]=self.text_features.full_b5b_text_features().cpu().clone();state["anchor_initial"]=self.env_class_anchors.cpu().clone()
++    state["initial_lrs"]={g["group_name"]:g["lr"] for g in self.optimizer.param_groups}
++    assert state["initial_lrs"]["non_prompt"]==CONFIG["lr"]
++    if not CONFIG["freeze_prompt"]:assert state["initial_lrs"]["prompt"]==CONFIG["prompt_lr"]
++    else:assert "prompt" not in state["initial_lrs"]
++    write_json(DEST/"parameter_groups.json",self.prompt_optimizer_report)
++    write_json(DEST/"trainable_parameters.json",[dict(name=n,shape=list(p.shape),numel=p.numel()) for n,p in self.named_parameters() if p.requires_grad])
++    write_json(DEST/"effective_model.json",dict(hparams=dict(h),groups=self.prompt_optimizer_report,prompt_shape=list(context.shape),initial_prompt_sha256=digest(initial),initial_prompt_norm=float(initial.norm()),rd_bank_sha256=digest(state["bank_initial"]),rd_anchor_sha256=digest(state["anchor_initial"])))
++    print("PARAMETER_GROUPS",json.dumps(self.prompt_optimizer_report),flush=True)
++
++def diagnose(e,s,le,ls,lrd,lcc,weight):
++    model=state["model"];terms={"e_cls":(le,model.e_cls_weight),"s_uniform":(ls,model.s_uniform_weight),"condcov":(lcc,weight),"rd":(lrd,model.rd_weight)}
++    params=tuple(p for p in model.parameters() if p.requires_grad);previous=[p.grad for p in params];rng=torch.random.get_rng_state();cuda=torch.cuda.get_rng_state();vectors={};norms={}
++    for name,(loss,w) in terms.items():
++        grads=torch.autograd.grad(loss,(e,s,*params),retain_graph=True,allow_unused=True) if w and loss.requires_grad else (None,)*(len(params)+2)
++        v=torch.cat([(g if g is not None else torch.zeros_like(p)).detach().float().flatten()*w for g,p in zip(grads[2:],params)]);vectors[name]=v
++        norms[name]=dict(weight=w,loss=float(loss.detach()),weighted_loss=float(loss.detach())*w,weighted_parameter_norm=float(v.norm()),weighted_E_norm=float(grads[0].norm()*w) if grads[0] is not None else None,weighted_S_norm=float(grads[1].norm()*w) if grads[1] is not None else None)
++    cos={}
++    for a,b in itertools.combinations(vectors,2):
++        u,v=vectors[a],vectors[b];den=u.norm()*v.norm();cos[a+"_vs_"+b]=float((u.dot(v)/den).clamp(-1,1)) if den else None
++    state["loss_gradients"]=dict(norms=norms,cosines=cos)
++    assert all(p.grad is g for p,g in zip(params,previous)) and torch.equal(rng,torch.random.get_rng_state()) and torch.equal(cuda,torch.cuda.get_rng_state())
++    return original_diag(e,s,le,ls,lrd,lcc,weight)
++def norm(parameters):
++    values=[p.grad.detach().float().square().sum() for p in parameters if p.grad is not None]
++    return float(torch.stack(values).sum().sqrt()) if values else 0.
++def update(self,*a,**kw):
++    step=kw["step"];state["step"]=step;state.pop("loss_gradients",None)
++    used={g["group_name"]:float(g["lr"]) for g in self.optimizer.param_groups};state["used_lrs"]=used
++    for name,lr in used.items():assert math.isclose(lr,state["initial_lrs"][name]*(1+math.cos(math.pi*step/STEPS))/2,rel_tol=1e-8,abs_tol=1e-15)
++    result=original_update(self,*a,**kw);assert state["optimizer_updates"]==step+1
++    weighted={"e_cls":result["loss_e_cls"]*self.e_cls_weight,"s_uniform":result["loss_s_uniform"]*self.s_uniform_weight,"condcov":result["loss_condcov"]*self.ind_weight,"rd":result["env_rd_loss"]*self.rd_weight}
++    assert math.isclose(sum(weighted.values()),result["total_loss"],rel_tol=1e-5,abs_tol=1e-5)
++    with (DEST/"training_losses.jsonl").open("a") as f:f.write(json.dumps(dict(step=step,lrs_used=used,weighted_losses=weighted,metrics=result),default=lambda v:float(v),allow_nan=False)+"\n")
++    if step in self.ind_grad_steps:
++        context=self.text_features.prompt_learner.context;current=context.detach().cpu();initial=state["prompt_initial"];distance=float((current-initial).norm())
++        if CONFIG["freeze_prompt"]:assert torch.equal(current,initial) and context.grad is None
++        else:
++            assert context.grad is not None and torch.isfinite(context.grad).all()
++            if step==0:assert context.grad.norm()>0
++        assert torch.equal(self.text_features.full_b5b_text_features().cpu(),state["bank_initial"]) and torch.equal(self.env_class_anchors.cpu(),state["anchor_initial"])
++        state["pending_diagnostic"]=dict(step=step,initial_lrs=state["initial_lrs"],lrs_used=used,prompt_l2_from_init=distance,prompt_relative_change=distance/max(float(initial.norm()),1e-12),prompt_cosine_with_init=float(F.cosine_similarity(current.flatten(),initial.flatten(),dim=0)),group_gradient_norms=dict(prompt=norm([context]),E=norm(self.causal_decomposition.causal_adapter.parameters()),S=norm(self.causal_decomposition.spurious_adapter.parameters()),non_prompt=norm([p for g in self.optimizer.param_groups if g["group_name"]=="non_prompt" for p in g["params"]])),loss_gradients=state["loss_gradients"],rd_bank_unchanged=True,rd_anchor_unchanged=True,freeze_prompt=CONFIG["freeze_prompt"])
++    return result
++def optimizer_post(optimizer,*a,**kw):
++    if optimizer is getattr(state.get("model"),"optimizer",None):state["optimizer_updates"]=state.get("optimizer_updates",0)+1
++hook=register_optimizer_step_post_hook(optimizer_post)
++def make_scheduler(*a,**kw):
++    scheduler=original_scheduler(*a,**kw);assert scheduler is not None;native_step=scheduler.step
++    def step(*x,**y):
++        value=native_step(*x,**y);state["scheduler_updates"]=state.get("scheduler_updates",0)+1
++        after={g["group_name"]:float(g["lr"]) for g in state["model"].optimizer.param_groups}
++        assert state["scheduler_updates"]==state["step"]+1
++        with (DEST/"learning_rates.jsonl").open("a") as f:f.write(json.dumps(dict(step=state["step"],initial_lrs=state["initial_lrs"],lrs_used=state["used_lrs"],lrs_after_scheduler=after))+"\n")
++        if "pending_diagnostic" in state:
++            diagnostic=state.pop("pending_diagnostic");diagnostic["lrs_after_scheduler"]=after
++            with (DEST/"diagnostics.jsonl").open("a") as f:f.write(json.dumps(diagnostic,allow_nan=False)+"\n")
++        return value
++    scheduler.step=step;return scheduler
++CIPTDCCL.__init__=init;CIPTDCCL.update=update;env.ind_gradient_diagnostics=diagnose;trainer.reset_training_rng=reset_seed;trainer.get_dataset=get_data;trainer.make_cipt_lr_scheduler=make_scheduler
++sys.argv=[str(CODE/"train_all.py"),*ARGV]
++runpy.run_path(sys.argv[0],run_name="__main__")
++assert state["optimizer_updates"]==state["scheduler_updates"]==STEPS
++final={g["group_name"]:float(g["lr"]) for g in state["model"].optimizer.param_groups};assert all(v==0 for v in final.values())
++write_json(DEST/"completion.json",dict(optimizer_updates=state["optimizer_updates"],scheduler_updates=state["scheduler_updates"],final_group_lrs=final,finished_at=time.time()))
+diff --git a/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/reports.py b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/reports.py
+new file mode 100644
+index 0000000..c2ea00b
+--- /dev/null
++++ b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/reports.py
+@@ -0,0 +1,23 @@
++from common import *
++def refresh():
++    references=read_json(ROOT/"references.json");summary=dict(dataset=PLAN["dataset"],reference_protocol_differences={k:v["differences"] for k,v in references.items()},target_peak_metrics_are_diagnostic_only=True,cases={})
++    table=[];comparison=[]
++    for case in PLAN["order"]:
++        folds=[];ref=references[PLAN["cases"][case]["reference"]]
++        for fold in PLAN["folds"]:
++            file=ROOT/case/f"env{fold}"/"result.json"
++            if not file.exists():continue
++            row=read_json(file);folds.append(row);old=next(v for v in ref["folds"] if v["fold"]==fold)
++            table.append(dict(case=case,target=row["target"],source_val_percent=row["source_val"]*100,train_in_percent=row["train_in"]*100,iid_percent=row["iid"]*100,test_out_percent=row["test_out"]*100,best_step=row["best_step"],peak_iid_diagnostic_percent=row["target_diagnostic_only"]["peak_iid"]*100,peak_to_final_drop_pp=row["target_diagnostic_only"]["peak_to_final_drop_pp"]))
++            comparison.append(dict(case=case,target=row["target"],delta_source_val_pp=(row["source_val"]-old["source_val"])*100,delta_iid_pp=(row["iid"]-old["iid"])*100,delta_test_out_pp=(row["test_out"]-old["test_out"])*100))
++        record=dict(folds=folds,completed_folds=len(folds),expected_folds=len(PLAN["folds"]))
++        if len(folds)==len(PLAN["folds"]):
++            record["mean"]={k:sum(r[k] for r in folds)/len(folds) for k in ["source_val","train_in","iid","test_out"]}
++            record["delta_vs_reference_pp"]={k:(record["mean"][k]-ref["mean"][k])*100 for k in ["source_val","iid","test_out"]}
++            comparison.append(dict(case=case,target="MEAN",**{"delta_"+k+"_pp":record["delta_vs_reference_pp"][k] for k in ["source_val","iid","test_out"]}))
++            table.append(dict(case=case,target="MEAN",source_val_percent=record["mean"]["source_val"]*100,train_in_percent=record["mean"]["train_in"]*100,iid_percent=record["mean"]["iid"]*100,test_out_percent=record["mean"]["test_out"]*100,best_step="",peak_iid_diagnostic_percent="",peak_to_final_drop_pp=""))
++        summary["cases"][case]=record
++    write_json(ROOT/"summary.json",summary)
++    write_csv(ROOT/"results.csv",table,["case","target","source_val_percent","train_in_percent","iid_percent","test_out_percent","best_step","peak_iid_diagnostic_percent","peak_to_final_drop_pp"])
++    write_csv(ROOT/"reference_comparison.csv",comparison,["case","target","delta_source_val_pp","delta_iid_pp","delta_test_out_pp"])
++def event(name,case=None):write_json(ROOT/"sync_request.json",dict(revision=time.time_ns(),event=name,case=case))
+diff --git a/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/run.py b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/run.py
+new file mode 100644
+index 0000000..50dd0ea
+--- /dev/null
++++ b/DCCL/DCCL/scripts/prompt_lr_freeze_experiments/run.py
+@@ -0,0 +1,78 @@
++import os,sys
++os.environ["PROMPT_LR_RUN_ROOT"]=sys.argv[1]
++from common import *
++from reports import refresh,event
++import fcntl,subprocess,traceback
++HERE=Path(__file__).resolve().parent
++class FoldFailure(RuntimeError):pass
++def status(state,**fields):write_json(ROOT/"state.json",dict(state=state,controller_pid=os.getpid(),updated_at=time.time(),**fields))
++def group_progress(case,fold,attempt,running):
++    status("RUNNING",case=case,fold=fold,pid=running.get("pid"),wrapper_pid=running.get("wrapper_pid"),attempt=str(attempt),log=str(attempt/"console.log"))
++def gate(case,fold):
++    while True:
++        free=int(subprocess.check_output(["nvidia-smi","-i",str(PLAN["gpu"]),"--query-gpu=memory.free","--format=csv,noheader,nounits"],text=True).strip())*1024**2
++        ram=int(next(l.split()[1] for l in Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemAvailable:")))*1024
++        if free>PLAN["threshold_gpu_free_bytes"] and ram>PLAN["threshold_ram_bytes"]:return
++        status("WAITING_RESOURCES",case=case,fold=fold,free_gpu_bytes=free,available_ram_bytes=ram);time.sleep(30)
++def run_fold(case,fold):
++    verify_source();directory=ROOT/case/f"env{fold}";directory.mkdir(exist_ok=True);result_file=directory/"result.json"
++    if result_file.exists():
++        old=read_json(result_file);assert old["signature"]==signature(case,fold)
++        result=result_for(Path(old["attempt"]),case,fold);print("REUSE_COMPLETED",case,fold,flush=True);return result
++    attempts=sorted(directory.glob("attempt_[0-9]*"));attempt=None
++    for candidate in reversed(attempts):
++        if (candidate/"exit.json").exists() and read_json(candidate/"exit.json")["returncode"]==0:
++            result=result_for(candidate,case,fold);write_json(result_file,result);return result
++        running=read_json(candidate/"running.json") if (candidate/"running.json").exists() else {}
++        wrapper=read_json(candidate/"wrapper.json") if (candidate/"wrapper.json").exists() else {}
++        # Check both wrapper AND native child, preventing duplicate orphan training.
++        wrapper_alive=wrapper.get("wrapper_pid") and alive(wrapper["wrapper_pid"],str(candidate))
++        child_alive=running.get("pid") and alive(running["pid"],str(candidate))
++        if wrapper_alive or child_alive:attempt=candidate;break
++        if (candidate/"completion.json").exists():
++            started=running.get("started_at",wrapper.get("started_at",time.time()))
++            write_json(candidate/"exit.json",dict(returncode=0,elapsed_seconds=time.time()-started,recovered_completed_orphan=True))
++            result=result_for(candidate,case,fold);write_json(result_file,result);return result
++    if attempt is None:
++        gate(case,fold);verify_source();attempt=directory/f"attempt_{len(attempts)+1:03d}";attempt.mkdir()
++        write_json(attempt/"attempt.json",dict(signature=signature(case,fold),case=case,fold=fold))
++        command=[sys.executable,"-B","-u",str(HERE/"execute_fold.py"),str(attempt),case,str(fold)]
++        with (attempt/"wrapper.log").open("x") as log:process=subprocess.Popen(command,cwd=CODE,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
++        write_json(attempt/"wrapper.json",dict(wrapper_pid=process.pid,started_at=time.time()))
++    dead_since=None
++    while not (attempt/"exit.json").exists():
++        running=read_json(attempt/"running.json") if (attempt/"running.json").exists() else {};wrapper=read_json(attempt/"wrapper.json")
++        group_progress(case,fold,attempt,running)
++        wa=alive(wrapper["wrapper_pid"],str(attempt));ca=running.get("pid") and alive(running["pid"],str(attempt))
++        if not wa and not ca:
++            if (attempt/"completion.json").exists():
++                write_json(attempt/"exit.json",dict(returncode=0,elapsed_seconds=time.time()-wrapper["started_at"],recovered_completed_orphan=True));break
++            if dead_since is None:dead_since=time.time()
++            elif time.time()-dead_since>15:raise FoldFailure("Native process disappeared without complete output: "+str(attempt))
++        time.sleep(5)
++    exit_info=read_json(attempt/"exit.json")
++    if exit_info["returncode"]!=0:raise FoldFailure("Native training exit="+str(exit_info["returncode"])+"; see "+str(attempt/"console.log"))
++    result=result_for(attempt,case,fold);write_json(result_file,result);return result
++def main():
++    lock=(ROOT/"execution.lock").open("a")
++    try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    except BlockingIOError:
++        print("Controller already active; did not alter status or start duplicate training",flush=True);return
++    with lock:
++        verify_source();failures=[];cases={};refresh()
++        for case in PLAN["order"]:
++            for fold in PLAN["folds"]:
++                try:run_fold(case,fold)
++                except Exception as exc:
++                    error=dict(case=case,fold=fold,error=repr(exc),traceback=traceback.format_exc(),time=time.time())
++                    failures.append(error);write_json(ROOT/case/f"env{fold}"/f"failure_{time.time_ns()}.json",error)
++                    print(error["traceback"],flush=True);event("FOLD_FAILED",case)
++                try:refresh()
++                except Exception:print("REPORT_ERROR",traceback.format_exc(),flush=True)
++            cases[case]="COMPLETE" if all((ROOT/case/f"env{i}"/"result.json").exists() for i in PLAN["folds"]) else "WITH_FAILURES"
++            refresh();event("GROUP_COMPLETE" if cases[case]=="COMPLETE" else "GROUP_WITH_FAILURES",case)
++        status("COMPLETE" if not failures else "FINISHED_WITH_FAILURES",cases=cases,failures=failures);event("QUEUE_FINISHED")
++if __name__=="__main__":
++    try:main()
++    except Exception as e:
++        status("FAILED",error=repr(e),traceback=traceback.format_exc(),resumable=True);event("CONTROLLER_ERROR");raise
+diff --git a/DCCL/DCCL/tests/test_prompt_optimizer_groups.py b/DCCL/DCCL/tests/test_prompt_optimizer_groups.py
+new file mode 100644
+index 0000000..3c369bb
+--- /dev/null
++++ b/DCCL/DCCL/tests/test_prompt_optimizer_groups.py
+@@ -0,0 +1,56 @@
++import copy,math,unittest
++import torch
++from torch import nn
++from domainbed.lib.prompt_optimizer import build_prompt_optimizer
++from domainbed.lib.cipt_lr_schedule import make_cipt_lr_scheduler
++import test_cipt_env_anchor as fixture
++
++class Tiny(nn.Module):
++    def __init__(self):
++        super().__init__();self.e=nn.Linear(4,4);self.s=nn.Linear(4,4)
++        self.text_features=nn.Module();self.text_features.prompt_learner=nn.Module();self.text_features.prompt_learner.context=nn.Parameter(torch.randn(2,4))
++    def forward(self,x):return self.e(x)+self.s(x)+self.text_features.prompt_learner.context.mean(0)
++class Groups(unittest.TestCase):
++    def h(self,**kw):return dict(optimizer="adam",lr=4e-5,weight_decay=0.,cipt_lr_schedule="cosine",cipt_lr_min=0.,cipt_objective="env_anchor",**kw)
++    def test_omitted_options_reproduce_original_adam_updates(self):
++        torch.manual_seed(7);a=Tiny();b=copy.deepcopy(a);old=torch.optim.Adam(a.parameters(),lr=4e-5,weight_decay=0.);new=build_prompt_optimizer(b,self.h())
++        self.assertEqual(len(new.param_groups),1)
++        for _ in range(8):
++            x=torch.randn(3,4)
++            for m,o in [(a,old),(b,new)]:o.zero_grad();m(x).square().mean().backward();o.step()
++        for x,y in zip(a.parameters(),b.parameters()):torch.testing.assert_close(x,y,rtol=0,atol=0)
++    def test_two_groups_cover_exactly_all_trainable_parameters(self):
++        m=Tiny();m.optimizer=build_prompt_optimizer(m,self.h(prompt_lr=1e-5))
++        self.assertEqual([g["group_name"] for g in m.optimizer.param_groups],["non_prompt","prompt"])
++        ids=[id(p) for g in m.optimizer.param_groups for p in g["params"]];self.assertEqual(len(ids),len(set(ids)));self.assertEqual(set(ids),{id(p) for p in m.parameters() if p.requires_grad})
++        m(torch.randn(3,4)).square().mean().backward();self.assertGreater(float(m.text_features.prompt_learner.context.grad.norm()),0)
++    def test_each_group_follows_own_cosine_rate(self):
++        m=Tiny();m.optimizer=build_prompt_optimizer(m,self.h(prompt_lr=5e-6));scheduler=make_cipt_lr_scheduler(m,self.h(prompt_lr=5e-6),101)
++        for step in range(101):
++            for group,initial in zip(m.optimizer.param_groups,[4e-5,5e-6]):self.assertAlmostEqual(group["lr"],initial*(1+math.cos(math.pi*step/101))/2,places=14)
++            m.optimizer.zero_grad();m(torch.ones(2,4)).sum().backward();m.optimizer.step();scheduler.step()
++        self.assertTrue(all(g["lr"]==0 for g in m.optimizer.param_groups))
++    def test_freeze_keeps_forward_and_initial_prompt(self):
++        m=Tiny();before=m.text_features.prompt_learner.context.detach().clone();x=torch.randn(2,4);forward=m(x).detach().clone();m.optimizer=build_prompt_optimizer(m,self.h(freeze_prompt=True))
++        torch.testing.assert_close(m(x),forward,rtol=0,atol=0)
++        e=m.e.weight.detach().clone()
++        for _ in range(5):m.optimizer.zero_grad();m(x).square().mean().backward();m.optimizer.step()
++        torch.testing.assert_close(m.text_features.prompt_learner.context,before,rtol=0,atol=0);self.assertIsNone(m.text_features.prompt_learner.context.grad);self.assertFalse(torch.equal(e,m.e.weight))
++    def test_native_model_short_updates_with_groups_and_frozen_prompt(self):
++        for frozen in [False,True]:
++            torch.manual_seed(19)
++            model=fixture.build("relative_distance",cipt_e_cls_weight=1.,cipt_s_uniform_weight=2.,ind_mode="condcov",cipt_condcov_weight=4.,cipt_env_loss_weight=1.,prompt_lr=1e-5,freeze_prompt=frozen,lr=4e-5,cipt_use_contrastive=False)
++            before=model.text_features.prompt_learner.context.detach().clone();bank=model.text_features.full_b5b_text_features().clone();e=model.causal_decomposition.causal_adapter.weight.detach().clone()
++            scheduler=make_cipt_lr_scheduler(model,self.h(prompt_lr=1e-5),6)
++            for step in range(6):
++                result=model.update(*fixture.batches(),step=step);scheduler.step();self.assertTrue(math.isfinite(result["total_loss"]))
++            self.assertFalse(torch.equal(e,model.causal_decomposition.causal_adapter.weight));torch.testing.assert_close(bank,model.text_features.full_b5b_text_features(),rtol=0,atol=0)
++            if frozen:torch.testing.assert_close(before,model.text_features.prompt_learner.context,rtol=0,atol=0)
++            else:self.assertFalse(torch.equal(before,model.text_features.prompt_learner.context))
++    def test_invalid_rates_and_invalid_parameter_coverage_are_rejected(self):
++        for value in [0.,-1.,float("nan")]:
++            with self.assertRaises(ValueError):build_prompt_optimizer(Tiny(),self.h(prompt_lr=value))
++        m=Tiny();params=list(m.parameters())
++        with self.assertRaises(ValueError):build_prompt_optimizer(m,self.h(prompt_lr=1e-5),params+params[:1])
++        with self.assertRaises(ValueError):build_prompt_optimizer(m,self.h(prompt_lr=1e-5),params[:1])
++if __name__=="__main__":unittest.main()
+diff --git a/DCCL/DCCL/train_all.py b/DCCL/DCCL/train_all.py
+index 2de8b9f..feaf252 100644
+--- a/DCCL/DCCL/train_all.py
++++ b/DCCL/DCCL/train_all.py
+@@ -83,6 +83,8 @@ def main():
+         default=0,
+         help="Trial number (used for seeding split_dataset and random_hparams).",
+     )
++    parser.add_argument("--prompt_lr", type=float, default=None, help="Prompt LR; omitted keeps original LR.")
++    parser.add_argument("--freeze_prompt", action=argparse.BooleanOptionalAction, default=False, help="Keep initialized Prompt in forward but stop its updates.")
+     parser.add_argument("--hparams_seed", type=int, default=0,
+                         help="DomainBed sweep hash input; keeps the configured hparams.")
+     parser.add_argument("--seed", type=int, default=0,

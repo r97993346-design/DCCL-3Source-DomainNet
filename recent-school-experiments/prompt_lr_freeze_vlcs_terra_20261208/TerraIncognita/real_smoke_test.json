@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "steps": 3,
+  "formal_experiment": false,
+  "freeze_prompt_verified": true,
+  "original_prompt_forward_retained": true,
+  "prompt_l2_change": 0,
+  "non_prompt_gradients_verified": true,
+  "parameter_groups": {
+    "requested_prompt_lr": null,
+    "effective_prompt_lr": 0.0,
+    "freeze_prompt": true,
+    "prompt_trainable": false,
+    "coverage_verified": true,
+    "groups": [
+      {
+        "name": "non_prompt",
+        "initial_lr": 2e-05,
+        "tensor_count": 4,
+        "parameter_count": 525312,
+        "parameter_names": [
+          "causal_decomposition.causal_adapter.weight",
+          "causal_decomposition.causal_adapter.bias",
+          "causal_decomposition.spurious_adapter.weight",
+          "causal_decomposition.spurious_adapter.bias"
+        ]
+      }
+    ]
+  },
+  "optimizer_and_scheduler_updates": 3,
+  "final_learning_rates": {
+    "non_prompt": 0.0
+  }
+}
