@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T10:33:39.839831",
+  "generated_at": "2026-12-08T10:40:26.253276",
   "runs": {
     "pacs_rd3_seed23_cl025_mix075_20261206_185204": {
       "state": {
@@ -14362,15 +14362,12 @@
     },
     "oh_lr_prompt_joint_search_20261207": {
       "state": {
-        "state": "RUNNING",
-        "case": "A4_LR3e-5_P16",
-        "fold": 3,
-        "pid": 1650241,
-        "complete": {
+        "state": "COMPLETE",
+        "cases": {
           "A1_LR2.5e-5_P8": "COMPLETE",
           "A2_LR2.5e-5_P16": "COMPLETE",
           "A3_LR3e-5_P8": "COMPLETE",
-          "A4_LR3e-5_P16": "RUNNING"
+          "A4_LR3e-5_P16": "COMPLETE"
         }
       },
       "cases": {
@@ -16486,8 +16483,8 @@
             },
             {
               "fold": "env3",
-              "last_step": 4200,
-              "complete": false,
+              "last_step": 5000,
+              "complete": true,
               "best_step": 2700,
               "source_val": 0.8915635588167813,
               "iid": 0.9156626506024096,
@@ -16582,10 +16579,33 @@
                   "source_val": 0.8905768400462668,
                   "test_in": 0.9156626506024096,
                   "test_out": 0.9012629161882894
+                },
+                {
+                  "step": 4500,
+                  "source_val": 0.8886797675300564,
+                  "test_in": 0.9150889271371199,
+                  "test_out": 0.8989667049368542
+                },
+                {
+                  "step": 4800,
+                  "source_val": 0.8898131897980803,
+                  "test_in": 0.9159495123350545,
+                  "test_out": 0.9001148105625718
+                },
+                {
+                  "step": 5000,
+                  "source_val": 0.8894373912261149,
+                  "test_in": 0.9156626506024096,
+                  "test_out": 0.8989667049368542
                 }
               ]
             }
-          ]
+          ],
+          "mean": {
+            "source_val": 0.8976310764499061,
+            "iid": 0.8476517307948294,
+            "test_out": 0.8517767385696855
+          }
         }
       },
       "optuna": null
@@ -19677,12 +19697,12 @@
           "folds": [
             {
               "fold": "env0",
-              "last_step": 1500,
+              "last_step": 2700,
               "complete": false,
-              "best_step": 1500,
-              "source_val": 0.6936782871282574,
-              "iid": 0.4859118852459016,
-              "test_out": 0.4882051282051282,
+              "best_step": 2700,
+              "source_val": 0.7131947975252799,
+              "iid": 0.516905737704918,
+              "test_out": 0.518974358974359,
               "checkpoints": [
                 {
                   "step": 0,
@@ -19719,6 +19739,30 @@
                   "source_val": 0.6936782871282574,
                   "test_in": 0.4859118852459016,
                   "test_out": 0.4882051282051282
+                },
+                {
+                  "step": 1800,
+                  "source_val": 0.7022126161757701,
+                  "test_in": 0.5105020491803278,
+                  "test_out": 0.5097435897435898
+                },
+                {
+                  "step": 2100,
+                  "source_val": 0.6983146224840977,
+                  "test_in": 0.49077868852459017,
+                  "test_out": 0.5015384615384615
+                },
+                {
+                  "step": 2400,
+                  "source_val": 0.7127883705774611,
+                  "test_in": 0.5133196721311475,
+                  "test_out": 0.5076923076923077
+                },
+                {
+                  "step": 2700,
+                  "source_val": 0.7131947975252799,
+                  "test_in": 0.516905737704918,
+                  "test_out": 0.518974358974359
                 }
               ]
             }
@@ -20171,7 +20215,7 @@
       "state": {
         "state": "RUNNING",
         "controller_pid": 1760962,
-        "updated_at": 1796697203.1620579,
+        "updated_at": 1796697610.2529068,
         "stage": "stage1",
         "trial": 0,
         "case": "C07_LR3e-05_P8_RD0.2",
@@ -20719,7 +20763,49 @@
             "cipt_rd_weight": 0.2,
             "cipt_mcc_weight": 0.0
           },
-          "folds": []
+          "folds": [
+            {
+              "fold": "env1",
+              "last_step": 1200,
+              "complete": false,
+              "best_step": 900,
+              "source_val": 0.9261487503763925,
+              "iid": 0.6635294117647059,
+              "test_out": 0.6271186440677966,
+              "checkpoints": [
+                {
+                  "step": 0,
+                  "source_val": 0.8472548446921454,
+                  "test_in": 0.6705882352941176,
+                  "test_out": 0.6779661016949152
+                },
+                {
+                  "step": 300,
+                  "source_val": 0.9146047877145438,
+                  "test_in": 0.6432941176470588,
+                  "test_out": 0.6064030131826742
+                },
+                {
+                  "step": 600,
+                  "source_val": 0.9251610960554051,
+                  "test_in": 0.6611764705882353,
+                  "test_out": 0.6271186440677966
+                },
+                {
+                  "step": 900,
+                  "source_val": 0.9261487503763925,
+                  "test_in": 0.6635294117647059,
+                  "test_out": 0.6271186440677966
+                },
+                {
+                  "step": 1200,
+                  "source_val": 0.9236510087323095,
+                  "test_in": 0.6545882352941177,
+                  "test_out": 0.6214689265536724
+                }
+              ]
+            }
+          ]
         },
         "C08_LR3e-05_P8_RD1": {
           "expected_folds": 4,
@@ -21603,5 +21689,5 @@
     }
   },
   "all_finished": false,
-  "archive_sha256": "bd2db4cd9ba3f921e61e1ae176a4c5b4bcc0f120ddab30098cbe3c099d02fc3a"
+  "archive_sha256": "04271dd277c299cf502f31cf90cc3f64783caf8e6eb194717e48c03ed7522e6e"
 }
