@@ -14,5 +14,6 @@ Snapshots retain running, stopped and completed states. Source validation select
 | [pacs_prompt8_lr_search_trial1_20261207_153847](pacs_prompt8_lr_search_trial1_20261207_153847) | COMPLETE |
 | [pacs_prompt4_lr3e5_trial1_20261207_210614](pacs_prompt4_lr3e5_trial1_20261207_210614) | COMPLETE |
 | [oh_lr_prompt_joint_search_20261207](oh_lr_prompt_joint_search_20261207) | COMPLETE |
+| [terra_rd_lr_prompt_10groups_20261207_221321](terra_rd_lr_prompt_10groups_20261207_221321) | STOPPED_BY_USER |
 
 Full logs, configs, commands, diagnostics and consistent SQLite backups are archived. Datasets and model weights are excluded. For split archives concatenate numbered parts in ascending order; verify the archive_manifest.json SHA-256.
