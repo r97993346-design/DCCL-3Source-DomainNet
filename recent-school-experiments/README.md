@@ -1,0 +1,9 @@
+# Recent school experiment results
+
+Snapshots retain running, stopped and completed states. Source validation selects checkpoints. Two-domain VLCS diagnostic averages are not full four-domain results.
+
+| Run | State |
+| --- | --- |
+| [pacs_rd3_seed23_cl025_mix075_20261206_185204](pacs_rd3_seed23_cl025_mix075_20261206_185204) | COMPLETE |
+
+Full logs, configs, commands, diagnostics and consistent SQLite backups are archived. Datasets and model weights are excluded. For split archives concatenate numbered parts in ascending order; verify the archive_manifest.json SHA-256.
