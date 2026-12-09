@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/runpy.py", line 129, in _get_module_details
+    spec = importlib.util.find_spec(mod_name)
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/importlib/util.py", line 94, in find_spec
+    parent = __import__(parent_name, fromlist=['__path__'])
+ModuleNotFoundError: No module named 'domainbed'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/media/hooasia/data/outputs/dpl_official_pacs_vlcs_20261205_022701/train_official.py", line 10, in <module>
+    runpy.run_module("domainbed.scripts.train", run_name="__main__", alter_sys=True)
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/runpy.py", line 220, in run_module
+    mod_name, mod_spec, code = _get_module_details(mod_name)
+  File "/home/hooasia/miniconda3/envs/dccl/lib/python3.10/runpy.py", line 138, in _get_module_details
+    raise error(msg.format(mod_name, type(ex).__name__, ex)) from ex
+ImportError: Error while finding module specification for 'domainbed.scripts.train' (ModuleNotFoundError: No module named 'domainbed')
