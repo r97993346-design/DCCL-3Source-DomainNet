@@ -114,6 +114,141 @@
       }
     ],
     "full_cases": 16,
-    "reason": "Bounds from top10 complete four-domain source-selected historical cases, expanded x0.5..x2 and clipped to numerical safety; heterogeneous protocols reference only. RD zero sampled separately."
+    "reason": "Bounds from top10 complete four-domain source-selected historical cases, expanded x0.5..x2 and clipped to numerical safety; heterogeneous protocols reference only. RD zero sampled separately.",
+    "additional_historical_bounds": {
+      "lr": [
+        1e-05,
+        6e-05
+      ],
+      "S": [
+        0.125,
+        2.0
+      ],
+      "CC": [
+        0.5,
+        40
+      ],
+      "RD": [
+        0.5,
+        3.0
+      ]
+    }
+  },
+  {
+    "bounds": {
+      "lr": [
+        1e-05,
+        7.972527876969366e-05
+      ],
+      "S": [
+        0.125,
+        2.0
+      ],
+      "CC": [
+        0.5,
+        40
+      ],
+      "RD": [
+        0.34273540303722144,
+        3.0
+      ]
+    },
+    "safety": {
+      "lr": [
+        1e-06,
+        0.0001
+      ],
+      "S": [
+        0.05,
+        8
+      ],
+      "CC": [
+        0.05,
+        40
+      ],
+      "RD": [
+        0.001,
+        10
+      ]
+    },
+    "prompts": [
+      2,
+      4,
+      8
+    ],
+    "anchors": [
+      {
+        "lr": 2e-05,
+        "S": 0.5,
+        "CC": 1.0,
+        "RD": 1.5,
+        "prompt": 4
+      },
+      {
+        "lr": 2.5e-05,
+        "S": 0.5,
+        "CC": 1.0,
+        "RD": 1.0,
+        "prompt": 4
+      },
+      {
+        "lr": 2e-05,
+        "S": 0.5,
+        "CC": 1.0,
+        "RD": 1.5,
+        "prompt": 2
+      },
+      {
+        "lr": 3e-05,
+        "S": 0.5,
+        "CC": 1.0,
+        "RD": 1.0,
+        "prompt": 4
+      },
+      {
+        "lr": 2e-05,
+        "S": 0.75,
+        "CC": 1.0,
+        "RD": 0.0,
+        "prompt": 4
+      },
+      {
+        "lr": 2e-05,
+        "S": 0.5,
+        "CC": 0.0,
+        "RD": 0.0,
+        "prompt": 4
+      },
+      {
+        "lr": 2e-05,
+        "S": 0.5,
+        "CC": 20.0,
+        "RD": 0.0,
+        "prompt": 4
+      },
+      {
+        "lr": 2e-05,
+        "S": 0.0,
+        "CC": 0.0,
+        "RD": 0.0,
+        "prompt": 4
+      },
+      {
+        "lr": 2e-05,
+        "S": 1.0,
+        "CC": 1.0,
+        "RD": 0.0,
+        "prompt": 4
+      },
+      {
+        "lr": 2e-05,
+        "S": 0.25,
+        "CC": 1.0,
+        "RD": 0.0,
+        "prompt": 4
+      }
+    ],
+    "full_cases": 16,
+    "reason": "Elite complete-trial mean IID; bounded expansion at edges, conservative stage3 refinement retaining wide coverage. No Test Out input."
   }
 ]
