@@ -26,7 +26,7 @@ def reset_seed(a,envs):
     inputs=["OfficeHome","CIPTDCCL",list(envs),0,a.trial_seed]
     expected=0 if case["fixed_seed"] else misc.seed_hash(*inputs)
     assert a.seed==expected and a.trial_seed in (2,3) and bool(a.fixed_fold_seed)==case["fixed_seed"]
-    assert a.num_workers==4 and a.steps==5001 and a.checkpoint_freq==case["checkpoint_frequency"]
+    assert a.num_workers==plan.get("worker_overrides",{}).get(dest.parent.name+"/"+dest.name,4) and a.steps==5001 and a.checkpoint_freq==case["checkpoint_frequency"]
     assert a.holdout_fraction==0.2 and a.model_save==0 and a.source_only_selection
     save("effective_seed.json",dict(seed=a.seed,trial_seed=a.trial_seed,hparams_seed=a.hparams_seed,fixed_fold_seed=a.fixed_fold_seed,hash_inputs=None if case["fixed_seed"] else inputs))
 def get_dataset(*a,**kw):

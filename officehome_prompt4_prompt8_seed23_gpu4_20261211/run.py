@@ -14,7 +14,7 @@ def validate(a,t,e,d):
  expected=int(hashlib.md5(str(('OfficeHome','CIPTDCCL',[e],0,t)).encode()).hexdigest(),16)%(2**31)
  for x in rows:
   assert x['args']['trial_seed']==t and x['args']['seed']==expected
-  assert x['args']['num_workers']==P['workers'][a] and x['args']['source_only_selection']
+  assert x['args']['num_workers']==P.get('worker_overrides',{}).get(f'{a}_seed{t}/env{e}',P['workers'][a]) and x['args']['source_only_selection']
   assert all(x['hparams'].get(k)==v for k,v in c.items())
   assert x['e_only_infer']==1
  diag=d/('gradient_norms.jsonl' if a=='A1' else 'gradients.jsonl')
@@ -71,7 +71,7 @@ def main():
     if d.exists():raise RuntimeError(f'Incomplete previous attempt: {d}')
     uuid=admission();d.mkdir()
     root=Path(P['originals'][a]);orig=root/f'fold_{e}/attempt_001' if a=='A1' else root/f'env{e}'
-    cmd=json.loads((orig/'command.json').read_text());cmd[0]=PY;cmd[cmd.index('--trial_seed')+1]=str(t)
+    cmd=json.loads((orig/'command.json').read_text());cmd[0]=PY;cmd[cmd.index('--trial_seed')+1]=str(t);cmd[cmd.index('--num_workers')+1]=str(P.get('worker_overrides',{}).get(f'{a}_seed{t}/env{e}',P['workers'][a]))
     if a=='A1':
      cmd[3]=str(R/'observe_A1.py');cmd[4]=str(d/'learning_rates.jsonl');cmd[5]=f'OH_{a}_trial{t}_fold{e}';cmd[6]=str(d.parent/'config.json')
     else:

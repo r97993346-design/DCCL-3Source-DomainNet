@@ -84,7 +84,24 @@
     "A2": 4
   },
   "training_changes": [
-    "trial_seed only; physical device and storage paths relocated"
+    "trial_seed only; physical device and storage paths relocated",
+    "User requested num_workers=2 for all not-yet-started folds; completed runs retain original worker counts"
   ],
-  "original_checkpoint_policy": "model_save=0; retain full per-step checkpoint metrics and source-validation selected step"
+  "original_checkpoint_policy": "model_save=0; retain full per-step checkpoint metrics and source-validation selected step",
+  "worker_overrides": {
+    "A2_seed2/env2": 2,
+    "A2_seed2/env3": 2,
+    "A2_seed3/env0": 2,
+    "A2_seed3/env1": 2,
+    "A2_seed3/env2": 2,
+    "A2_seed3/env3": 2,
+    "A1_seed2/env0": 2,
+    "A1_seed2/env1": 2,
+    "A1_seed2/env2": 2,
+    "A1_seed2/env3": 2,
+    "A1_seed3/env0": 2,
+    "A1_seed3/env1": 2,
+    "A1_seed3/env2": 2,
+    "A1_seed3/env3": 2
+  }
 }
