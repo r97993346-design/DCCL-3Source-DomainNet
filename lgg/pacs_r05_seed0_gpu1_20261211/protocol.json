@@ -1,0 +1,44 @@
+{
+  "code": "/home/ai/lgg/projects/hooasia/_media/pacs_rd_mcc_refined_search_20261201-code/DCCL/DCCL",
+  "branch": "experiment/pacs_rd_mcc_refined_search_20261201",
+  "commit": "ce57efbb660d308d385b8af8dcb8ba15e3a4558a",
+  "source_reference": "/home/ai/lgg/projects/hooasia/_media/outputs/pacs_rd_mcc_refined_search_20261201/PACS/trials/R05/config.json",
+  "seeds": {
+    "0": [
+      1814295959,
+      1084318253,
+      1096975254,
+      1477219383
+    ]
+  },
+  "domains": [
+    "art_painting",
+    "cartoon",
+    "photo",
+    "sketch"
+  ],
+  "steps": 5001,
+  "check": 300,
+  "gpu": 1,
+  "workers": 8,
+  "eval_workers": 0,
+  "order": [
+    "A1"
+  ],
+  "trials": {
+    "A1": 0
+  },
+  "selection": "earliest highest source_val",
+  "differences_from_R05": {
+    "trial_seed": 0,
+    "num_workers": 8,
+    "ind_grad_steps": "every 100 incl final; original R05 disabled extra diagnostics"
+  },
+  "source_config_sha256": "ed68b4651c59c576c5f486d696503976dc4fbcb3e883eaf776cb7ca080123272",
+  "model_modified": false,
+  "trial_seed": 0,
+  "fixed_fold_seed": false,
+  "parallel_policy": "User explicitly authorized immediate shared GPU1 execution",
+  "resource_gate": "GPU1 free>10GiB and system MemAvailable>10GiB; no idle/process gate",
+  "result_branch": "results/pacs-r05-seed0-20261211"
+}
