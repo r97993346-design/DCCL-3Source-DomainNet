@@ -1,0 +1,90 @@
+{
+  "gpu": 4,
+  "code": {
+    "A1": "$LGG_ROOT/results/four_datasets_rd_mcc_20261204/code/DCCL/DCCL",
+    "A2": "$LGG_ROOT/projects/hooasia/_media/pacs_rd_mcc_mse_extended_search_20261202-code/DCCL/DCCL"
+  },
+  "commit": "334240aea0513c24e2bfbd6f8736493f1f0407a1",
+  "branches": {
+    "A1": "experiment/four_datasets_rd_mcc_20261204",
+    "A2": "experiment/pacs_rd_mcc_mse_extended_search_20261202"
+  },
+  "order": [
+    [
+      "A2",
+      2
+    ],
+    [
+      "A2",
+      3
+    ],
+    [
+      "A1",
+      2
+    ],
+    [
+      "A1",
+      3
+    ]
+  ],
+  "cases": {
+    "A2_seed2": {
+      "prompt": 8,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false
+    },
+    "A2_seed3": {
+      "prompt": 8,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false
+    },
+    "A1_seed2": {
+      "prompt": 4,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false
+    },
+    "A1_seed3": {
+      "prompt": 4,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false
+    }
+  },
+  "diagnostic_steps": [
+    0,
+    300,
+    600,
+    900,
+    1200,
+    1500,
+    1800,
+    2100,
+    2400,
+    2700,
+    3000,
+    3300,
+    3600,
+    3900,
+    4200,
+    4500,
+    4800,
+    5000
+  ],
+  "domains": [
+    "Art",
+    "Clipart",
+    "Product",
+    "Real World"
+  ],
+  "originals": {
+    "A1": "$LGG_ROOT/results/four_datasets_rd_mcc_20261204/OfficeHome/R2",
+    "A2": "$LGG_ROOT/results/officehome_prompt4_prompt8_seed23_gpu4_20261211/reference/A2/A1_P8_check300_hash"
+  },
+  "workers": {
+    "A1": 8,
+    "A2": 4
+  },
+  "training_changes": [
+    "trial_seed only; physical device and storage paths relocated"
+  ],
+  "original_checkpoint_policy": "model_save=0; retain full per-step checkpoint metrics and source-validation selected step"
+}
