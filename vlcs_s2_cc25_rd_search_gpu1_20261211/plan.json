@@ -1,0 +1,166 @@
+{
+  "code": "$LGG_ROOT/projects/hooasia/_media/vlcs_joint_s_condcov_weight_search_20261201-code/DCCL/DCCL",
+  "commit": "0a1955da4e88893456e2041a2fe8434649cbaacf",
+  "branch": "experiment/vlcs_joint_s_condcov_weight_search_20261201",
+  "reference": "$LGG_ROOT/projects/hooasia/_media/outputs/vlcs_joint_s_condcov_weight_search_20261201/VLCS/trials/V01",
+  "original_results": [
+    {
+      "env": 0,
+      "seed": 1141299501,
+      "iid": 0.9964664310954063,
+      "test_out": 1.0,
+      "best_step": 4800
+    },
+    {
+      "env": 1,
+      "seed": 592449405,
+      "iid": 0.656,
+      "test_out": 0.6271186440677966,
+      "best_step": 2700
+    },
+    {
+      "env": 2,
+      "seed": 374236774,
+      "iid": 0.8659755646057016,
+      "test_out": 0.8488888888888889,
+      "best_step": 2100
+    },
+    {
+      "env": 3,
+      "seed": 733132323,
+      "iid": 0.8042650418888042,
+      "test_out": 0.8048780487804879,
+      "best_step": 1500
+    }
+  ],
+  "order": [
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "cases": {
+    "A1": {
+      "RD": 0.2,
+      "changes": {
+        "cipt_env_constraint": {
+          "original": "none",
+          "new": "relative_distance"
+        },
+        "cipt_env_loss_weight": {
+          "original": 0.0,
+          "new": 0.2
+        },
+        "ind_grad_steps": {
+          "original": [],
+          "new": [
+            0,
+            300,
+            600,
+            900,
+            1200,
+            1500,
+            1800,
+            2100,
+            2400,
+            2700,
+            3000,
+            3300,
+            3600,
+            3900,
+            4200,
+            4500,
+            4800,
+            5000
+          ]
+        }
+      }
+    },
+    "A2": {
+      "RD": 1.0,
+      "changes": {
+        "cipt_env_constraint": {
+          "original": "none",
+          "new": "relative_distance"
+        },
+        "cipt_env_loss_weight": {
+          "original": 0.0,
+          "new": 1.0
+        },
+        "ind_grad_steps": {
+          "original": [],
+          "new": [
+            0,
+            300,
+            600,
+            900,
+            1200,
+            1500,
+            1800,
+            2100,
+            2400,
+            2700,
+            3000,
+            3300,
+            3600,
+            3900,
+            4200,
+            4500,
+            4800,
+            5000
+          ]
+        }
+      }
+    },
+    "A3": {
+      "RD": 3.0,
+      "changes": {
+        "cipt_env_constraint": {
+          "original": "none",
+          "new": "relative_distance"
+        },
+        "cipt_env_loss_weight": {
+          "original": 0.0,
+          "new": 3.0
+        },
+        "ind_grad_steps": {
+          "original": [],
+          "new": [
+            0,
+            300,
+            600,
+            900,
+            1200,
+            1500,
+            1800,
+            2100,
+            2400,
+            2700,
+            3000,
+            3300,
+            3600,
+            3900,
+            4200,
+            4500,
+            4800,
+            5000
+          ]
+        }
+      }
+    }
+  },
+  "gpu": 1,
+  "workers": 4,
+  "trial_seed": 1,
+  "hparams_seed": 0,
+  "steps": 5001,
+  "checkpoint_freq": 300,
+  "batch_size": 32,
+  "domains": [
+    "CALTECH",
+    "LABELME",
+    "PASCAL",
+    "SUN"
+  ],
+  "selection": "earliest maximum source validation train_out",
+  "resource_wait": false
+}
