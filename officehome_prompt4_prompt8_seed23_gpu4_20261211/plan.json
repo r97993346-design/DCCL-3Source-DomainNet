@@ -85,23 +85,25 @@
   },
   "training_changes": [
     "trial_seed only; physical device and storage paths relocated",
-    "User requested num_workers=2 for all not-yet-started folds; completed runs retain original worker counts"
+    "User requested num_workers=2 for all not-yet-started folds; completed runs retain original worker counts",
+    "User requested immediate serial execution without CPU/GPU/RAM admission gates, num_workers=4 for all remaining folds"
   ],
   "original_checkpoint_policy": "model_save=0; retain full per-step checkpoint metrics and source-validation selected step",
   "worker_overrides": {
-    "A2_seed2/env2": 2,
-    "A2_seed2/env3": 2,
-    "A2_seed3/env0": 2,
-    "A2_seed3/env1": 2,
-    "A2_seed3/env2": 2,
-    "A2_seed3/env3": 2,
-    "A1_seed2/env0": 2,
-    "A1_seed2/env1": 2,
-    "A1_seed2/env2": 2,
-    "A1_seed2/env3": 2,
-    "A1_seed3/env0": 2,
-    "A1_seed3/env1": 2,
-    "A1_seed3/env2": 2,
-    "A1_seed3/env3": 2
-  }
+    "A2_seed2/env2": 4,
+    "A2_seed2/env3": 4,
+    "A2_seed3/env0": 4,
+    "A2_seed3/env1": 4,
+    "A2_seed3/env2": 4,
+    "A2_seed3/env3": 4,
+    "A1_seed2/env0": 4,
+    "A1_seed2/env1": 4,
+    "A1_seed2/env2": 4,
+    "A1_seed2/env3": 4,
+    "A1_seed3/env0": 4,
+    "A1_seed3/env1": 4,
+    "A1_seed3/env2": 4,
+    "A1_seed3/env3": 4
+  },
+  "resource_wait": false
 }

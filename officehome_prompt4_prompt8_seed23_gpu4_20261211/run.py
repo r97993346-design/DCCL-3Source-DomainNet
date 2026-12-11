@@ -44,19 +44,7 @@ def publish():
  except subprocess.TimeoutExpired:save(R/'publish_status.json',dict(state='RETRY_PENDING',error='network timeout'));return
  if p.returncode:save(R/'publish_status.json',dict(state='RETRY_PENDING',exit_code=p.returncode))
 def admission():
- while True:
-  lines=subprocess.check_output(['nvidia-smi','-i','4','--query-gpu=uuid,memory.free','--format=csv,noheader,nounits'],text=True).strip().split(',')
-  uuid,free=lines[0].strip(),int(lines[1]);apps=subprocess.check_output(['nvidia-smi','-i','4','--query-compute-apps=pid','--format=csv,noheader,nounits'],text=True)
-  others=[]
-  for p in apps.splitlines():
-   try:
-    pid=int(p);cmd=Path(f'/proc/{pid}/cmdline').read_bytes().replace(b'\0',b' ').decode()
-    if 'gpu_holder_41.py' not in cmd:others.append(pid)
-   except (ValueError,FileNotFoundError):continue
-  ram=next(int(l.split()[1]) for l in Path('/proc/meminfo').read_text().splitlines() if l.startswith('MemAvailable:'))
-  load=os.getloadavg()[0]
-  if not others and free>12000 and ram>20*1024*1024 and load<os.cpu_count()*0.85:return uuid
-  save(R/'status.json',dict(state='WAITING_RESOURCES',gpu=4,other_pids=others,free_mib=free,ram_kib=ram,load=load));time.sleep(30)
+ return subprocess.check_output(['nvidia-smi','-i','4','--query-gpu=uuid','--format=csv,noheader'],text=True).strip()
 def main():
  with (R/'execution.lock').open('a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
