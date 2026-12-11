@@ -1,0 +1,3 @@
+# DPL PACS best-config replication: Token2 LR1e-3, trial_seed1/2
+
+GPU0 trial_seed1; GPU1 trial_seed2; both constant LR1e-3,Token2,MLP width512/depth3/dropout0.1,SGD momentum0.1. Training seed=seed_hash(PACS,DPLCLIP,[fold],0,trial_seed). Four targets each. Native official DPLCLIP algorithm and split logic retained. Official workers4 matching the historical best run; batch32, evalbatch64, SGD constant LR,5001 updates/check300. Select highest mean source holdout accuracy, earliest ties. Summary metrics are percentages; partial folds excluded from means. Official source unmodified. Archives include all logs, effective configs, actual LR records and official split indices; no model weights or datasets.
