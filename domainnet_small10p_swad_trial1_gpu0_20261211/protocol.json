@@ -1,0 +1,63 @@
+{
+  "code": "$LGG_ROOT/projects/domainnet-small10p-swad-gpu0-20261211/DCCL/DCCL",
+  "branch": "experiment/domainnet-small10p-swad-gpu0-20261211",
+  "base_commit": "334240aea0513c24e2bfbd6f8736493f1f0407a1",
+  "data_dir": "$LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/data_view",
+  "image_root": "$LGG_ROOT/datasets/domain_net_small_10p",
+  "dataset": "DomainNet",
+  "images": 59601,
+  "classes": 345,
+  "domains": [
+    "clipart",
+    "infograph",
+    "painting",
+    "quickdraw",
+    "real",
+    "sketch"
+  ],
+  "order": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "gpu": 0,
+  "steps": 5000,
+  "check": 300,
+  "batch_size_per_source": 32,
+  "total_batch_size": 160,
+  "lr": 2e-05,
+  "scheduler": "cosine",
+  "optimizer": "adam",
+  "prompt_length": 8,
+  "prompt_init": "a photo of a",
+  "trial_seed": 1,
+  "workers_per_source": 2,
+  "holdout_fraction": 0.2,
+  "template": "b5b",
+  "env_selection": "entropy",
+  "env_topk": 40,
+  "swad": "LossValley",
+  "swad_kwargs": {
+    "n_converge": 3,
+    "n_tolerance": 6,
+    "tolerance_ratio": 0.3
+  },
+  "gradient_diagnostics": false,
+  "pacs_root": "$LGG_ROOT/results/pacs_e_s_rd_ablation_trial1_gpu0_20261211",
+  "result_branch": "results/domainnet-small10p-swad-trial1-gpu0-20261211",
+  "checkpoint_storage": "All non-CLIP parameters/buffers plus SHA256-pinned existing frozen CLIP checkpoint reference; no weights omitted from reconstruction",
+  "source_sha256": {
+    "domainbed/trainer.py": "d5fe83c519efd3557335ca131b1e45dfd3d1930a72fbfd2b0021f464902be38a",
+    "domainbed/swad.py": "30c1fc1af67a68c74ae8888c5c6b5bde0f16f849354e8e812170730e43f2a796",
+    "domainbed/datasets/__init__.py": "015271b5c1ff3217a5ecb5f001fc6ce497f0baa9a78f87608e56717c458131f5",
+    "domainbed/datasets/datasets.py": "eed2e2bf6a8c37482b7a4529d8ab0b99ee62f1848a06d6d971cdbe5c65bb56de",
+    "domainbed/algorithms/cipt_env_kl.py": "ecf6aed2d2e0d5d0991f99ad690a47bbd494e67de6eff5b4ae34bda790d2b67c"
+  },
+  "frozen_clip_reference": {
+    "path": "$LGG_ROOT/cache/models/ViT-B-16.pt",
+    "sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f"
+  }
+}
