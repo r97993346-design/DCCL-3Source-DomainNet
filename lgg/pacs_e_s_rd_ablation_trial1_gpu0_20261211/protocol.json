@@ -1,0 +1,70 @@
+{
+  "code": "/home/ai/lgg/projects/hooasia/_media/pacs_rd_mcc_refined_search_20261201-code/DCCL/DCCL",
+  "branch": "experiment/pacs_rd_mcc_refined_search_20261201",
+  "commit": "ce57efbb660d308d385b8af8dcb8ba15e3a4558a",
+  "source_reference": "/home/ai/lgg/projects/hooasia/_media/outputs/pacs_rd_mcc_refined_search_20261201/PACS/trials/R05/config.json",
+  "seeds": {
+    "1": [
+      280998037,
+      1975502969,
+      683537036,
+      990940125
+    ]
+  },
+  "domains": [
+    "art_painting",
+    "cartoon",
+    "photo",
+    "sketch"
+  ],
+  "steps": 5001,
+  "check": 300,
+  "gpu": 0,
+  "workers": 4,
+  "eval_workers": 0,
+  "order": [
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "trials": {
+    "A1": 1,
+    "A2": 1,
+    "A3": 1
+  },
+  "selection": "earliest highest source_val",
+  "differences_from_R05": {
+    "s_uniform_condcov_rd": "case-specific loss weights",
+    "ind_mode": "none: explicitly disable all independence loss",
+    "ind_grad_steps": "every100, original extra diagnostics disabled"
+  },
+  "source_config_sha256": "ed68b4651c59c576c5f486d696503976dc4fbcb3e883eaf776cb7ca080123272",
+  "model_modified": false,
+  "case_weights": {
+    "A1": {
+      "E": 1,
+      "S": 0,
+      "CondCov": 0,
+      "RD": 0
+    },
+    "A2": {
+      "E": 1,
+      "S": 0,
+      "CondCov": 0,
+      "RD": 3
+    },
+    "A3": {
+      "E": 1,
+      "S": 2,
+      "CondCov": 0,
+      "RD": 0
+    }
+  },
+  "resource_gate": "GPU0 no compute processes before each fold, free>10GiB, RAM>10GiB",
+  "requested_steps": 5000,
+  "effective_updates": 5001,
+  "final_eval_step": 5000,
+  "precedence_note": "User requested original full-model protocol to take precedence; R05 has 5001 updates",
+  "total_target_trainings": 12,
+  "result_branch": "results/pacs-e-s-rd-ablation-trial1-20261211"
+}
