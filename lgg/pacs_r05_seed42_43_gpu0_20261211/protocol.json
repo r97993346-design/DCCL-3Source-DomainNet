@@ -1,0 +1,50 @@
+{
+  "code": "/home/ai/lgg/projects/hooasia/_media/pacs_rd_mcc_refined_search_20261201-code/DCCL/DCCL",
+  "branch": "experiment/pacs_rd_mcc_refined_search_20261201",
+  "commit": "ce57efbb660d308d385b8af8dcb8ba15e3a4558a",
+  "source_reference": "/home/ai/lgg/projects/hooasia/_media/outputs/pacs_rd_mcc_refined_search_20261201/PACS/trials/R05/config.json",
+  "seeds": {
+    "42": [
+      1750415375,
+      465159517,
+      809472341,
+      2127754666
+    ],
+    "43": [
+      1836258527,
+      951191724,
+      1104793836,
+      1356174551
+    ]
+  },
+  "domains": [
+    "art_painting",
+    "cartoon",
+    "photo",
+    "sketch"
+  ],
+  "steps": 5001,
+  "check": 300,
+  "gpu": 0,
+  "workers": 8,
+  "eval_workers": 0,
+  "order": [
+    "A1",
+    "A2"
+  ],
+  "trials": {
+    "A1": 42,
+    "A2": 43
+  },
+  "selection": "earliest highest source_val",
+  "differences_from_R05": {
+    "trial_seed": [
+      42,
+      43
+    ],
+    "num_workers": 8,
+    "ind_grad_steps": "every 100 incl final; original R05 disabled extra diagnostics"
+  },
+  "source_config_sha256": "ed68b4651c59c576c5f486d696503976dc4fbcb3e883eaf776cb7ca080123272",
+  "model_modified": false
+}
