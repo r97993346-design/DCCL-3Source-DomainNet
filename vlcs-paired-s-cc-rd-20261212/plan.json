@@ -1,0 +1,269 @@
+{
+  "dataset": "VLCS",
+  "gpu": 0,
+  "protocol": {
+    "dataset": "VLCS",
+    "steps": 5001,
+    "workers": 8,
+    "eval_workers": 0,
+    "check": 300,
+    "diagnostics": 100,
+    "trial_seed": 1,
+    "hparams_seed": 0,
+    "holdout": 0.2,
+    "source_sampling": "domain_balanced",
+    "source_hashes": {
+      "domainbed/algorithms/cipt_env_kl.py": "ecf6aed2d2e0d5d0991f99ad690a47bbd494e67de6eff5b4ae34bda790d2b67c",
+      "domainbed/algorithms/cipt_prompt.py": "08da896c098b9fa8b1765f49e13405ab05a3ab24798740334750d66fe93910ca",
+      "domainbed/trainer.py": "d5fe83c519efd3557335ca131b1e45dfd3d1930a72fbfd2b0021f464902be38a",
+      "domainbed/datasets/datasets.py": "eed2e2bf6a8c37482b7a4529d8ab0b99ee62f1848a06d6d971cdbe5c65bb56de",
+      "domainbed/lib/fast_data_loader.py": "2755ca6b4297b704a03fea0dedd4e436569ee92b3ee7d5c37e8aa94c95b910e7"
+    },
+    "prompt_policy": "native P4/P8/P16; P2 truncate original initialized context",
+    "selection": "source_val highest earliest ties",
+    "objective": "four-domain mean source-selected Test In; exploratory target-guided upper bound"
+  },
+  "protocol_hash": "57f46b7a5e733f10b880a10b728dd11ceaa98e27f0a65a6a1d3de994c58ae681",
+  "code": "/media/hooasia/data/pacs_rd_mcc_mse_extended_search_20261202-code/DCCL/DCCL",
+  "branch": "experiment/pacs_rd_mcc_mse_extended_search_20261202",
+  "commit": "334240aea0513c24e2bfbd6f8736493f1f0407a1",
+  "diagnostic_steps": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000,
+    2100,
+    2200,
+    2300,
+    2400,
+    2500,
+    2600,
+    2700,
+    2800,
+    2900,
+    3000,
+    3100,
+    3200,
+    3300,
+    3400,
+    3500,
+    3600,
+    3700,
+    3800,
+    3900,
+    4000,
+    4100,
+    4200,
+    4300,
+    4400,
+    4500,
+    4600,
+    4700,
+    4800,
+    4900,
+    5000
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "trial_seed": 1,
+  "cases": {
+    "A0": {
+      "prompt": 8,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false,
+      "params": {
+        "S": 3.556816687568949,
+        "CC": 9.47983821113741,
+        "RD": 0.01,
+        "lr": 1.3701569222534823e-05,
+        "prompt": 8
+      },
+      "hash": "791501062b60fbca3a4052d679fdb508237e1bd53aae234022bd7441b0177357"
+    },
+    "A1": {
+      "prompt": 8,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false,
+      "params": {
+        "S": 2.0,
+        "CC": 9.47983821113741,
+        "RD": 0.01,
+        "lr": 1.3701569222534823e-05,
+        "prompt": 8
+      },
+      "hash": "c93fa9457bf485a8cdb71f1c67fefe46ed175f2ab9799554da99acd600d501e4"
+    },
+    "A2": {
+      "prompt": 8,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false,
+      "params": {
+        "S": 3.556816687568949,
+        "CC": 4.0,
+        "RD": 0.01,
+        "lr": 1.3701569222534823e-05,
+        "prompt": 8
+      },
+      "hash": "3a8121a2c472a3396d9e353a2e53f84eb015c5d490e5cb3c3f7a2cd731bfbb2a"
+    },
+    "A3": {
+      "prompt": 8,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false,
+      "params": {
+        "S": 2.0,
+        "CC": 4.0,
+        "RD": 0.01,
+        "lr": 1.3701569222534823e-05,
+        "prompt": 8
+      },
+      "hash": "3ebe9c2fedf965cbbdf3cad18e5cfd63c1a1ccd1e287ec0760e2d4e141819040"
+    },
+    "B1": {
+      "prompt": 8,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false,
+      "params": {
+        "S": 3.556816687568949,
+        "CC": 9.47983821113741,
+        "RD": 0.025,
+        "lr": 1.3701569222534823e-05,
+        "prompt": 8
+      },
+      "hash": "c2519e12f6d6c5e2bda3a4aa63382a0d46f7244a175493d958b6b3e3a9faf7c6"
+    },
+    "B2": {
+      "prompt": 8,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false,
+      "params": {
+        "S": 3.556816687568949,
+        "CC": 9.47983821113741,
+        "RD": 0.2,
+        "lr": 1.3701569222534823e-05,
+        "prompt": 8
+      },
+      "hash": "5028b905c8e2090e9fb06ec61ba1db9cd500fda690e629b64d7f64199c05210b"
+    },
+    "B3": {
+      "prompt": 8,
+      "checkpoint_frequency": 300,
+      "fixed_seed": false,
+      "params": {
+        "S": 3.556816687568949,
+        "CC": 9.47983821113741,
+        "RD": 1.5,
+        "lr": 1.3701569222534823e-05,
+        "prompt": 8
+      },
+      "hash": "71ca5288b806fdb522fee1546ccb2d4c2e08d18144fb775720495c2719a1533c"
+    }
+  },
+  "origin_roots": [
+    "/home/hooasia/lgg/outputs/vlcs_adaptive_optuna_upperbound_20261208",
+    "/home/hooasia/lgg/outputs/vlcs_balanced_upperbound_20261211"
+  ],
+  "other_S": 2.0,
+  "other_CC": 4.0,
+  "RD_grid": [
+    0.025,
+    0.2,
+    1.5
+  ],
+  "seeds": [
+    {
+      "seed": 1141299501,
+      "trial_seed": 1,
+      "hparams_seed": 0,
+      "fixed_fold_seed": false,
+      "hash_inputs": [
+        "VLCS",
+        "CIPTDCCL",
+        [
+          0
+        ],
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 592449405,
+      "trial_seed": 1,
+      "hparams_seed": 0,
+      "fixed_fold_seed": false,
+      "hash_inputs": [
+        "VLCS",
+        "CIPTDCCL",
+        [
+          1
+        ],
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 374236774,
+      "trial_seed": 1,
+      "hparams_seed": 0,
+      "fixed_fold_seed": false,
+      "hash_inputs": [
+        "VLCS",
+        "CIPTDCCL",
+        [
+          2
+        ],
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 733132323,
+      "trial_seed": 1,
+      "hparams_seed": 0,
+      "fixed_fold_seed": false,
+      "hash_inputs": [
+        "VLCS",
+        "CIPTDCCL",
+        [
+          3
+        ],
+        0,
+        1
+      ]
+    }
+  ],
+  "splits": [
+    "3461a632299b2491aca3d649e7d1b1650a890a36383e2f5eb637a8373798a454",
+    "e07af7b24d93d254deb52d93eefa8b6c099d56028fa4ed90fe9aba7b90b03e6f",
+    "f9195a381d9983596f4a793198fe505cbf43c1d0a2d6057b001c42f7432def1e",
+    "a833a1028415776b071f5184f360a0fee66dedf316d245e245866bd4d2317cd1"
+  ],
+  "domains": [
+    "CALTECH",
+    "LABELME",
+    "PASCAL",
+    "SUN"
+  ],
+  "design": "A0 historical best positive RD. A1 vary S, A2 vary CC, A3 vary both. B1-B3 vary only RD at best four-domain mean IID of A0-A3. Source Val checkpoint selection. Exploratory Test In guided. Scores stored as fractions."
+}
