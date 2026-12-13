@@ -1,0 +1,363 @@
+PROGRESS {"time_utc": "2026-12-12T21:48:43Z", "event": "started", "pid": 1899959, "gpu": 2, "updates": 0, "device": "NVIDIA RTX 6000D", "uuid": "1d30423b-2119-b1f4-685b-445872075218"}
+INFO 12/12 21:48:43 | Command :: $LGG_ROOT/projects/domainnet-small10p-swad-gpu0-20261211/DCCL/DCCL/train_all.py DomainNet10p_A2_trial1_fold1 $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/A2/config.json --dataset DomainNet --algorithm CIPTDCCL --data_dir $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/data_view --cipt_clip_path $LGG_ROOT/cache/models/ViT-B-16.pt --source_envs 0 2 3 4 5 --target_env 1 --test_envs 1 --trial_seed 1 --hparams_seed 0 --source_sampling domain_balanced --steps 5000 --checkpoint_freq 300 --batch_size 32 --num_workers 2 --eval_num_workers 2 --holdout_fraction 0.2 --deterministic --source_only_selection --evalmode all --aug 0.0 --model_save 0 --output_root $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/A2/env1/raw
+Environment:
+	Python: 3.10.22
+	PyTorch: 2.7.1+cu128
+	Torchvision: 0.22.1+cu128
+	CUDA: 12.8
+	CUDNN: 90701
+	NumPy: 2.2.6
+	PIL: 12.0.0
+Args:
+	TN: False
+	algorithm: CIPTDCCL
+	aug: 0.0
+	checkpoint_freq: 300
+	cipt_beta: 4.0
+	cipt_cache_eval_visual: False
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: $LGG_ROOT/cache/models/ViT-B-16.pt
+	cipt_condcov_weight: None
+	cipt_contrastive_warmup_epochs: None
+	cipt_contrastive_weight: 1.0
+	cipt_coopood_weight: None
+	cipt_debug_shapes: False
+	cipt_enabled: True
+	cipt_gamma: 5.0
+	cipt_k: 4
+	cipt_prompt_init: a photo of a
+	cipt_prompt_length: 16
+	cipt_selector_candidates: 8
+	cipt_selector_mode: random
+	cipt_tda_heads: 1
+	configs: ['$LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/A2/config.json']
+	data_dir: $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/data_view
+	dataset: DomainNet
+	debug: False
+	deterministic: True
+	domainnet_auto_source_count: 3
+	epochs: None
+	erm_baseline: weak
+	eval_num_workers: 2
+	evalmode: all
+	fixed_fold_seed: False
+	holdout_fraction: 0.2
+	hparams_seed: 0
+	ind_grad_steps: None
+	ind_mode: None
+	l: 1
+	l_d: None
+	l_layer: None
+	label_ratio: 1.0
+	lamda: 5
+	log: False
+	mix: 0
+	model: resnet50
+	model_save: 0
+	n_layer: 1
+	name: DomainNet10p_A2_trial1_fold1
+	num_workers: 2
+	out_dir: $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/A2/env1/raw/DomainNet/261212_21-48-43_DomainNet10p_A2_trial1_fold1
+	out_root: $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/A2/env1/raw/DomainNet
+	output_root: $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/A2/env1/raw
+	pos_mask: False
+	prebuild_loader: False
+	re_w: False
+	sample_d: False
+	seed: 0
+	show: False
+	source_envs: [0, 2, 3, 4, 5]
+	source_only_selection: True
+	source_sampling: domain_balanced
+	start_epoch: 1000
+	steps: 5000
+	sup: True
+	t: 0.1
+	t_pre: 0.2
+	target_env: 1
+	tb_freq: 10
+	test_envs: [1]
+	trial_seed: 1
+	two_ce: False
+	unique_name: 261212_21-48-43_DomainNet10p_A2_trial1_fold1
+	weak_erm: False
+	work_dir: .
+HParams:
+	data_augmentation: True
+	val_augment: False
+	resnet18: False
+	resnet_dropout: 0.0
+	class_balanced: False
+	optimizer: adam
+	cipt_enabled: True
+	cipt_clip_backbone: ViT-B/16
+	cipt_clip_path: $LGG_ROOT/cache/models/ViT-B-16.pt
+	cipt_beta: 4.0
+	cipt_gamma: 0.0
+	cipt_k: 4
+	cipt_prompt_length: 8
+	cipt_prompt_init: a photo of a
+	cipt_template_mode: b5b
+	cipt_neutral_subject: subject
+	cipt_tda_heads: 1
+	cipt_selector_mode: random
+	cipt_selector_candidates: 8
+	cipt_contrastive_weight: 0.0
+	cipt_contrastive_temperature: 0.07
+	cipt_contrastive_type: clip_guided_cross_domain
+	cipt_clip_teacher_temperature: 0.2
+	cipt_clip_teacher_mix: 0.25
+	cipt_clip_teacher_topk: 0
+	cipt_neighbor_k: 5
+	cipt_neighbor_alpha: 0.5
+	cipt_neighbor_diagnostics: False
+	cipt_use_aug_view: False
+	cipt_debug_shapes: False
+	cipt_objective: env_anchor
+	ind_mode: condcov
+	cipt_condcov_weight: 10.0
+	cipt_coopood_weight: None
+	ind_grad_steps: 
+	cipt_env_kl_weight: 0.0
+	cipt_fused_cls_weight: 0.0
+	cipt_env_constraint: relative_distance
+	cipt_env_topk: 40
+	cipt_env_loss_weight: 0.0
+	cipt_env_selection: entropy
+	cipt_class_text_mode: learnable
+	cipt_lr_schedule: cosine
+	cipt_lr_min: 0.0
+	cipt_rd_anchor_mode: full
+	cipt_e_cls_weight: 1.0
+	cipt_s_uniform_weight: 0.5
+	freeze_bn: True
+	pretrained: True
+	lr: 2e-05
+	batch_size: 32
+	weight_decay: 0.0
+	t: 0.1
+	t_pre: 0.1
+	l: 1
+	l_d: 0.05
+	l_layer: 0.1
+	n_layer: 2
+	sup: True
+	two_ce: False
+	sample_d: False
+	re_w: False
+	pos_mask: False
+	mix: 0
+	aug: 0.0
+	model: resnet50
+	label_ratio: 1.0
+	TN: False
+	lamda: 5
+	start_epoch: 1000
+	log: False
+	swad: LossValley
+	swad_kwargs: 
+	  n_converge: 3
+	  n_tolerance: 6
+	  tolerance_ratio: 0.3
+	test_batchsize: 64
+	indomain_test: False
+	cipt_pure: False
+	cipt_use_de: True
+	cipt_use_ind: False
+	cipt_use_tda: False
+	cipt_use_contrastive: False
+	cipt_causal_contrastive_weight: 0.0
+	cipt_contrastive_warmup_steps: 0
+	cipt_env_inference: e_only
+	cipt_mcc_weight: 0.0
+	cipt_rd_weight: 0.0
+Dataset:
+	[DomainNet] #envs=6, #classes=345
+	env0: clipart (#4882)
+	env1: painting (#7569)
+	env2: quickdraw (#17250)
+	env3: real (#17530)
+	env4: sketch (#7044)
+	env5: infograph (#5326)
+
+INFO 12/12 21:48:43 | DomainNet custom split enabled: source_envs=[0, 2, 3, 4, 5] (['clip', 'paint', 'quick', 'real', 'sketch']), target_env=1 (info)
+INFO 12/12 21:48:43 | checkpoint_freq = 300
+INFO 12/12 21:48:43 | Training budget: 5000 updates, including evaluation at the final step
+INFO 12/12 21:48:43 | Target test envs = [[1]] (DomainNet custom split)
+INFO 12/12 21:48:43 | Target test envs = [[1]] (DomainNet custom split)
+INFO 12/12 21:48:43 | 
+INFO 12/12 21:48:43 | Fold RNG: strategy=domainbed_sweep, test_envs=[1], seed=305346345, hparams_seed=0, trial_seed=1
+INFO 12/12 21:48:43 | Testenv name escaping te_infograph -> te_infograph
+INFO 12/12 21:48:43 | Test envs = [5], name = te_infograph
+INFO 12/12 21:48:43 | Source sampling: domain_balanced
+INFO 12/12 21:48:43 | Batch sizes for each domain: [32, 32, 32, 32, 32, 0] (total=160)
+INFO 12/12 21:48:43 | steps-per-epoch for each domain: 122.06, 189.25, 431.25, 438.25, 176.12 -> min = 122.06
+INFO 12/12 21:48:43 | DataLoader workers: train=2 per source domain (10 total), eval=2 per loader
+PROGRESS {"time_utc": "2026-12-12T21:48:46Z", "event": "frozen_text_begin", "pid": 1899959, "gpu": 2, "updates": 0, "count": 80, "batch_size": 256, "device": "cuda:0", "dtype": "float32"}
+PROGRESS {"time_utc": "2026-12-12T21:48:46Z", "event": "frozen_text_end", "pid": 1899959, "gpu": 2, "updates": 0, "count": 80, "seconds": 0.708}
+PROGRESS {"time_utc": "2026-12-12T21:48:46Z", "event": "frozen_text_begin", "pid": 1899959, "gpu": 2, "updates": 0, "count": 80, "batch_size": 256, "device": "cuda:0", "dtype": "float32"}
+PROGRESS {"time_utc": "2026-12-12T21:48:47Z", "event": "frozen_text_end", "pid": 1899959, "gpu": 2, "updates": 0, "count": 80, "seconds": 0.186}
+PROGRESS {"time_utc": "2026-12-12T21:48:47Z", "event": "frozen_text_begin", "pid": 1899959, "gpu": 2, "updates": 0, "count": 42, "batch_size": 256, "device": "cuda:0", "dtype": "float32"}
+PROGRESS {"time_utc": "2026-12-12T21:48:47Z", "event": "frozen_text_end", "pid": 1899959, "gpu": 2, "updates": 0, "count": 42, "seconds": 0.163}
+PROGRESS {"time_utc": "2026-12-12T21:48:47Z", "event": "frozen_text_begin", "pid": 1899959, "gpu": 2, "updates": 0, "count": 27600, "batch_size": 256, "device": "cuda:0", "dtype": "float32"}
+PROGRESS {"time_utc": "2026-12-12T21:49:01Z", "event": "frozen_text_end", "pid": 1899959, "gpu": 2, "updates": 0, "count": 27600, "seconds": 13.949}
+PROGRESS {"time_utc": "2026-12-12T21:49:01Z", "event": "frozen_text_begin", "pid": 1899959, "gpu": 2, "updates": 0, "count": 27600, "batch_size": 256, "device": "cuda:0", "dtype": "float32"}
+PROGRESS {"time_utc": "2026-12-12T21:49:15Z", "event": "frozen_text_end", "pid": 1899959, "gpu": 2, "updates": 0, "count": 27600, "seconds": 13.872}
+CIPTDCCL parameters: trainable=1746432, frozen=149620737
+CIPTDCCL trainable tensors: reg_log_variance, causal_decomposition.causal_adapter.weight, causal_decomposition.causal_adapter.bias, causal_decomposition.spurious_adapter.weight, causal_decomposition.spurious_adapter.bias, text_features.prompt_learner.context, tda.attention.in_proj_weight, tda.attention.in_proj_bias, tda.attention.out_proj.weight, tda.attention.out_proj.bias, tda.layer_norm.weight, tda.layer_norm.bias, proj_head.0.weight, proj_head.0.bias, proj_head.1.weight, proj_head.1.bias, proj_head.3.weight, proj_head.3.bias, pre_proj_head.0.weight, pre_proj_head.0.bias, pre_proj_head.1.weight, pre_proj_head.1.bias, pre_proj_head.3.weight, pre_proj_head.3.bias
+CIPTDCCL single-view-causal-contrastive: pure_cipt=False, template_mode=b5b, neutral_subject=subject, K=4, tda_heads=1, lr=2e-05, contrastive_weight=0.0, contrastive_warmup_steps=0, temp=0.07, selector_mode=random, selector_candidates=8, visual_l2_norm=True, adapter_init=identity, augmented_view=False, projection_head=False, pre_cl=False, reg=False
+CIPTDCCL single-view-causal-contrastive parameters: trainable=1581056, frozen=149621249
+CIPTDCCL contrastive_type=clip_guided_cross_domain, neighbor_k=5, neighbor_alpha=0.5, neighbor_diagnostics=False, detached_weights=True
+CIPTDCCL contrastive settings: mode=clip_guided_cross_domain, teacher_temperature=0.2, teacher_mix=0.25, teacher_mix_eff=0.25, teacher_topk=0, temperature=0.07, configured_weight=0.0, warmup_steps=0, contrastive_weight_eff_start=0.0
+CIPTDCCL component switches: L_de=True, L_ind=False, TDA=False, Contrastive=False (legacy cipt_pure=False)
+CIPTDCCL env_anchor: constraint=relative_distance, topk=40, env_weight=0.0, E_CE_weight=1.0, S_uniform_weight=0.5, IND_weight=10.0, fusion=none, inference=e_only, env_selection=entropy, selector=frozen_CLIP_entropy, rd_anchor_mode=full, class_text_mode=learnable
+INFO 12/12 21:49:15 | # of params = 151202305
+INFO 12/12 21:49:15 | CIPT cosine LR: initial=[2e-05], eta_min=0.0, T_max=5000 steps
+PROGRESS {"time_utc": "2026-12-12T21:49:16Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1, "lr": 2e-05}
+PROGRESS {"time_utc": "2026-12-12T21:49:16Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 1, "step": 0, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T21:49:27Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env0_in", "images": 3906, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:49:44Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env1_in", "images": 6056, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:50:20Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env2_in", "images": 13800, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:50:58Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env3_in", "images": 14024, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:51:13Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env4_in", "images": 5636, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:51:30Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env5_in", "images": 4261, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:51:34Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env0_out", "images": 976, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:51:39Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env1_out", "images": 1513, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:51:48Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env2_out", "images": 3450, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:51:58Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env3_out", "images": 3506, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:52:03Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env4_out", "images": 1408, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:52:08Z", "event": "encoded_split", "pid": 1899959, "gpu": 2, "updates": 1, "name": "env5_out", "images": 1065, "native_logits_exact": true}
+PROGRESS {"time_utc": "2026-12-12T21:52:08Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 1, "step": 0, "splits": 12, "images": 59601, "swad": false, "verified_splits": 12, "cached_splits": 0, "cache_bytes": 122539656, "seconds": 172.029}
+INFO 12/12 21:52:08 | test_in     test_out    train_in    train_out   tr_outloss  env0_in     env0_out    env1_in     env1_out    env2_in     env2_out    env3_in     env3_out    env4_in     env4_out    env5_in     env5_out    step        epoch       entropy_se  env_loss    env_mcc_lo  env_rd_los  env_center  env_mean_t  env_loss_w  env_topk    env_all_te  env_anchor  random_sel  env_rd_sel  env_loss_t  e_feature_  e_feature_  e_feature_  s_feature_  s_feature_  s_feature_  condcov_va  loss_condc  nbr_check   nbr_pur_v   nbr_pur_e   nbr_gap     nbr_cover   nbr_drop    cg_contras  cg_valid_a  cg_cross_d  cg_teacher  cg_teacher  cg_teacher  cg_active   nbr_wmean   nbr_wmax    prompt_sel  prompt_cou  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  prompt_sel  total_loss  loss_total  loss_e_cls  loss_s_uni  loss_rd     loss_clip_  ind_weight  cipt_base_  cipt_cls_l  cipt_de_lo  cipt_de_or  cipt_de_au  cipt_ind_l  causal_con  dccl_contr  contrastiv  contrastiv  pre_cl_los  reg_loss    mean_e_nor  mean_s_nor  mean_es_co  ablation_d  ablation_i  ablation_t  ablation_c  class_text  class_text  e_cls_loss  fused_cls_  s_uni_loss  env_kl_los  e_cls_w     fused_cls_  s_uni_w     env_kl_w    e_cls_term  fused_cls_  s_uni_term  env_kl_ter  env_shift   env_spread  env_l2_shi  env_spread  env_pred_a  sigm_activ  inference_  env_active  env_kl_act  fused_cls_  e_only_inf  lr          step_time   eval_time  
+INFO 12/12 21:52:08 | 0.334429    0.343662    0.461995    0.469540    2.758001    0.550435    0.549180    0.477048    0.496365    0.096522    0.094783    0.693953    0.710211    0.492016    0.497159    0.334429    0.343662    0           0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.002689    0.044112    0.000833    0.002689    0.044112    0.000833    28.000000   0.044223    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    4.608900    4.608900    2.657848    3.017640    0.000000    0.000000    10.000000   4.608900    2.657848    5.675488    5.675488    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    1.000000    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    2.657848    0.000000    3.017640    0.000000    1.000000    0.000000    0.500000    0.000000    2.657848    0.000000    1.508820    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000020    0.926857    172.029285 
+PROGRESS {"time_utc": "2026-12-12T21:52:10Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2, "lr": 1.9999998026079185e-05}
+PROGRESS {"time_utc": "2026-12-12T21:52:15Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 10, "lr": 1.9999840112834764e-05}
+PROGRESS {"time_utc": "2026-12-12T21:53:22Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 100, "lr": 1.9980659838700763e-05}
+PROGRESS {"time_utc": "2026-12-12T21:54:36Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 200, "lr": 1.992193254666876e-05}
+PROGRESS {"time_utc": "2026-12-12T21:55:50Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 300, "lr": 1.9824047919774823e-05}
+PROGRESS {"time_utc": "2026-12-12T21:55:51Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 301, "step": 300, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T21:55:52Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 301, "step": 300, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.591}
+INFO 12/12 21:55:52 | 0.495893    0.507042    0.612164    0.612062    1.988142    0.713262    0.706967    0.679987    0.695307    0.196812    0.189275    0.825442    0.824586    0.645316    0.644176    0.495893    0.507042    300         2.457757    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.002080    0.043048    0.000843    0.002315    0.045519    0.000831    28.153333   0.043153    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    3.349913    3.349913    2.237453    1.361858    0.000000    0.000000    10.000000   3.349913    2.237453    3.599311    3.599311    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.975073    1.031252    0.990862    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    2.237453    0.000000    1.361858    0.000000    1.000000    0.000000    0.500000    0.000000    2.237453    0.000000    0.680929    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000020    0.706202    0.592130   
+PROGRESS {"time_utc": "2026-12-12T21:57:06Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 400, "lr": 1.9687392263922123e-05}
+PROGRESS {"time_utc": "2026-12-12T21:58:20Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 500, "lr": 1.9512504896552253e-05}
+PROGRESS {"time_utc": "2026-12-12T21:59:34Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 600, "lr": 1.93000760182058e-05}
+PROGRESS {"time_utc": "2026-12-12T21:59:35Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 601, "step": 600, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T21:59:36Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 601, "step": 600, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.594}
+INFO 12/12 21:59:37 | 0.519596    0.523005    0.636938    0.629527    1.779130    0.743728    0.724385    0.709709    0.725711    0.211957    0.193623    0.847191    0.841985    0.672108    0.661932    0.519596    0.523005    600         4.915515    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001686    0.040932    0.000808    0.002187    0.048855    0.000773    28.046667   0.037898    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    2.575124    2.575124    1.853514    0.685264    0.000000    0.000000    10.000000   2.575124    1.853514    2.538778    2.538778    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.926174    1.106161    0.943588    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.853514    0.000000    0.685264    0.000000    1.000000    0.000000    0.500000    0.000000    1.853514    0.000000    0.342632    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000020    0.706715    0.594454   
+PROGRESS {"time_utc": "2026-12-12T22:00:50Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 700, "lr": 1.9050943988616078e-05}
+PROGRESS {"time_utc": "2026-12-12T22:02:04Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 800, "lr": 1.8766092018086272e-05}
+PROGRESS {"time_utc": "2026-12-12T22:03:18Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 900, "lr": 1.8446644287207552e-05}
+PROGRESS {"time_utc": "2026-12-12T22:03:19Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 901, "step": 900, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:03:20Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 901, "step": 900, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.592}
+INFO 12/12 22:03:21 | 0.523117    0.527700    0.646263    0.641721    1.680050    0.753712    0.744877    0.719452    0.732981    0.222174    0.204058    0.854464    0.853394    0.681512    0.673295    0.523117    0.527700    900         7.373272    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001417    0.039490    0.000784    0.002235    0.052427    0.000723    28.026667   0.034996    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    2.281429    2.281429    1.700988    0.460967    0.000000    0.000000    10.000000   2.281429    1.700988    2.161955    2.161955    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.892606    1.186426    0.880002    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.700988    0.000000    0.460967    0.000000    1.000000    0.000000    0.500000    0.000000    1.700988    0.000000    0.230484    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000019    0.706167    0.592671   
+PROGRESS {"time_utc": "2026-12-12T22:04:34Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1000, "lr": 1.8093861510231946e-05}
+PROGRESS {"time_utc": "2026-12-12T22:05:48Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1100, "lr": 1.7709135959609056e-05}
+PROGRESS {"time_utc": "2026-12-12T22:07:02Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1200, "lr": 1.7293985971322774e-05}
+PROGRESS {"time_utc": "2026-12-12T22:07:03Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 1201, "step": 1200, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:07:04Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 1201, "step": 1200, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.59}
+INFO 12/12 22:07:05 | 0.522413    0.523944    0.653177    0.647693    1.636245    0.763441    0.748975    0.728038    0.738929    0.228623    0.214203    0.856817    0.855961    0.688964    0.680398    0.522413    0.523944    1200        9.831029    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001325    0.038540    0.000766    0.002325    0.055643    0.000680    28.186667   0.031948    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    2.117455    2.117455    1.630925    0.334105    0.000000    0.000000    10.000000   2.117455    1.630925    1.965030    1.965030    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.870553    1.258740    0.823172    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.630925    0.000000    0.334105    0.000000    1.000000    0.000000    0.500000    0.000000    1.630925    0.000000    0.167053    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000018    0.706013    0.590406   
+PROGRESS {"time_utc": "2026-12-12T22:08:18Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1300, "lr": 1.6850049952712922e-05}
+PROGRESS {"time_utc": "2026-12-12T22:09:32Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1400, "lr": 1.637907991642985e-05}
+PROGRESS {"time_utc": "2026-12-12T22:10:46Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1500, "lr": 1.5882934566041025e-05}
+PROGRESS {"time_utc": "2026-12-12T22:10:47Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 1501, "step": 1500, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:10:48Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 1501, "step": 1500, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.592}
+INFO 12/12 22:10:48 | 0.526168    0.533333    0.659842    0.648461    1.597731    0.772913    0.748975    0.736460    0.739590    0.236884    0.216812    0.857601    0.856532    0.695351    0.680398    0.526168    0.533333    1500        12.288786   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001257    0.037916    0.000753    0.002338    0.058361    0.000646    28.196667   0.029702    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    2.003196    2.003196    1.575898    0.260565    0.000000    0.000000    10.000000   2.003196    1.575898    1.836463    1.836463    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.856126    1.319806    0.777606    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.575898    0.000000    0.260565    0.000000    1.000000    0.000000    0.500000    0.000000    1.575898    0.000000    0.130283    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000017    0.705223    0.592873   
+PROGRESS {"time_utc": "2026-12-12T22:12:02Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1600, "lr": 1.536357196057719e-05}
+PROGRESS {"time_utc": "2026-12-12T22:13:16Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1700, "lr": 1.4823041786967902e-05}
+PROGRESS {"time_utc": "2026-12-12T22:14:30Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1800, "lr": 1.426347727086364e-05}
+PROGRESS {"time_utc": "2026-12-12T22:14:31Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 1801, "step": 1800, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:14:31Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 1801, "step": 1800, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.596}
+INFO 12/12 22:14:32 | 0.519831    0.528638    0.665256    0.650779    1.569126    0.780338    0.753074    0.743395    0.739590    0.242101    0.221739    0.859241    0.857673    0.701207    0.681818    0.519831    0.528638    1800        14.746544   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001239    0.037425    0.000743    0.002328    0.060714    0.000619    28.243333   0.028818    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.944388    1.944388    1.548418    0.215587    0.000000    0.000000    10.000000   1.944388    1.548418    1.764004    1.764004    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.844878    1.372668    0.740626    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.548418    0.000000    0.215587    0.000000    1.000000    0.000000    0.500000    0.000000    1.548418    0.000000    0.107793    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000015    0.704680    0.596928   
+PROGRESS {"time_utc": "2026-12-12T22:15:46Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 1900, "lr": 1.3687086757768768e-05}
+PROGRESS {"time_utc": "2026-12-12T22:17:00Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2000, "lr": 1.3096144997710686e-05}
+PROGRESS {"time_utc": "2026-12-12T22:18:14Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2100, "lr": 1.249298416784075e-05}
+PROGRESS {"time_utc": "2026-12-12T22:18:15Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 2101, "step": 2100, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:18:15Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 2101, "step": 2100, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.592}
+INFO 12/12 22:18:16 | 0.523351    0.532394    0.669044    0.652916    1.555665    0.786994    0.755123    0.747028    0.740912    0.248406    0.225217    0.860168    0.857958    0.702626    0.685369    0.523351    0.532394    2100        17.204301   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001214    0.037069    0.000735    0.002304    0.062705    0.000595    28.103333   0.026956    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.865332    1.865332    1.503531    0.184488    0.000000    0.000000    10.000000   1.865332    1.503531    1.688019    1.688019    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.836755    1.417468    0.711469    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.503531    0.000000    0.184488    0.000000    1.000000    0.000000    0.500000    0.000000    1.503531    0.000000    0.092244    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000013    0.704756    0.592658   
+PROGRESS {"time_utc": "2026-12-12T22:19:30Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2200, "lr": 1.1879984668396485e-05}
+PROGRESS {"time_utc": "2026-12-12T22:20:43Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2300, "lr": 1.1259565728349329e-05}
+PROGRESS {"time_utc": "2026-12-12T22:21:57Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2400, "lr": 1.0634175857813238e-05}
+PROGRESS {"time_utc": "2026-12-12T22:21:58Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 2401, "step": 2400, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:21:59Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 2401, "step": 2400, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.592}
+INFO 12/12 22:21:59 | 0.518423    0.534272    0.671686    0.654346    1.540224    0.788786    0.756148    0.749339    0.740251    0.252609    0.230725    0.861167    0.858528    0.706529    0.686080    0.518423    0.534272    2400        19.662058   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001171    0.036779    0.000729    0.002318    0.064326    0.000575    28.530000   0.026327    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.840519    1.840519    1.496491    0.161523    0.000000    0.000000    10.000000   1.840519    1.496491    1.658013    1.658013    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.830102    1.453990    0.688620    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.496491    0.000000    0.161523    0.000000    1.000000    0.000000    0.500000    0.000000    1.496491    0.000000    0.080761    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000012    0.704610    0.592301   
+PROGRESS {"time_utc": "2026-12-12T22:23:13Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2500, "lr": 1.0006283184893748e-05}
+PROGRESS {"time_utc": "2026-12-12T22:24:27Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2600, "lr": 9.378365715113997e-06}
+PROGRESS {"time_utc": "2026-12-12T22:25:41Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2700, "lr": 8.752901551858999e-06}
+PROGRESS {"time_utc": "2026-12-12T22:25:42Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 2701, "step": 2700, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:25:43Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 2701, "step": 2700, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.593}
+INFO 12/12 22:25:43 | 0.519127    0.536150    0.673620    0.655298    1.529424    0.791091    0.756148    0.751321    0.740251    0.255362    0.234203    0.862379    0.859099    0.707949    0.686790    0.519127    0.536150    2700        22.119816   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001111    0.036543    0.000723    0.002344    0.065728    0.000558    28.036667   0.025037    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.796559    1.796559    1.472711    0.146959    0.000000    0.000000    10.000000   1.796559    1.472711    1.619671    1.619671    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.824708    1.485610    0.670363    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.472711    0.000000    0.146959    0.000000    1.000000    0.000000    0.500000    0.000000    1.472711    0.000000    0.073480    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000010    0.705256    0.593970   
+PROGRESS {"time_utc": "2026-12-12T22:26:57Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2800, "lr": 8.132359116433743e-06}
+PROGRESS {"time_utc": "2026-12-12T22:28:11Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 2900, "lr": 7.519187406331948e-06}
+PROGRESS {"time_utc": "2026-12-12T22:29:25Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3000, "lr": 6.915806330161899e-06}
+PROGRESS {"time_utc": "2026-12-12T22:29:26Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 3001, "step": 3000, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:29:26Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 3001, "step": 3000, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.588}
+INFO 12/12 22:29:27 | 0.517484    0.537089    0.675954    0.656838    1.519878    0.794675    0.758197    0.753137    0.739590    0.258043    0.237101    0.862949    0.859669    0.710965    0.689631    0.517484    0.537089    3000        24.577573   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001095    0.036377    0.000719    0.002368    0.066843    0.000545    28.706667   0.024754    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.779388    1.779388    1.464628    0.134446    0.000000    0.000000    10.000000   1.779388    1.464628    1.599075    1.599075    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.821002    1.510832    0.655834    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.464628    0.000000    0.134446    0.000000    1.000000    0.000000    0.500000    0.000000    1.464628    0.000000    0.067223    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000008    0.705146    0.589198   
+PROGRESS {"time_utc": "2026-12-12T22:30:41Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3100, "lr": 6.324597157372645e-06}
+PROGRESS {"time_utc": "2026-12-12T22:31:55Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3200, "lr": 5.747893120471402e-06}
+PROGRESS {"time_utc": "2026-12-12T22:33:09Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3300, "lr": 5.187970206820804e-06}
+PROGRESS {"time_utc": "2026-12-12T22:33:10Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 3301, "step": 3300, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:33:10Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 3301, "step": 3300, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.592}
+INFO 12/12 22:33:11 | 0.518658    0.536150    0.677055    0.656943    1.514664    0.794163    0.758197    0.753963    0.742234    0.261884    0.237681    0.863948    0.860525    0.711320    0.686080    0.518658    0.536150    3300        27.035330   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001085    0.036242    0.000716    0.002401    0.067749    0.000536    28.643333   0.024149    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.748981    1.748981    1.444122    0.126742    0.000000    0.000000    10.000000   1.748981    1.444122    1.570864    1.570864    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.817905    1.531279    0.644857    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.444122    0.000000    0.126742    0.000000    1.000000    0.000000    0.500000    0.000000    1.444122    0.000000    0.063371    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000006    0.704854    0.592905   
+PROGRESS {"time_utc": "2026-12-12T22:34:25Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3400, "lr": 4.647038176356593e-06}
+PROGRESS {"time_utc": "2026-12-12T22:35:38Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3500, "lr": 4.127231840674666e-06}
+PROGRESS {"time_utc": "2026-12-12T22:36:52Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3600, "lr": 3.630602637905037e-06}
+PROGRESS {"time_utc": "2026-12-12T22:36:53Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 3601, "step": 3600, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:36:54Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 3601, "step": 3600, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.592}
+INFO 12/12 22:36:55 | 0.516311    0.533333    0.678274    0.657238    1.510806    0.795955    0.759221    0.757266    0.740251    0.262246    0.238841    0.863520    0.859669    0.712385    0.688210    0.516311    0.533333    3600        29.493088   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001062    0.036141    0.000714    0.002427    0.068487    0.000528    28.156667   0.023467    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.736759    1.736759    1.441816    0.120555    0.000000    0.000000    10.000000   1.736759    1.441816    1.562371    1.562371    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.815611    1.547964    0.636497    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.441816    0.000000    0.120555    0.000000    1.000000    0.000000    0.500000    0.000000    1.441816    0.000000    0.060277    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000004    0.704632    0.593086   
+PROGRESS {"time_utc": "2026-12-12T22:38:08Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3700, "lr": 3.1591105366227336e-06}
+PROGRESS {"time_utc": "2026-12-12T22:39:22Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3800, "lr": 2.714616300747272e-06}
+PROGRESS {"time_utc": "2026-12-12T22:40:36Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 3900, "lr": 2.2988741459575456e-06}
+PROGRESS {"time_utc": "2026-12-12T22:40:37Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 3901, "step": 3900, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:40:38Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 3901, "step": 3900, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.594}
+INFO 12/12 22:40:38 | 0.517484    0.537089    0.678901    0.657542    1.507960    0.795187    0.758197    0.757596    0.740912    0.264928    0.240580    0.863876    0.859099    0.712917    0.688920    0.517484    0.537089    3900        31.950845   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001054    0.036074    0.000712    0.002442    0.069006    0.000523    28.013333   0.023010    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.718458    1.718458    1.430337    0.116038    0.000000    0.000000    10.000000   1.718458    1.430337    1.546376    1.546376    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.814094    1.559687    0.630715    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.430337    0.000000    0.116038    0.000000    1.000000    0.000000    0.500000    0.000000    1.430337    0.000000    0.058019    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000003    0.704601    0.594336   
+PROGRESS {"time_utc": "2026-12-12T22:41:52Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4000, "lr": 1.913524816603989e-06}
+PROGRESS {"time_utc": "2026-12-12T22:43:06Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4100, "lr": 1.5600891104402015e-06}
+PROGRESS {"time_utc": "2026-12-12T22:44:20Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4200, "lr": 1.2399618767289908e-06}
+PROGRESS {"time_utc": "2026-12-12T22:44:21Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 4201, "step": 4200, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:44:21Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 4201, "step": 4200, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.592}
+INFO 12/12 22:44:21 | 0.517719    0.536150    0.679055    0.657215    1.506219    0.795699    0.757172    0.758256    0.742895    0.264348    0.239130    0.863876    0.857958    0.713094    0.688920    0.517719    0.536150    4200        34.408602   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001066    0.036027    0.000711    0.002452    0.069363    0.000519    27.963333   0.022878    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.724513    1.724513    1.438988    0.113490    0.000000    0.000000    10.000000   1.724513    1.438988    1.552478    1.552478    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.813039    1.567786    0.626984    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.438988    0.000000    0.113490    0.000000    1.000000    0.000000    0.500000    0.000000    1.438988    0.000000    0.056745    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000002    0.704587    0.592711   
+PROGRESS {"time_utc": "2026-12-12T22:45:35Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4300, "lr": 9.544065114095958e-07}
+PROGRESS {"time_utc": "2026-12-12T22:46:49Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4400, "lr": 7.045499710510953e-07}
+PROGRESS {"time_utc": "2026-12-12T22:48:03Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4500, "lr": 4.913783252696909e-07}
+PROGRESS {"time_utc": "2026-12-12T22:48:04Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 4501, "step": 4500, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:48:04Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 4501, "step": 4500, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.593}
+INFO 12/12 22:48:05 | 0.518188    0.535211    0.679319    0.658082    1.505382    0.796211    0.759221    0.758421    0.742895    0.264638    0.239710    0.863876    0.858243    0.713449    0.690341    0.518188    0.535211    4500        36.866359   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001069    0.035989    0.000709    0.002456    0.069575    0.000516    27.806667   0.022431    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.705626    1.705626    1.425461    0.111706    0.000000    0.000000    10.000000   1.705626    1.425461    1.537167    1.537167    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.812200    1.572538    0.624615    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.425461    0.000000    0.111706    0.000000    1.000000    0.000000    0.500000    0.000000    1.425461    0.000000    0.055853    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000001    0.704166    0.593301   
+PROGRESS {"time_utc": "2026-12-12T22:49:18Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4600, "lr": 3.157328651624177e-07}
+PROGRESS {"time_utc": "2026-12-12T22:50:32Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4700, "lr": 1.7830678311554248e-07}
+PROGRESS {"time_utc": "2026-12-12T22:51:46Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4800, "lr": 7.964243709089981e-08}
+PROGRESS {"time_utc": "2026-12-12T22:51:47Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 4801, "step": 4800, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:51:47Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 4801, "step": 4800, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.592}
+INFO 12/12 22:51:48 | 0.517954    0.536150    0.679475    0.658319    1.504981    0.796211    0.760246    0.758587    0.742895    0.265217    0.240580    0.864090    0.858243    0.713272    0.689631    0.517954    0.536150    4800        39.324117   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001067    0.035984    0.000709    0.002460    0.069653    0.000516    28.343333   0.023178    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.714318    1.714318    1.426857    0.111368    0.000000    0.000000    10.000000   1.714318    1.426857    1.538225    1.538225    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.812058    1.574285    0.623848    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.426857    0.000000    0.111368    0.000000    1.000000    0.000000    0.500000    0.000000    1.426857    0.000000    0.055684    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.703607    0.593008   
+PROGRESS {"time_utc": "2026-12-12T22:53:02Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 4900, "lr": 2.0129210186795576e-08}
+PROGRESS {"time_utc": "2026-12-12T22:54:16Z", "event": "optimizer_update", "pid": 1899959, "gpu": 2, "updates": 5000, "lr": 1.9739208156899237e-12}
+PROGRESS {"time_utc": "2026-12-12T22:54:16Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 5000, "step": 4999, "splits": 12, "swad": false}
+PROGRESS {"time_utc": "2026-12-12T22:54:16Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 5000, "step": 4999, "splits": 12, "images": 59601, "swad": false, "verified_splits": 0, "cached_splits": 12, "cache_bytes": 122539656, "seconds": 0.59}
+INFO 12/12 22:54:16 | 0.517954    0.536150    0.679490    0.658319    1.504971    0.796211    0.760246    0.758587    0.742895    0.265290    0.240580    0.864090    0.858243    0.713272    0.689631    0.517954    0.536150    4999        40.954429   0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    40.000000   0.000000    0.000000    0.000000    0.000000    0.000000    0.001049    0.035983    0.000710    0.002451    0.069681    0.000516    28.366834   0.023479    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    1.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.725830    1.725830    1.435204    0.111679    0.000000    0.000000    10.000000   1.725830    1.435204    1.546883    1.546883    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.812025    1.574942    0.623499    1.000000    1.000000    0.000000    0.000000    0.000000    1.000000    1.435204    0.000000    0.111679    0.000000    1.000000    0.000000    0.500000    0.000000    1.435204    0.000000    0.055840    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    0.000000    1.000000    0.000000    0.703682    0.590532   
+INFO 12/12 22:54:17 | ---
+ERROR 12/12 22:54:17 | Requested final model, but model is not yet converged; return last model instead
+WARNING 12/12 22:54:17 | Evaluate SWAD ...
+PROGRESS {"time_utc": "2026-12-12T22:54:17Z", "event": "full_eval_begin", "pid": 1899959, "gpu": 2, "updates": 5000, "step": 4999, "splits": 12, "swad": true}
+PROGRESS {"time_utc": "2026-12-12T22:57:09Z", "event": "full_eval_end", "pid": 1899959, "gpu": 2, "updates": 5000, "step": 4999, "splits": 12, "images": 59601, "swad": true, "verified_splits": 0, "cached_splits": 0, "cache_bytes": 0, "seconds": 172.125}
+INFO 12/12 22:57:09 | 0.517954    0.536150    0.679475    0.658319    1.504974    0.796211    0.760246    0.758587    0.742895    0.265217    0.240580    0.864090    0.858243    0.713272    0.689631    0.517954    0.536150    [4801-4999]  (N=199)
+INFO 12/12 22:57:09 | iid = 51.795%
+INFO 12/12 22:57:09 | last = 51.795%
+INFO 12/12 22:57:09 | last (inD) = 65.832%
+INFO 12/12 22:57:09 | iid (inD) = 65.832%
+INFO 12/12 22:57:09 | SWAD = 51.795%
+INFO 12/12 22:57:09 | SWAD (inD) = 65.832%
+INFO 12/12 22:57:10 | === Summary ===
+INFO 12/12 22:57:10 | Command: $LGG_ROOT/projects/domainnet-small10p-swad-gpu0-20261211/DCCL/DCCL/train_all.py DomainNet10p_A2_trial1_fold1 $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/A2/config.json --dataset DomainNet --algorithm CIPTDCCL --data_dir $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/data_view --cipt_clip_path $LGG_ROOT/cache/models/ViT-B-16.pt --source_envs 0 2 3 4 5 --target_env 1 --test_envs 1 --trial_seed 1 --hparams_seed 0 --source_sampling domain_balanced --steps 5000 --checkpoint_freq 300 --batch_size 32 --num_workers 2 --eval_num_workers 2 --holdout_fraction 0.2 --deterministic --source_only_selection --evalmode all --aug 0.0 --model_save 0 --output_root $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/A2/env1/raw
+INFO 12/12 22:57:10 | Unique name: 261212_21-48-43_DomainNet10p_A2_trial1_fold1
+INFO 12/12 22:57:10 | Out path: $LGG_ROOT/results/domainnet_small10p_swad_trial1_gpu0_20261211/A2/env1/raw/DomainNet/261212_21-48-43_DomainNet10p_A2_trial1_fold1
+INFO 12/12 22:57:10 | Algorithm: CIPTDCCL
+INFO 12/12 22:57:10 | Dataset: DomainNet
++------------+---------+---------+
+| Selection  |   env0  |   Avg.  |
++------------+---------+---------+
+|    iid     | 51.795% | 51.795% |
+|    last    | 51.795% | 51.795% |
+| last (inD) | 65.832% | 65.832% |
+| iid (inD)  | 65.832% | 65.832% |
+|    SWAD    | 51.795% | 51.795% |
+| SWAD (inD) | 65.832% | 65.832% |
++------------+---------+---------+

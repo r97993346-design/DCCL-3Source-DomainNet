@@ -23,7 +23,7 @@
     "A4",
     "A5"
   ],
-  "gpu": 0,
+  "gpu": 2,
   "steps": 5000,
   "check": 300,
   "batch_size_per_source": 32,
@@ -59,5 +59,28 @@
   "frozen_clip_reference": {
     "path": "$LGG_ROOT/cache/models/ViT-B-16.pt",
     "sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f"
-  }
+  },
+  "queues": {
+    "2": [
+      "A0",
+      "A1",
+      "A2"
+    ],
+    "5": [
+      "A3",
+      "A4",
+      "A5"
+    ]
+  },
+  "gpus": [
+    2,
+    5
+  ],
+  "gpu_split_note": "GPU2 A0-A2 and GPU5 A3-A5",
+  "gpu2_init": "Original frozen text bank encoder on GPU2, FP32, same batch size. Original all/synchronous evaluation.",
+  "evalmode": "all",
+  "eval_workers": 2,
+  "performance_runtime": "fast_runtime.py",
+  "evaluation": "Full synchronous 12 splits, 59601 images. Fold-local ordinary frozen FP32 visual cache. Fresh text each evaluation. Independent native visual path for SWAD.",
+  "initialization": "GPU2 and GPU5 frozen CLIP template encoding FP32 batch 256. Labels from ImageFolder index."
 }
