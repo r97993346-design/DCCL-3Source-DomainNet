@@ -1,0 +1,110 @@
+From d30a53c13aa3982c3bff29a81148d9bcef6b9a02 Mon Sep 17 00:00:00 2001
+From: lgg <lgg@localhost>
+Date: Wed, 16 Dec 2026 19:07:00 +0800
+Subject: [PATCH] Add optional E-only orthogonal uniformity with detached full
+ class anchors
+
+---
+ DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py | 17 +++++++++++++++++
+ DCCL/DCCL/domainbed/algorithms/our.py         | 13 +++++++++++++
+ DCCL/DCCL/test_our.py                         | 19 +++++++++++++++++++
+ 3 files changed, 49 insertions(+)
+ create mode 100644 DCCL/DCCL/domainbed/algorithms/our.py
+ create mode 100644 DCCL/DCCL/test_our.py
+
+diff --git a/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py b/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py
+index 6eed904..7d0ea1c 100644
+--- a/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py
++++ b/DCCL/DCCL/domainbed/algorithms/cipt_env_kl.py
+@@ -9,6 +9,7 @@ sampled official B5b templates, using MCC or relative cosine-distance matching.
+ """
+ 
+ import math
++from domainbed.algorithms.our import orthogonal_uniformity
+ 
+ import torch
+ import torch.nn.functional as F
+@@ -44,6 +45,11 @@ class CIPTDCCL(_BaseCIPTDCCL):
+         objective = str(hparams.get("cipt_objective", "legacy")).lower()
+         if objective not in ("legacy", "env_kl", "clip_ce", "env_anchor"):
+             raise ValueError("cipt_objective must be legacy, env_kl, clip_ce, or env_anchor")
++        self.our_weight = float(hparams.get("our_weight", 0.0))
++        if not math.isfinite(self.our_weight) or self.our_weight < 0:
++            raise ValueError("our_weight must be finite and nonnegative")
++        if self.our_weight and objective != "env_anchor":
++            raise ValueError("OUR requires the full text bank in env_anchor")
+         ind_mode, ind_weight, ind_grad_steps = resolve_ind_config(hparams)
+ 
+         if objective == "clip_ce":
+@@ -475,6 +481,16 @@ class CIPTDCCL(_BaseCIPTDCCL):
+         fused_cls_term = self.fused_cls_weight * loss_fused_cls
+         base = base + fused_cls_term
+         total = base + con_weight * loss_con + env_term
++        our_metrics = {}
++        if self.our_weight:
++            raw_our, residual_norm = orthogonal_uniformity(
++                causal, labels, self.env_class_anchors
++            )
++            weighted_our = self.our_weight * raw_our
++            total = total + weighted_our
++            our_metrics = dict(loss_our=raw_our.item(),
++                               loss_our_weighted=weighted_our.item(),
++                               our_orth_norm=residual_norm.item())
+         grad_metrics = {}
+         if kwargs.get("step") in self.ind_grad_steps:
+             grad_metrics = ind_gradient_diagnostics(
+@@ -530,6 +546,7 @@ class CIPTDCCL(_BaseCIPTDCCL):
+                 supcon_metrics[f"weighted_{name}"] = weight * value
+         return {
+             **anchor_metrics,
++            **our_metrics,
+             **ind_metrics,
+             **supcon_metrics,
+             **grad_metrics,
+diff --git a/DCCL/DCCL/domainbed/algorithms/our.py b/DCCL/DCCL/domainbed/algorithms/our.py
+new file mode 100644
+index 0000000..8c2c45c
+--- /dev/null
++++ b/DCCL/DCCL/domainbed/algorithms/our.py
+@@ -0,0 +1,13 @@
++"""Orthogonal uniformity on the full concatenated training batch."""
++import torch
++from torch.nn import functional as F
++
++
++def orthogonal_uniformity(causal, labels, prototypes):
++    e = F.normalize(causal.float(), dim=-1)
++    t = prototypes.detach().float().index_select(0, labels)
++    residual = e - (e * t).sum(dim=-1, keepdim=True) * t
++    n = e.shape[0]
++    gram = residual @ residual.T
++    gram = gram.masked_fill(torch.eye(n, dtype=torch.bool, device=e.device), 0.)
++    return gram.square().sum() / max(n * (n - 1), 1), residual.norm(dim=-1).mean()
+diff --git a/DCCL/DCCL/test_our.py b/DCCL/DCCL/test_our.py
+new file mode 100644
+index 0000000..d906feb
+--- /dev/null
++++ b/DCCL/DCCL/test_our.py
+@@ -0,0 +1,19 @@
++import torch
++from torch.nn.functional import normalize
++from domainbed.algorithms.our import orthogonal_uniformity
++torch.manual_seed(1)
++for n in (1, 4, 96):
++    x = torch.randn(n, 12, requires_grad=True)
++    p = normalize(torch.randn(5, 12)).requires_grad_()
++    y = torch.arange(n) % 5
++    s = torch.randn_like(x, requires_grad=True)
++    loss, norm = orthogonal_uniformity(x,y,p)
++    e = normalize(x)
++    t = p.detach()[y]
++    r = e - (e*t).sum(1,keepdim=True)*t
++    ref = torch.stack([torch.dot(r[i], r[j])**2 for i in range(n) for j in range(i)]).mean() if n>1 else x.sum()*0
++    torch.testing.assert_close(loss,ref)
++    torch.testing.assert_close(norm,r.norm(dim=1).mean())
++    loss.backward()
++    assert p.grad is None and s.grad is None and (n==1 or x.grad.norm()>0)
++print("pairwise, singleton, prototype detach and E gradient OK")
+-- 
+2.34.1
+
